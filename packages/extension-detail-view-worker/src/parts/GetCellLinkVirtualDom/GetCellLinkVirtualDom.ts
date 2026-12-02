@@ -21,9 +21,7 @@ export const getCellLinkVirtualDom = (
   props?: { readonly className?: string; readonly title?: string; readonly href: string },
 ): readonly VirtualDomNode[] => {
   const href = props?.href
-  const linkProps = href?.startsWith('file://')
-    ? { onClick: DomEventListenerFunctions.HandleResourceLinkClick }
-    : { rel: 'noopener noreferrer', target: '_blank' }
+  const linkProps = href?.startsWith('file://') ? { onClick: DomEventListenerFunctions.HandleResourceLinkClick } : {}
   const tdClassName = MergeClassNames.mergeClassNames(ClassNames.TableCell, props?.className || '')
   return [
     {
@@ -37,6 +35,8 @@ export const getCellLinkVirtualDom = (
       className: ClassNames.Link,
       href,
       ...linkProps,
+      rel: 'noopener noreferrer',
+      target: '_blank',
       type: VirtualDomElements.A,
     },
     text(value),
