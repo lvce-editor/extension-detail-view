@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getCellLinkVirtualDom } from '../src/parts/GetCellLinkVirtualDom/GetCellLinkVirtualDom.ts'
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
@@ -131,4 +132,14 @@ test('getCellLinkVirtualDom does not include title when not provided', () => {
   const result = getCellLinkVirtualDom(value, props)
 
   expect(result[0].title).toBeUndefined()
+})
+
+test('wires file links to the resource click handler', () => {
+  const href = 'file:///extensions/test/schema.json'
+  const result = getCellLinkVirtualDom('./schema.json', { href })
+
+  expect(result[1]).toMatchObject({
+    href,
+    onClick: DomEventListenerFunctions.HandleResourceLinkClick,
+  })
 })
