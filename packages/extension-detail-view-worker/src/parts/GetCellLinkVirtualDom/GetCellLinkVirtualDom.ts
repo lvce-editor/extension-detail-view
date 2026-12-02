@@ -1,6 +1,7 @@
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
@@ -19,6 +20,10 @@ export const getCellLinkVirtualDom = (
   value: string,
   props?: { readonly className?: string; readonly title?: string; readonly href: string },
 ): readonly VirtualDomNode[] => {
+  const href = props?.href
+  const linkProps = href?.startsWith('file://')
+    ? { onClick: DomEventListenerFunctions.HandleResourceLinkClick }
+    : { rel: 'noopener noreferrer', target: '_blank' }
   const tdClassName = MergeClassNames.mergeClassNames(ClassNames.TableCell, props?.className || '')
   return [
     {
@@ -30,9 +35,8 @@ export const getCellLinkVirtualDom = (
     {
       childCount: 1,
       className: ClassNames.Link,
-      href: props?.href,
-      rel: 'noopener noreferrer',
-      target: '_blank',
+      href,
+      ...linkProps,
       type: VirtualDomElements.A,
     },
     text(value),

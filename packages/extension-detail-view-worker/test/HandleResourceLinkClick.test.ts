@@ -51,3 +51,16 @@ test('opens color theme file in editor', async () => {
   expect(result).toBe(state)
   expect(mockRpc.invocations).toEqual([['Main.openUri', '/extensions/test-theme/themes/color-theme.json']])
 })
+
+test('opens a file link in the editor', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri': async () => undefined,
+  })
+  const state = createDefaultState()
+  const uri = 'file:///extensions/my%20extension/schemas/package.schema.json'
+
+  const result = await handleResourceLinkClick(state, uri)
+
+  expect(result).toBe(state)
+  expect(mockRpc.invocations).toEqual([['Main.openUri', uri]])
+})
