@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-basics')
 
   // assert
-  const categoriesSection = Locator('.AdditionalDetailsEntry:nth-of-type(3)')
+  const categoriesSection = Locator('.AdditionalDetailsEntry:has(> .Categories)')
   const categoriesLocator = categoriesSection.locator(':scope > .Categories')
   await expect(categoriesLocator).toHaveCount(1)
   const categoryLocator = categoriesSection.locator('.Categories > button.Category')

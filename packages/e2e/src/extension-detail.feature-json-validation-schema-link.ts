@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'extension-detail.feature-json-validation'
+export const name = 'extension-detail.feature-json-validation-schema-link'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange

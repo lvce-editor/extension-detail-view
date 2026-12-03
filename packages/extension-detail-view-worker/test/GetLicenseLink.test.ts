@@ -1,124 +1,39 @@
 import { expect, test } from '@jest/globals'
 import * as GetLicenseLink from '../src/parts/GetLicenseLink/GetLicenseLink.ts'
 
-test('getLicenseLink - extension with valid GitHub HTTPS repository link', () => {
-  const extension = {
-    repository: 'https://github.com/user/repo',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('https://github.com/user/repo/blob/main/LICENSE')
-})
-
-test('getLicenseLink - extension with GitHub repository link with trailing slash', () => {
-  const extension = {
-    repository: 'https://github.com/user/repo/',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('https://github.com/user/repo/blob/main/LICENSE')
-})
-
-test('getLicenseLink - extension with GitHub repository link with path', () => {
-  const extension = {
-    repository: 'https://github.com/user/repo/tree/main',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('https://github.com/user/repo/tree/main/blob/main/LICENSE')
-})
-
-test('getLicenseLink - extension with non-GitHub HTTPS repository link', () => {
-  const extension = {
-    repository: 'https://gitlab.com/user/repo',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with HTTP repository link', () => {
-  const extension = {
-    repository: 'http://github.com/user/repo',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with invalid URL', () => {
-  const extension = {
-    repository: 'not-a-valid-url',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension without repository property', () => {
-  const extension = {}
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with null repository', () => {
-  const extension = {
-    repository: null,
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with undefined repository', () => {
-  const extension = {
-    repository: undefined,
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with non-string repository', () => {
-  const extension = {
-    repository: 123,
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with empty string repository', () => {
-  const extension = {
-    repository: '',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with javascript protocol', () => {
-  const extension = {
-    repository: 'javascript:alert("xss")',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with file protocol', () => {
-  const extension = {
-    repository: 'file:///path/to/file',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - extension with GitHub URL with query parameters', () => {
-  const extension = {
-    repository: 'https://github.com/user/repo?branch=dev',
-  }
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('https://github.com/user/repo?branch=dev/blob/main/LICENSE')
-})
-
-test('getLicenseLink - null extension', () => {
-  const extension = null
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
-})
-
-test('getLicenseLink - undefined extension', () => {
-  const extension = undefined
-  const result = GetLicenseLink.getLicenseLink(extension)
-  expect(result).toBe('#')
+test.each([
+  {
+    expected: 'https://github.com/user/repo/blob/main/LICENSE',
+    extension: { repository: 'https://github.com/user/repo' },
+    name: 'extension with valid GitHub HTTPS repository link',
+  },
+  {
+    expected: 'https://github.com/user/repo/blob/main/LICENSE',
+    extension: { repository: 'https://github.com/user/repo/' },
+    name: 'extension with GitHub repository link with trailing slash',
+  },
+  {
+    expected: 'https://github.com/user/repo/tree/main/blob/main/LICENSE',
+    extension: { repository: 'https://github.com/user/repo/tree/main' },
+    name: 'extension with GitHub repository link with path',
+  },
+  { expected: '#', extension: { repository: 'https://gitlab.com/user/repo' }, name: 'extension with non-GitHub HTTPS repository link' },
+  { expected: '#', extension: { repository: 'http://github.com/user/repo' }, name: 'extension with HTTP repository link' },
+  { expected: '#', extension: { repository: 'not-a-valid-url' }, name: 'extension with invalid URL' },
+  { expected: '#', extension: {}, name: 'extension without repository property' },
+  { expected: '#', extension: { repository: null }, name: 'extension with null repository' },
+  { expected: '#', extension: { repository: undefined }, name: 'extension with undefined repository' },
+  { expected: '#', extension: { repository: 123 }, name: 'extension with non-string repository' },
+  { expected: '#', extension: { repository: '' }, name: 'extension with empty string repository' },
+  { expected: '#', extension: { repository: 'javascript:alert("xss")' }, name: 'extension with javascript protocol' },
+  { expected: '#', extension: { repository: 'file:///path/to/file' }, name: 'extension with file protocol' },
+  {
+    expected: 'https://github.com/user/repo?branch=dev/blob/main/LICENSE',
+    extension: { repository: 'https://github.com/user/repo?branch=dev' },
+    name: 'extension with GitHub URL with query parameters',
+  },
+  { expected: '#', extension: null, name: 'null extension' },
+  { expected: '#', extension: undefined, name: 'undefined extension' },
+] as const)('getLicenseLink - $name', ({ expected, extension }) => {
+  expect(GetLicenseLink.getLicenseLink(extension)).toBe(expected)
 })

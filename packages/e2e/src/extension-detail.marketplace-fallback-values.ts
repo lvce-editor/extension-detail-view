@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-basics')
 
   // assert
-  const entries = Locator('.AdditionalDetailsEntry:nth-of-type(2) .MoreInfoEntry')
+  const entries = Locator('.AdditionalDetailsEntry:has(> .MoreInfo):not(:has(> .MoreInfo code.MoreInfoEntryValue)) .MoreInfoEntry')
   await expect(entries).toHaveCount(2)
   const publishedEntry = entries.nth(0)
   const lastReleasedEntry = entries.nth(1)

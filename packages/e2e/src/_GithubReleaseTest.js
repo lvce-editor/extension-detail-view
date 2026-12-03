@@ -22,7 +22,7 @@ export const createRelease = (overrides = {}) => {
 }
 
 /**
- * @param {TestApi} api
+ * @param {Pick<TestApi, 'Extension' | 'ExtensionDetail'>} api
  * @param {MockGithubApiOptions} options
  * @param {string} [fixture]
  * @param {string} [extensionId]

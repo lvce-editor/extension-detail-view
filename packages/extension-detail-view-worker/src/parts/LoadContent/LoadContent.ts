@@ -142,7 +142,7 @@ const loadContentInternal = async (
   const actualSelectedFeature = features.find((feature) => feature.selected)?.id || ''
   const hasFeatures = features.length > 0
   const hasGithubReleases = Boolean(getGithubRepository(extension))
-  const normalizedSelectedTab = selectedTab === InputName.Contents && !contentsEnabled ? InputName.Details : selectedTab
+  const normalizedSelectedTab = !contentsEnabled && selectedTab === InputName.Contents ? InputName.Details : selectedTab
   const tabs: readonly Tab[] = GetTabs.getTabs(normalizedSelectedTab, hasReadme, hasFeatures, hasChangelog || hasGithubReleases, contentsEnabled)
   const enabledTabs = tabs.filter(isEnabled)
   const contentReadmeUri = contentEntries.find((entry) => entry.name === 'README.md')?.uri || ''

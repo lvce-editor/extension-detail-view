@@ -6,39 +6,21 @@ test('ensureValidLink - valid HTTPS URL', () => {
   expect(result).toBe('https://github.com/user/repo')
 })
 
-test('ensureValidLink - HTTP URL returns empty string', () => {
-  const result: string = EnsureValidLink.ensureValidLink('http://github.com/user/repo')
-  expect(result).toBe('')
-})
-
-test('ensureValidLink - empty string returns empty string', () => {
-  const result: string = EnsureValidLink.ensureValidLink('')
-  expect(result).toBe('')
-})
-
-test('ensureValidLink - invalid URL returns empty string', () => {
-  const result: string = EnsureValidLink.ensureValidLink('not-a-valid-url')
-  expect(result).toBe('')
-})
-
-test('ensureValidLink - javascript protocol returns empty string', () => {
-  const result: string = EnsureValidLink.ensureValidLink('javascript:alert("xss")')
-  expect(result).toBe('')
-})
-
-test('ensureValidLink - file protocol returns empty string', () => {
-  const result: string = EnsureValidLink.ensureValidLink('file:///path/to/file')
-  expect(result).toBe('')
-})
-
-test('ensureValidLink - https URL with path and query', () => {
-  const result: string = EnsureValidLink.ensureValidLink('https://github.com/user/repo/tree/main?branch=dev')
-  expect(result).toBe('https://github.com/user/repo/tree/main?branch=dev')
-})
-
-test('ensureValidLink - https URL with port', () => {
-  const result: string = EnsureValidLink.ensureValidLink('https://github.com:443/user/repo')
-  expect(result).toBe('https://github.com:443/user/repo')
+test.each([
+  { expected: '', name: 'ensureValidLink - HTTP URL returns empty string', value: 'http://github.com/user/repo' },
+  { expected: '', name: 'ensureValidLink - empty string returns empty string', value: '' },
+  { expected: '', name: 'ensureValidLink - invalid URL returns empty string', value: 'not-a-valid-url' },
+  { expected: '', name: 'ensureValidLink - javascript protocol returns empty string', value: 'javascript:alert("xss")' },
+  { expected: '', name: 'ensureValidLink - file protocol returns empty string', value: 'file:///path/to/file' },
+  {
+    expected: 'https://github.com/user/repo/tree/main?branch=dev',
+    name: 'ensureValidLink - https URL with path and query',
+    value: 'https://github.com/user/repo/tree/main?branch=dev',
+  },
+  { expected: 'https://github.com:443/user/repo', name: 'ensureValidLink - https URL with port', value: 'https://github.com:443/user/repo' },
+] as const)('$name', ({ expected, value }) => {
+  const result: string = EnsureValidLink.ensureValidLink(value)
+  expect(result).toBe(expected)
 })
 
 test('ensureValidLink - https URL with hash', () => {

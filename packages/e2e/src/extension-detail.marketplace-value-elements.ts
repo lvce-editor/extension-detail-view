@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-basics')
 
   // assert
-  const marketplace = Locator('.AdditionalDetailsEntry:nth-of-type(2)')
+  const marketplace = Locator('.AdditionalDetailsEntry:has(> .MoreInfo):not(:has(> .MoreInfo code.MoreInfoEntryValue))')
   const values = marketplace.locator('dd.MoreInfoEntryValue')
   const published = values.nth(0)
   const lastReleased = values.nth(1)

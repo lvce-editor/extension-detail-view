@@ -4,8 +4,8 @@ import * as FormatCreated from '../src/parts/FormatCreated/FormatCreated.ts'
 test('formatCreated uses English when the runtime locale is German', async () => {
   const OriginalRelativeTimeFormat = Intl.RelativeTimeFormat
   class GermanDefaultRelativeTimeFormat extends OriginalRelativeTimeFormat {
-    constructor(locales?: Intl.LocalesArgument, options?: Intl.RelativeTimeFormatOptions) {
-      super(locales ?? 'de', options)
+    constructor(...[locales = 'de', options]: ConstructorParameters<typeof OriginalRelativeTimeFormat>) {
+      super(locales, options)
     }
   }
   Object.defineProperty(Intl, 'RelativeTimeFormat', {

@@ -3,14 +3,14 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-tab'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-basics'), 'test.extension-basics')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-basics'), 'test.extension-basics')
 
   // assert
-  const topLevelTab = api.Locator('.ExtensionDetailTab[name="Security"]')
-  await api.expect(topLevelTab).toHaveCount(0)
-  const feature = api.Locator('.FeaturesList .Feature[name="Security"]')
-  await api.expect(feature).toBeVisible()
-  await api.expect(feature).toHaveClass('FeatureSelected')
+  const topLevelTab = Locator('.ExtensionDetailTab[name="Security"]')
+  await expect(topLevelTab).toHaveCount(0)
+  const feature = Locator('.FeaturesList .Feature[name="Security"]')
+  await expect(feature).toBeVisible()
+  await expect(feature).toHaveClass('FeatureSelected')
 }

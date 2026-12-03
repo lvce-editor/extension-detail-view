@@ -11,30 +11,16 @@ test('getLinkProtectionEnabled returns true when preference is true', async () =
   expect(mockRpc.invocations).toEqual([['Preferences.get', 'application.linkProtectionEnabled']])
 })
 
-test('getLinkProtectionEnabled returns true when preference is string "true"', async () => {
+test.each([
+  { expected: true, name: 'getLinkProtectionEnabled returns true when preference is string "true"', value: 'true' },
+  { expected: false, name: 'getLinkProtectionEnabled returns false when preference is false', value: false },
+  { expected: false, name: 'getLinkProtectionEnabled returns false when preference is string "false"', value: 'false' },
+] as const)('$name', async ({ expected, value }) => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': () => 'true',
+    'Preferences.get': () => value,
   })
   const result = await getLinkProtectionEnabled()
-  expect(result).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'application.linkProtectionEnabled']])
-})
-
-test('getLinkProtectionEnabled returns false when preference is false', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': () => false,
-  })
-  const result = await getLinkProtectionEnabled()
-  expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'application.linkProtectionEnabled']])
-})
-
-test('getLinkProtectionEnabled returns false when preference is string "false"', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': () => 'false',
-  })
-  const result = await getLinkProtectionEnabled()
-  expect(result).toBe(false)
+  expect(result).toBe(expected)
   expect(mockRpc.invocations).toEqual([['Preferences.get', 'application.linkProtectionEnabled']])
 })
 

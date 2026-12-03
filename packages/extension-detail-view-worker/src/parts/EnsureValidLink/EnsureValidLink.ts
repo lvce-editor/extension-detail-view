@@ -1,8 +1,5 @@
 export const ensureValidLink = (link: string): string => {
-  if (!link) {
-    return ''
-  }
-  if (!URL.canParse(link)) {
+  if (!link || !URL.canParse(link)) {
     return ''
   }
   const parsed = new URL(link)

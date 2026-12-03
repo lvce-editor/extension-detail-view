@@ -11,7 +11,7 @@ export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Exte
   await ExtensionDetail.selectChangelog()
 
   // assert
-  const link = Locator('.Changelog a').first()
+  const link = Locator('.Changelog a').nth(0)
   await expect(link).toBeVisible()
 
   // act

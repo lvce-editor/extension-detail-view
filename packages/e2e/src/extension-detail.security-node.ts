@@ -3,13 +3,16 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-node'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-security-node'), 'test.security-node')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-node'), 'test.security-node')
 
   // assert
-  const list = api.Locator('.SecurityDefinitionList')
-  await api.expect(list.locator('dt.NetworkRequests + dd')).toHaveText('Yes')
-  await api.expect(list.locator('dt.CodeExecution + dd')).toHaveText('No')
-  await api.expect(list.locator('dt.NodeJsCodeExecution + dd')).toHaveText('Yes')
+  const list = Locator('.SecurityDefinitionList')
+  const networkRequests = list.locator('dt.NetworkRequests + dd')
+  await expect(networkRequests).toHaveText('Yes')
+  const codeExecution = list.locator('dt.CodeExecution + dd')
+  await expect(codeExecution).toHaveText('No')
+  const nodeJsCodeExecution = list.locator('dt.NodeJsCodeExecution + dd')
+  await expect(nodeJsCodeExecution).toHaveText('Yes')
 }

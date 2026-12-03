@@ -1,10 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { createRelease, openGithubChangelog } from './_GithubReleaseTest.js'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openGithubChangelog(api, { body: [createRelease({ published_at: 'not-a-date' })], type: 'success' })
+  await openGithubChangelog({ Extension, ExtensionDetail }, { body: [createRelease({ published_at: 'not-a-date' })], type: 'success' })
 
   // assert
-  await api.expect(api.Locator('.Changelog')).toContainText('Publication date unavailable')
+  const changelog = Locator('.Changelog')
+  await expect(changelog).toContainText('Publication date unavailable')
 }

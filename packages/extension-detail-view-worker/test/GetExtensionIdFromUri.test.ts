@@ -1,34 +1,16 @@
 import { expect, test } from '@jest/globals'
 import * as GetExtensionIdFromUri from '../src/parts/GetExtensionIdFromUri/GetExtensionIdFromUri.ts'
 
-test('getExtensionIdFromUri - normal uri', () => {
-  const uri = 'extension-detail://my-extension-id'
+test.each([
+  { expected: 'my-extension-id', name: 'getExtensionIdFromUri - normal uri', uri2: 'extension-detail://my-extension-id' },
+  { expected: '', name: 'getExtensionIdFromUri - empty id', uri2: 'extension-detail://' },
+  { expected: 'extra-slash', name: 'getExtensionIdFromUri - canonical uri', uri2: 'extension-detail:///extra-slash' },
+  { expected: 'my-extension-id/path', name: 'getExtensionIdFromUri - uri with path', uri2: 'extension-detail://my-extension-id/path' },
+  { expected: 'i', name: 'getExtensionIdFromUri - malformed uri', uri2: 'not-an-extension-uri' },
+] as const)('$name', ({ expected, uri2 }) => {
+  const uri = uri2
   const result = GetExtensionIdFromUri.getExtensionIdFromUri(uri)
-  expect(result).toBe('my-extension-id')
-})
-
-test('getExtensionIdFromUri - empty id', () => {
-  const uri = 'extension-detail://'
-  const result = GetExtensionIdFromUri.getExtensionIdFromUri(uri)
-  expect(result).toBe('')
-})
-
-test('getExtensionIdFromUri - canonical uri', () => {
-  const uri = 'extension-detail:///extra-slash'
-  const result = GetExtensionIdFromUri.getExtensionIdFromUri(uri)
-  expect(result).toBe('extra-slash')
-})
-
-test('getExtensionIdFromUri - uri with path', () => {
-  const uri = 'extension-detail://my-extension-id/path'
-  const result = GetExtensionIdFromUri.getExtensionIdFromUri(uri)
-  expect(result).toBe('my-extension-id/path')
-})
-
-test('getExtensionIdFromUri - malformed uri', () => {
-  const uri = 'not-an-extension-uri'
-  const result = GetExtensionIdFromUri.getExtensionIdFromUri(uri)
-  expect(result).toBe('i')
+  expect(result).toBe(expected)
 })
 
 test('getExtensionIdFromUri - encoded canonical id', () => {

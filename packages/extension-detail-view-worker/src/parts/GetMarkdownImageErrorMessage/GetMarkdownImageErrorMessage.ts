@@ -4,10 +4,7 @@ const gitpodHost = 'gitpod.io'
 const fallbackBaseUrl = 'https://lvce-editor.invalid'
 
 const isGitpodImage = (src: unknown): boolean => {
-  if (typeof src !== 'string') {
-    return false
-  }
-  if (!URL.canParse(src, fallbackBaseUrl)) {
+  if (typeof src !== 'string' || !URL.canParse(src, fallbackBaseUrl)) {
     return false
   }
   const { hostname } = new URL(src, fallbackBaseUrl)

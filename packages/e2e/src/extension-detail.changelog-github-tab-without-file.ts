@@ -1,11 +1,13 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { openGithubChangelog } from './_GithubReleaseTest.js'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openGithubChangelog(api, { body: [], type: 'success' })
+  await openGithubChangelog({ Extension, ExtensionDetail }, { body: [], type: 'success' })
 
   // assert
-  await api.expect(api.Locator('.ExtensionDetailTab[name="Changelog"]')).toBeVisible()
-  await api.expect(api.Locator('.ExtensionDetailTab[name="Changelog"]')).toHaveAttribute('aria-selected', 'true')
+  const extensionDetailTab = Locator('.ExtensionDetailTab[name="Changelog"]')
+  await expect(extensionDetailTab).toBeVisible()
+  const extensionDetailTab2 = Locator('.ExtensionDetailTab[name="Changelog"]')
+  await expect(extensionDetailTab2).toHaveAttribute('aria-selected', 'true')
 }

@@ -1,22 +1,18 @@
 import { test, expect } from '@jest/globals'
 import { isLanguageBasicsExtension } from '../src/parts/IsLanguageBasicsExtension/IsLanguageBasicsExtension.ts'
 
-test('isLanguageBasicsExtension returns true for language basics extension', () => {
-  const extension = { name: 'Language Basics JavaScript' }
+test.each([
+  { expected: true, name: 'isLanguageBasicsExtension returns true for language basics extension', value: 'Language Basics JavaScript' },
+  {
+    expected: true,
+    name: 'isLanguageBasicsExtension returns true for language basics extension with different language',
+    value: 'Language Basics TypeScript',
+  },
+  { expected: false, name: 'isLanguageBasicsExtension returns false for regular extension', value: 'Regular Extension' },
+] as const)('$name', ({ expected, value }) => {
+  const extension = { name: value }
   const result = isLanguageBasicsExtension(extension)
-  expect(result).toBe(true)
-})
-
-test('isLanguageBasicsExtension returns true for language basics extension with different language', () => {
-  const extension = { name: 'Language Basics TypeScript' }
-  const result = isLanguageBasicsExtension(extension)
-  expect(result).toBe(true)
-})
-
-test('isLanguageBasicsExtension returns false for regular extension', () => {
-  const extension = { name: 'Regular Extension' }
-  const result = isLanguageBasicsExtension(extension)
-  expect(result).toBe(false)
+  expect(result).toBe(expected)
 })
 
 test('isLanguageBasicsExtension returns undefined when name is missing', () => {

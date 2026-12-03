@@ -10,8 +10,8 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.hideSizeLink()
 
   // assert
-  const additionalDetails = Locator('.AdditionalDetailsEntry:nth-of-type(1)')
+  const additionalDetails = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue)')
   await expect(additionalDetails).toBeVisible()
-  const moreInfoEntry = additionalDetails.locator('.MoreInfoEntry:nth-of-type(4)')
+  const moreInfoEntry = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue) .MoreInfoEntry').nth(3)
   await expect(moreInfoEntry).toBeHidden()
 }
