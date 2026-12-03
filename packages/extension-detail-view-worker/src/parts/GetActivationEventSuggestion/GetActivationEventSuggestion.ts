@@ -64,7 +64,7 @@ export const getActivationEventSuggestion = (activationEvent: string): string =>
       isAmbiguous = true
     }
   }
-  if (closestDistance > maximumSuggestionDistance || isAmbiguous) {
+  if (isAmbiguous || closestDistance > maximumSuggestionDistance) {
     return ''
   }
   return `${closestName}${activationEvent.slice(name.length)}`

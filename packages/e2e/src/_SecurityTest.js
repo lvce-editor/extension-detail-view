@@ -5,7 +5,7 @@
  */
 
 /**
- * @param {TestApi} api
+ * @param {Pick<TestApi, 'Extension' | 'ExtensionDetail'>} api
  * @param {string} extensionUri
  * @param {string} extensionId
  * @returns {Promise<void>}

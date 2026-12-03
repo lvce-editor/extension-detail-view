@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-basics')
 
   // assert
-  const installation = Locator('.AdditionalDetailsEntry:nth-of-type(1)')
+  const installation = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue)')
   const codeValues = installation.locator('code.MoreInfoEntryValue')
   const identifier = codeValues.nth(0)
   const version = codeValues.nth(1)

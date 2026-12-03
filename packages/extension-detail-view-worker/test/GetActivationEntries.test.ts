@@ -194,8 +194,16 @@ test('handles activation event name with incorrect casing', () => {
   ])
 })
 
-test('keeps unfamiliar activation event valid when there is no clear suggestion', () => {
-  const activation: readonly unknown[] = ['onCustomActivation:test']
+test.each([
+  {
+    name: 'keeps unfamiliar activation event valid when there is no clear suggestion',
+    value: 'onCustomActivation:test',
+    value2: 'onCustomActivation:test',
+  },
+  { name: 'keeps ambiguous activation event spelling valid', value: 'onraeCompletion:test', value2: 'onraeCompletion:test' },
+  { name: 'keeps wildcard activation event valid', value: '*', value2: '*' },
+] as const)('$name', ({ value, value2 }) => {
+  const activation: readonly unknown[] = [value]
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
@@ -203,35 +211,7 @@ test('keeps unfamiliar activation event valid when there is no clear suggestion'
     {
       errorMessage: '',
       isValid: true,
-      stringValue: 'onCustomActivation:test',
-    },
-  ])
-})
-
-test('keeps ambiguous activation event spelling valid', () => {
-  const activation: readonly unknown[] = ['onraeCompletion:test']
-
-  const result: readonly ActivationEntry[] = getActivationEntries(activation)
-
-  expect(result).toEqual([
-    {
-      errorMessage: '',
-      isValid: true,
-      stringValue: 'onraeCompletion:test',
-    },
-  ])
-})
-
-test('keeps wildcard activation event valid', () => {
-  const activation: readonly unknown[] = ['*']
-
-  const result: readonly ActivationEntry[] = getActivationEntries(activation)
-
-  expect(result).toEqual([
-    {
-      errorMessage: '',
-      isValid: true,
-      stringValue: '*',
+      stringValue: value2,
     },
   ])
 })

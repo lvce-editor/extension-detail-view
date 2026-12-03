@@ -3,185 +3,109 @@ import * as GetSchemaLinkUrl from '../src/parts/GetSchemaLinkUrl/GetSchemaLinkUr
 
 const EXTENSION_URI: string = 'https://example.com/extensions/sample/'
 
-test('empty string schema returns empty string', () => {
-  const schema: string = ''
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('null schema returns empty string', () => {
-  const schema: any = null
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('undefined schema returns empty string', () => {
-  const schema: any = undefined
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('non-string schema returns empty string', () => {
-  const schema: any = 123
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('schema with leading whitespace returns empty string', () => {
-  const schema: string = ' https://example.com'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('schema with trailing whitespace returns empty string', () => {
-  const schema: string = 'https://example.com '
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('schema with both leading and trailing whitespace returns empty string', () => {
-  const schema: string = ' https://example.com '
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('valid external https url is returned as is', () => {
-  const schema: string = 'https://json.schemastore.org/package.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://json.schemastore.org/package.json')
-})
-
-test('valid external http url is returned as is', () => {
-  const schema: string = 'http://example.com/schema.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('http://example.com/schema.json')
-})
-
-test('invalid external url with no hostname returns empty string', () => {
-  const schema: string = 'https://'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('invalid external url with ftp protocol returns empty string', () => {
-  const schema: string = 'ftp://example.com/schema.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('valid relative path resolves against extension uri', () => {
-  const schema: string = 'schemas/package.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schemas/package.json')
-})
-
-test('valid relative path resolves against extension uri without trailing slash', () => {
-  const schema: string = './schemas/tsconfig.schema.json'
-  const extensionUri = 'file:///usr/lib/lvce/resources/app/static/hash/extensions/builtin.language-features-typescript'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, extensionUri)
-  expect(result).toBe('file:///usr/lib/lvce/resources/app/static/hash/extensions/builtin.language-features-typescript/schemas/tsconfig.schema.json')
-})
-
-test('relative path with ./ prefix resolves correctly', () => {
-  const schema: string = './schemas/config.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schemas/config.json')
-})
-
-test('relative path with ../ prefix resolves correctly', () => {
-  const schema: string = '../shared/schema.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/shared/schema.json')
-})
-
-test('absolute relative path with / prefix resolves correctly', () => {
-  const schema: string = '/schemas/package.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/schemas/package.json')
-})
-
-test('relative path with file extension resolves correctly', () => {
-  const schema: string = 'schema.tsconfig.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schema.tsconfig.json')
-})
-
-test('relative path with dots in filename is valid', () => {
-  const schema: string = 'config.v2.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/config.v2.json')
-})
-
-test('invalid schema with spaces and dots is not treated as link', () => {
-  const schema: string = '... '
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('relative path with whitespace returns empty string', () => {
-  const schema: string = 'schemas/package .json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('relative path with scheme separator returns empty string', () => {
-  const schema: string = 'schemas://package.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('only dots returns empty string', () => {
-  const schema: string = '...'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('single dot returns empty string', () => {
-  const schema: string = '.'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('empty string after trimming returns empty string', () => {
-  const schema: string = ' '.repeat(3)
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('relative path with invalid characters returns empty string', () => {
-  const schema: string = 'schemas/file@name.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('relative path with no alphanumeric characters returns empty string', () => {
-  const schema: string = './-_-'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('relative path with only dots and slashes returns empty string', () => {
-  const schema: string = './../.'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('')
-})
-
-test('valid relative path with hyphens resolves correctly', () => {
-  const schema: string = 'schemas/my-schema.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schemas/my-schema.json')
-})
-
-test('valid relative path with underscores resolves correctly', () => {
-  const schema: string = 'schemas/my_schema.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schemas/my_schema.json')
-})
-
-test('valid relative path with numbers resolves correctly', () => {
-  const schema: string = 'schemas/v2.json'
-  const result: string = GetSchemaLinkUrl.getSchemaLinkUrl(schema, EXTENSION_URI)
-  expect(result).toBe('https://example.com/extensions/sample/schemas/v2.json')
+test.each([
+  { expected: '', extensionUri: EXTENSION_URI, name: 'empty string schema returns empty string', schema: '' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'null schema returns empty string', schema: null },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'undefined schema returns empty string', schema: undefined },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'non-string schema returns empty string', schema: 123 },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'schema with leading whitespace returns empty string', schema: ' https://example.com' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'schema with trailing whitespace returns empty string', schema: 'https://example.com ' },
+  {
+    expected: '',
+    extensionUri: EXTENSION_URI,
+    name: 'schema with both leading and trailing whitespace returns empty string',
+    schema: ' https://example.com ',
+  },
+  {
+    expected: 'https://json.schemastore.org/package.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid external https url is returned as is',
+    schema: 'https://json.schemastore.org/package.json',
+  },
+  {
+    expected: 'http://example.com/schema.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid external http url is returned as is',
+    schema: 'http://example.com/schema.json',
+  },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'invalid external url with no hostname returns empty string', schema: 'https://' },
+  {
+    expected: '',
+    extensionUri: EXTENSION_URI,
+    name: 'invalid external url with ftp protocol returns empty string',
+    schema: 'ftp://example.com/schema.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/schemas/package.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid relative path resolves against extension uri',
+    schema: 'schemas/package.json',
+  },
+  {
+    expected: 'file:///usr/lib/lvce/resources/app/static/hash/extensions/builtin.language-features-typescript/schemas/tsconfig.schema.json',
+    extensionUri: 'file:///usr/lib/lvce/resources/app/static/hash/extensions/builtin.language-features-typescript',
+    name: 'valid relative path resolves against extension uri without trailing slash',
+    schema: './schemas/tsconfig.schema.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/schemas/config.json',
+    extensionUri: EXTENSION_URI,
+    name: 'relative path with ./ prefix resolves correctly',
+    schema: './schemas/config.json',
+  },
+  {
+    expected: 'https://example.com/extensions/shared/schema.json',
+    extensionUri: EXTENSION_URI,
+    name: 'relative path with ../ prefix resolves correctly',
+    schema: '../shared/schema.json',
+  },
+  {
+    expected: 'https://example.com/schemas/package.json',
+    extensionUri: EXTENSION_URI,
+    name: 'absolute relative path with / prefix resolves correctly',
+    schema: '/schemas/package.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/schema.tsconfig.json',
+    extensionUri: EXTENSION_URI,
+    name: 'relative path with file extension resolves correctly',
+    schema: 'schema.tsconfig.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/config.v2.json',
+    extensionUri: EXTENSION_URI,
+    name: 'relative path with dots in filename is valid',
+    schema: 'config.v2.json',
+  },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'invalid schema with spaces and dots is not treated as link', schema: '... ' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'relative path with whitespace returns empty string', schema: 'schemas/package .json' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'relative path with scheme separator returns empty string', schema: 'schemas://package.json' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'only dots returns empty string', schema: '...' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'single dot returns empty string', schema: '.' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'empty string after trimming returns empty string', schema: ' '.repeat(3) },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'relative path with invalid characters returns empty string', schema: 'schemas/file@name.json' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'relative path with no alphanumeric characters returns empty string', schema: './-_-' },
+  { expected: '', extensionUri: EXTENSION_URI, name: 'relative path with only dots and slashes returns empty string', schema: './../.' },
+  {
+    expected: 'https://example.com/extensions/sample/schemas/my-schema.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid relative path with hyphens resolves correctly',
+    schema: 'schemas/my-schema.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/schemas/my_schema.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid relative path with underscores resolves correctly',
+    schema: 'schemas/my_schema.json',
+  },
+  {
+    expected: 'https://example.com/extensions/sample/schemas/v2.json',
+    extensionUri: EXTENSION_URI,
+    name: 'valid relative path with numbers resolves correctly',
+    schema: 'schemas/v2.json',
+  },
+] as const)('$name', ({ expected, extensionUri, schema }) => {
+  expect(GetSchemaLinkUrl.getSchemaLinkUrl(schema, extensionUri)).toBe(expected)
 })
 
 test('invalid extension uri returns an empty string', () => {

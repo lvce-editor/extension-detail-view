@@ -3,14 +3,18 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-declarative'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-security-declarative'), 'test.security-declarative')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-declarative'), 'test.security-declarative')
 
   // assert
-  const list = api.Locator('.SecurityDefinitionList')
-  await api.expect(list.locator('dt.TerminalExecution + dd')).toHaveText('No')
-  await api.expect(list.locator('dt.NetworkRequests + dd')).toHaveText('No')
-  await api.expect(list.locator('dt.CodeExecution + dd')).toHaveText('No')
-  await api.expect(list.locator('dt.NodeJsCodeExecution + dd')).toHaveText('No')
+  const list = Locator('.SecurityDefinitionList')
+  const terminalExecution = list.locator('dt.TerminalExecution + dd')
+  await expect(terminalExecution).toHaveText('No')
+  const networkRequests = list.locator('dt.NetworkRequests + dd')
+  await expect(networkRequests).toHaveText('No')
+  const codeExecution = list.locator('dt.CodeExecution + dd')
+  await expect(codeExecution).toHaveText('No')
+  const nodeJsCodeExecution = list.locator('dt.NodeJsCodeExecution + dd')
+  await expect(nodeJsCodeExecution).toHaveText('No')
 }

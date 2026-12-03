@@ -23,7 +23,7 @@ export const getFeatureProgrammingLanguagesVirtualDom = (programmingLanguages: r
   const top: readonly VirtualDomNode[] = [featureContentNode, ...GetFeatureContentHeadingVirtualDom.getFeatureContentHeadingVirtualDom(heading)]
 
   if (programmingLanguages.length === 0) {
-    return [...top, emptyProgrammingLanguagesNode, text('Empty Array.')]
+    return [...top, emptyProgrammingLanguagesNode, text(ExtensionDetailStrings.emptyArray())]
   }
 
   const tableInfo = GetProgrammingLanguagesTableEntries.getProgrammingLanguagesTableEntries(programmingLanguages)

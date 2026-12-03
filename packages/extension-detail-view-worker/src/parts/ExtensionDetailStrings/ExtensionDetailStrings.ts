@@ -1,6 +1,8 @@
 import * as I18nString from '../I18nString/I18nString.ts'
 import * as UiStrings from '../UiStrings/UiStrings.ts'
 
+export const emptyArray = (): string => I18nString.i18nString(UiStrings.EmptyArray)
+
 export const installation = (): string => {
   return I18nString.i18nString(UiStrings.Installation)
 }

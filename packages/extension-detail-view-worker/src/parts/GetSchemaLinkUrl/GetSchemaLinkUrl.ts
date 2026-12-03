@@ -36,19 +36,13 @@ const isValidHttpUrl = (value: string): boolean => {
 
 const isValidRelativePath = (value: string): boolean => {
   // Disallow schemes and whitespace
-  if (hasWhitespace(value)) {
-    return false
-  }
-  if (value.includes('://')) {
-    return false
-  }
-  if (isOnlyDotsOrEmpty(value)) {
+  if (hasWhitespace(value) || value.includes('://') || isOnlyDotsOrEmpty(value)) {
     return false
   }
   // Allow paths like ./a.json, ../a.json, /a.json, schemas/a.json, a/b.json
   let hasAlphanumeric = false
   for (const char of value) {
-    if (!isAlphanumeric(char) && char !== '.' && char !== '_' && char !== '-' && char !== '/') {
+    if (char !== '.' && char !== '_' && char !== '-' && char !== '/' && !isAlphanumeric(char)) {
       return false
     }
     if (isAlphanumeric(char)) {
@@ -59,7 +53,7 @@ const isValidRelativePath = (value: string): boolean => {
   return hasAlphanumeric
 }
 
-export const getSchemaLinkUrl = (schema: string, extensionUri: string): string => {
+export const getSchemaLinkUrl = (schema: unknown, extensionUri: string): string => {
   if (!schema || typeof schema !== 'string') {
     return ''
   }

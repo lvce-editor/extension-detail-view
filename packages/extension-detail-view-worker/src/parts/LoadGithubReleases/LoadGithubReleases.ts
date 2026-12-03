@@ -58,10 +58,7 @@ const parseNullableString = (value: unknown): string | undefined => {
 }
 
 const parseGithubUrl = (value: unknown): string | undefined => {
-  if (typeof value !== 'string') {
-    return undefined
-  }
-  if (!URL.canParse(value)) {
+  if (typeof value !== 'string' || !URL.canParse(value)) {
     return undefined
   }
   const url = new URL(value)
@@ -91,7 +88,7 @@ const parseAsset = (value: unknown): GithubReleaseAsset | undefined => {
   const downloadCount = parseNonNegativeInteger(value.download_count)
   const downloadUrl = parseGithubUrl(value.browser_download_url)
   const size = parseNonNegativeInteger(value.size)
-  if (downloadCount === undefined || downloadUrl === undefined || typeof value.name !== 'string' || size === undefined) {
+  if (downloadCount === undefined || downloadUrl === undefined || size === undefined || typeof value.name !== 'string') {
     return undefined
   }
   return { downloadCount, downloadUrl, name: value.name, size }

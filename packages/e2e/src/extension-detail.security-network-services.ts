@@ -3,13 +3,16 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-network-services'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-security-network'), 'test.security-network')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-network'), 'test.security-network')
 
   // assert
-  const list = api.Locator('.SecurityDefinitionList')
-  await api.expect(list.locator('dt.NetworkRequests + dd')).toHaveText('https://api.example.com, wss://socket.example.com')
-  await api.expect(list.locator('dt.CodeExecution + dd')).toHaveText('Yes')
-  await api.expect(list.locator('dt.NodeJsCodeExecution + dd')).toHaveText('No')
+  const list = Locator('.SecurityDefinitionList')
+  const networkRequests = list.locator('dt.NetworkRequests + dd')
+  await expect(networkRequests).toHaveText('https://api.example.com, wss://socket.example.com')
+  const codeExecution = list.locator('dt.CodeExecution + dd')
+  await expect(codeExecution).toHaveText('Yes')
+  const nodeJsCodeExecution = list.locator('dt.NodeJsCodeExecution + dd')
+  await expect(nodeJsCodeExecution).toHaveText('No')
 }

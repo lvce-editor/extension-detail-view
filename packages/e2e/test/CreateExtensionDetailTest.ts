@@ -38,10 +38,12 @@ const prepareView = async (api: TestApi, action: Action): Promise<void> => {
     await api.ExtensionDetail.selectChangelog()
     return
   }
-  if (action !== 'none') {
-    await api.ExtensionDetail.selectFeatures()
-    await api.ExtensionDetail.openFeature(action)
+  if (action === 'none') {
+    return
   }
+
+  await api.ExtensionDetail.selectFeatures()
+  await api.ExtensionDetail.openFeature(action)
 }
 
 export const createExtensionDetailTest = ({

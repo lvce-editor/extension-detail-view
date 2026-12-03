@@ -3,10 +3,12 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-terminal'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // A manifest without executable entry points still discloses the requested capability.
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-security-terminal'), 'test.security-terminal')
-  const list = api.Locator('.SecurityDefinitionList')
-  await api.expect(list.locator('dt.TerminalExecution + dd')).toHaveText('Yes')
-  await api.expect(list.locator('dt.CodeExecution + dd')).toHaveText('No')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-terminal'), 'test.security-terminal')
+  const list = Locator('.SecurityDefinitionList')
+  const terminalExecution = list.locator('dt.TerminalExecution + dd')
+  await expect(terminalExecution).toHaveText('Yes')
+  const codeExecution = list.locator('dt.CodeExecution + dd')
+  await expect(codeExecution).toHaveText('No')
 }

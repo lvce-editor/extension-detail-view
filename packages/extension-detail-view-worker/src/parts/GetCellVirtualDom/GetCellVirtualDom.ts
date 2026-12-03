@@ -17,7 +17,7 @@ const isEmptyCell = (entry: Cell): boolean => {
 export const getCellVirtualDom = (entry: Cell): readonly VirtualDomNode[] => {
   const { preserveEmptyValue, type, value, ...props } = entry
   const fn = GetCellRenderer.getCellRenderer(type)
-  if (isEmptyCell(entry) && !preserveEmptyValue) {
+  if (!preserveEmptyValue && isEmptyCell(entry)) {
     return GetCellTextVirtualDom.getCellTextVirtualDom('-', props)
   }
   return fn(value, props)

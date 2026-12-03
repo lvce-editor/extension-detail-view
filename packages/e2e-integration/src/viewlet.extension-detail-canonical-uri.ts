@@ -17,8 +17,7 @@ export const test: Test = async ({ Command, expect, ExtensionDetail, ExtensionSe
     if (!component) {
       throw new Error('Expected an ExtensionDetail component')
     }
-    const state = await Command.execute('ComponentState.getState', component.uid)
-    const { uri } = state
+    const { uri } = await Command.execute('ComponentState.getState', component.uid)
     if (uri !== canonicalUri) {
       throw new Error(`Expected ${canonicalUri}, got ${uri}`)
     }

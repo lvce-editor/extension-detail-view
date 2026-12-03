@@ -11,11 +11,10 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-last-updated-seconds')
 
   // assert
-  const additionalDetails = Locator('.AdditionalDetailsEntry:nth-of-type(1)')
+  const additionalDetails = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue)')
   await expect(additionalDetails).toBeVisible()
-  const lastUpdated = additionalDetails.locator('.MoreInfoEntry:nth-of-type(3)')
-  const lastUpdatedKey = lastUpdated.locator('.MoreInfoEntryKey')
-  const lastUpdatedValue = lastUpdated.locator('.MoreInfoEntryValue')
+  const lastUpdatedKey = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue) .MoreInfoEntryKey').nth(2)
+  const lastUpdatedValue = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue) .MoreInfoEntryValue').nth(2)
   await expect(lastUpdatedKey).toHaveText('Last Updated')
   await expect(lastUpdatedValue).toHaveText('2 years ago')
 }

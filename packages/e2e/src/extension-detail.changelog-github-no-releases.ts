@@ -1,10 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { openGithubChangelog } from './_GithubReleaseTest.js'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openGithubChangelog(api, { body: [], type: 'success' })
+  await openGithubChangelog({ Extension, ExtensionDetail }, { body: [], type: 'success' })
 
   // assert
-  await api.expect(api.Locator('.Changelog')).toContainText('No GitHub releases were found for test-owner/test-repository.')
+  const changelog = Locator('.Changelog')
+  await expect(changelog).toContainText('No GitHub releases were found for test-owner/test-repository.')
 }

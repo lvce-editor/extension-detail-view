@@ -1,13 +1,17 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { openGithubChangelog } from './_GithubReleaseTest.js'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openGithubChangelog(api, { releaseCount: 5000, type: 'generated' })
+  await openGithubChangelog({ Extension, ExtensionDetail }, { releaseCount: 5000, type: 'generated' })
 
   // assert
-  await api.expect(api.Locator('.Changelog h1')).toHaveCount(100)
-  await api.expect(api.Locator('.Changelog')).toContainText('Showing the newest 100 GitHub releases')
-  await api.expect(api.Locator('.Changelog')).toContainText('Version 5000')
-  await api.expect(api.Locator('.Changelog')).toContainText('Version 4901')
+  const changelog = Locator('.Changelog h1')
+  await expect(changelog).toHaveCount(100)
+  const changelog2 = Locator('.Changelog')
+  await expect(changelog2).toContainText('Showing the newest 100 GitHub releases')
+  const changelog3 = Locator('.Changelog')
+  await expect(changelog3).toContainText('Version 5000')
+  const changelog4 = Locator('.Changelog')
+  await expect(changelog4).toContainText('Version 4901')
 }

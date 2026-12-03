@@ -3,18 +3,23 @@ import { openSecurity } from './_SecurityTest.js'
 
 export const name = 'extension-detail.security-panel'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openSecurity(api, import.meta.resolve('../fixtures/extension-security-declarative'), 'test.security-declarative')
+  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-declarative'), 'test.security-declarative')
 
   // assert
-  const panel = api.Locator('.FeatureContent.Security')
-  await api.expect(panel).toHaveAttribute('role', 'panel')
-  await api.expect(panel.locator(':scope > h1')).toHaveText('Security')
+  const panel = Locator('.FeatureContent.Security')
+  await expect(panel).toHaveAttribute('role', 'panel')
+  const targetLocator = panel.locator(':scope > h1')
+  await expect(targetLocator).toHaveText('Security')
   const definitionList = panel.locator(':scope > dl.SecurityDefinitionList')
-  await api.expect(definitionList).toHaveCount(1)
-  await api.expect(definitionList.locator(':scope > dt')).toHaveCount(4)
-  await api.expect(definitionList.locator(':scope > dd')).toHaveCount(4)
-  await api.expect(panel.locator(':scope > p')).toHaveCount(0)
-  await api.expect(panel.locator(':scope > table')).toHaveCount(0)
+  await expect(definitionList).toHaveCount(1)
+  const targetLocator2 = definitionList.locator(':scope > dt')
+  await expect(targetLocator2).toHaveCount(4)
+  const targetLocator3 = definitionList.locator(':scope > dd')
+  await expect(targetLocator3).toHaveCount(4)
+  const targetLocator4 = panel.locator(':scope > p')
+  await expect(targetLocator4).toHaveCount(0)
+  const targetLocator5 = panel.locator(':scope > table')
+  await expect(targetLocator5).toHaveCount(0)
 }

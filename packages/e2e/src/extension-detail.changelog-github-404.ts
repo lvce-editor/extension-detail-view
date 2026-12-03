@@ -1,10 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { openGithubChangelog } from './_GithubReleaseTest.js'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // act
-  await openGithubChangelog(api, { body: { message: 'Not Found' }, status: 404, type: 'response' })
+  await openGithubChangelog({ Extension, ExtensionDetail }, { body: { message: 'Not Found' }, status: 404, type: 'response' })
 
   // assert
-  await api.expect(api.Locator('.Changelog')).toContainText('The GitHub repository could not be found or is not publicly reachable.')
+  const changelog = Locator('.Changelog')
+  await expect(changelog).toContainText('The GitHub repository could not be found or is not publicly reachable.')
 }

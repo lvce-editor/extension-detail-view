@@ -1,22 +1,14 @@
 import { test, expect } from '@jest/globals'
 import { isThemeExtension } from '../src/parts/IsThemeExtension/IsThemeExtension.ts'
 
-test('isThemeExtension returns true for theme extension', () => {
-  const extension = { name: 'Dark Theme' }
+test.each([
+  { expected: true, name: 'isThemeExtension returns true for theme extension', value: 'Dark Theme' },
+  { expected: true, name: 'isThemeExtension returns true for theme extension with different name', value: 'Light Theme' },
+  { expected: false, name: 'isThemeExtension returns false for regular extension', value: 'Regular Extension' },
+] as const)('$name', ({ expected, value }) => {
+  const extension = { name: value }
   const result = isThemeExtension(extension)
-  expect(result).toBe(true)
-})
-
-test('isThemeExtension returns true for theme extension with different name', () => {
-  const extension = { name: 'Light Theme' }
-  const result = isThemeExtension(extension)
-  expect(result).toBe(true)
-})
-
-test('isThemeExtension returns false for regular extension', () => {
-  const extension = { name: 'Regular Extension' }
-  const result = isThemeExtension(extension)
-  expect(result).toBe(false)
+  expect(result).toBe(expected)
 })
 
 test('isThemeExtension returns undefined when name is missing', () => {

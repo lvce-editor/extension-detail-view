@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'extension-detail.enable-extension-error'
 
-export const test: Test = async ({ Extension, ExtensionDetail }) => {
+export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-enable-error')
   await Extension.addWebExtension(extensionUri)
@@ -12,6 +12,6 @@ export const test: Test = async ({ Extension, ExtensionDetail }) => {
   await ExtensionDetail.handleClickDisable()
 
   // assert
-  // const activityBar = Locator('.ActivityBar')
-  // await expect(activityBar).toHaveCSS('background-color', 'rgb(255, 165, 0)')
+  const extensionName = Locator('.ExtensionDetailName')
+  await expect(extensionName).toHaveText('Test')
 }

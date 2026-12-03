@@ -9,12 +9,11 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.open('test.extension-basics')
 
   // assert
-  const additionalDetails = Locator('.AdditionalDetailsEntry:nth-of-type(1)')
+  const additionalDetails = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue)')
   await expect(additionalDetails).toBeVisible()
-  const moreInfoEntry = additionalDetails.locator('.MoreInfoEntry:nth-of-type(3)')
-  const moreInfoEntryKey = moreInfoEntry.locator('.MoreInfoEntryKey')
+  const moreInfoEntryKey = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue) .MoreInfoEntryKey').nth(2)
   await expect(moreInfoEntryKey).toHaveText('Last Updated')
-  const moreInfoEntryValue = moreInfoEntry.locator('.MoreInfoEntryValue')
+  const moreInfoEntryValue = Locator('.AdditionalDetailsEntry:has(> .MoreInfo code.MoreInfoEntryValue) .MoreInfoEntryValue').nth(2)
   await expect(moreInfoEntryValue).toHaveText('n/a')
   await expect(moreInfoEntryValue).toHaveAttribute('title', null)
 }

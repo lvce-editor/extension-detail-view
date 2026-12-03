@@ -9,7 +9,11 @@ test('isEqual - same state reference', () => {
   expect(result).toBe(true)
 })
 
-test('isEqual - different state references with same paddingLeft, paddingRight, sideBarWidth', () => {
+test.each([
+  { expected: true, name: 'isEqual - different state references with same paddingLeft, paddingRight, sideBarWidth', value: 10, value2: 20 },
+  { expected: false, name: 'isEqual - different paddingLeft', value: 15, value2: 20 },
+  { expected: false, name: 'isEqual - different paddingRight', value: 10, value2: 25 },
+] as const)('$name', ({ expected, value, value2 }) => {
   const oldState: ExtensionDetailState = {
     ...createDefaultState(),
     paddingLeft: 10,
@@ -18,46 +22,12 @@ test('isEqual - different state references with same paddingLeft, paddingRight, 
   }
   const newState: ExtensionDetailState = {
     ...createDefaultState(),
-    paddingLeft: 10,
-    paddingRight: 20,
+    paddingLeft: value,
+    paddingRight: value2,
     sideBarWidth: 200,
   }
   const result = isEqual(oldState, newState)
-  expect(result).toBe(true)
-})
-
-test('isEqual - different paddingLeft', () => {
-  const oldState: ExtensionDetailState = {
-    ...createDefaultState(),
-    paddingLeft: 10,
-    paddingRight: 20,
-    sideBarWidth: 200,
-  }
-  const newState: ExtensionDetailState = {
-    ...createDefaultState(),
-    paddingLeft: 15,
-    paddingRight: 20,
-    sideBarWidth: 200,
-  }
-  const result = isEqual(oldState, newState)
-  expect(result).toBe(false)
-})
-
-test('isEqual - different paddingRight', () => {
-  const oldState: ExtensionDetailState = {
-    ...createDefaultState(),
-    paddingLeft: 10,
-    paddingRight: 20,
-    sideBarWidth: 200,
-  }
-  const newState: ExtensionDetailState = {
-    ...createDefaultState(),
-    paddingLeft: 10,
-    paddingRight: 25,
-    sideBarWidth: 200,
-  }
-  const result = isEqual(oldState, newState)
-  expect(result).toBe(false)
+  expect(result).toBe(expected)
 })
 
 test('isEqual - different sideBarWidth', () => {

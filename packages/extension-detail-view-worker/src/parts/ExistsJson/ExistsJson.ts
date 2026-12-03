@@ -4,8 +4,7 @@ export const existsJson = async (schemaUrl: string): Promise<boolean> => {
   if (!URL.canParse(schemaUrl)) {
     return false
   }
-  const url = new URL(schemaUrl)
-  const { protocol } = url
+  const { protocol } = new URL(schemaUrl)
   if (protocol === 'file:') {
     return existsFile(schemaUrl)
   }
