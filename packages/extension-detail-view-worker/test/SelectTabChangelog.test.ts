@@ -73,8 +73,12 @@ test('selectTabChangelog shows a loading state before reading uncached content',
     'Extensions.getLanguages': () => [{ extensions: ['.js'], id: 'javascript', tokenize: '/extensions/javascript/tokenize.js' }],
   })
   const changelogRead = Promise.withResolvers<string>()
+  const readingChangelog = Promise.withResolvers<void>()
   using mockFileSystemRpc = FileSystemWorker.registerMockRpc({
-    'FileSystem.readFile': () => changelogRead.promise,
+    'FileSystem.readFile': () => {
+      readingChangelog.resolve()
+      return changelogRead.promise
+    },
   })
   using mockMarkdownRpc = MarkdownWorker.registerMockRpc({
     'Markdown.getVirtualDom': () => [{ childCount: 0, type: VirtualDomElements.Div }],
@@ -103,7 +107,7 @@ test('selectTabChangelog shows a loading state before reading uncached content',
   expect(currentState.selectedTab).toBe(InputName.Changelog)
   expect(currentState.tabs[0].selected).toBe(false)
   expect(currentState.changelogVirtualDom).toContainEqual({ childCount: 0, text: 'Loading…', type: VirtualDomElements.Text })
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await readingChangelog.promise
   expect(mockFileSystemRpc.invocations).toEqual([
     ['FileSystem.readFile', 'https://lvce-editor.github.io/extension-detail-view/hash/extensions/test.extension/CHANGELOG.md'],
   ])
