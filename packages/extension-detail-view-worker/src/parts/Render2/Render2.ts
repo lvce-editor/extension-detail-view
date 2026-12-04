@@ -1,7 +1,7 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as ExtensionDetailStates from '../ExtensionDetailStates/ExtensionDetailStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const render2 = async (uid: number, diffResult: readonly number[]): Promise<readonly any[]> => {
   const { newState, oldState } = ExtensionDetailStates.get(uid)
