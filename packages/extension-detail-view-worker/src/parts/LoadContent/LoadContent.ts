@@ -53,6 +53,19 @@ const getContentUri = (uri: string): string => {
   return openUri.startsWith('/') ? `file://${encodeURI(openUri)}` : uri
 }
 
+// Runs independent lookups concurrently. If several fail, rethrows the first failure in declaration order,
+// matching the error the previous sequential awaits reported.
+const settleInOrder = async <T extends readonly unknown[] | []>(values: T): Promise<{ -readonly [P in keyof T]: Awaited<T[P]> }> => {
+  const results = await Promise.allSettled(values)
+  const fulfilledValues = results.map((result) => {
+    if (result.status === 'rejected') {
+      throw result.reason
+    }
+    return result.value
+  })
+  return fulfilledValues as unknown as { -readonly [P in keyof T]: Awaited<T[P]> }
+}
+
 const loadContentInternal = async (
   state: ExtensionDetailState,
   platform: number,
@@ -68,11 +81,6 @@ const loadContentInternal = async (
   if (!extension) {
     throw new ExtensionNotFoundError(id)
   }
-  const currentColorThemeId = await getCurrentColorTheme()
-  const applicationName = await getApplicationName()
-  const cacheName = `${applicationName}/extension-readme-markdown-cache`
-  const commit = await getCommit()
-  const languages = await getSyntaxLanguages(platform, assetDir)
   const headerData: HeaderData = LoadHeaderContent.loadHeaderContent(state, platform, extension)
   const {
     badge,
@@ -89,41 +97,65 @@ const loadContentInternal = async (
   const extensionUri = getExtensionUri(unresolvedExtensionUri, platform, location.origin)
   const readmeUri = Path.join(extensionUri, 'README.md')
   const changelogUrl = Path.join(extensionUri, 'CHANGELOG.md')
-  const [hasReadme, hasChangelog] = await Promise.all([existsFile(readmeUri), existsFile(changelogUrl)])
-  const readmeContent = hasReadme ? await GetExtensionReadme.loadReadmeContent(readmeUri) : ExtensionDetailStrings.noReadmeFound()
-  const contentsEnabled = await getContentsEnabled()
   const contentUri = getContentUri(unresolvedExtensionUri)
-  let contentEntries: readonly ContentEntry[] = []
-  let contentError = ''
-  if (contentsEnabled) {
-    try {
-      contentEntries = await LoadContentEntries.loadContentEntries(contentUri)
-    } catch (error) {
-      contentError = String(error)
-    }
-  }
   const baseUrl = GetBaseUrl.getBaseUrl(extension.path, platform)
   // TODO maybe pass these as arguments also
   const locationProtocol = location.protocol
   const locationHost = location.host
-
-  const readmeHtml = await RenderMarkdown.renderMarkdown(
-    readmeContent,
-    {
-      baseUrl,
-      commit,
-      extensionId,
-      languages,
-      linksExternal: true,
-      locationProtocol,
-    },
-    cacheName,
-  )
-  const detailsVirtualDom = await getMarkdownVirtualDom(readmeHtml, {
-    readmeContextMenuEnabled: true,
-    scrollToTopEnabled: true,
-  })
   const isBuiltin = isBuiltinExtension(extension)
+  const showSizeLink = platform !== PlatformType.Web
+  const created = ParseCreated.parseCreated(extension)
+  const lastUpdated = ParseLastUpdated.parseLastUpdated(extension)
+  // These lookups do not depend on each other, so they run concurrently.
+  const [currentColorThemeId, applicationName, commit, languages, contentsEnabled, linkProtectionEnabled, hasReadme, hasChangelog] =
+    await settleInOrder([
+      getCurrentColorTheme(),
+      getApplicationName(),
+      getCommit(),
+      getSyntaxLanguages(platform, assetDir),
+      getContentsEnabled(),
+      getLinkProtectionEnabled(),
+      existsFile(readmeUri),
+      existsFile(changelogUrl),
+    ])
+  const cacheName = `${applicationName}/extension-readme-markdown-cache`
+  const loadReadme = async (): Promise<{ detailsVirtualDom: Awaited<ReturnType<typeof getMarkdownVirtualDom>>; readmeContent: string }> => {
+    const readmeContent = hasReadme ? await GetExtensionReadme.loadReadmeContent(readmeUri) : ExtensionDetailStrings.noReadmeFound()
+    const readmeHtml = await RenderMarkdown.renderMarkdown(
+      readmeContent,
+      {
+        baseUrl,
+        commit,
+        extensionId,
+        languages,
+        linksExternal: true,
+        locationProtocol,
+      },
+      cacheName,
+    )
+    const detailsVirtualDom = await getMarkdownVirtualDom(readmeHtml, {
+      readmeContextMenuEnabled: true,
+      scrollToTopEnabled: true,
+    })
+    return { detailsVirtualDom, readmeContent }
+  }
+  const loadContentEntriesResult = async (): Promise<{ contentEntries: readonly ContentEntry[]; contentError: string }> => {
+    if (!contentsEnabled) {
+      return { contentEntries: [], contentError: '' }
+    }
+    try {
+      const contentEntries = await LoadContentEntries.loadContentEntries(contentUri)
+      return { contentEntries, contentError: '' }
+    } catch (error) {
+      return { contentEntries: [], contentError: String(error) }
+    }
+  }
+  const [{ detailsVirtualDom, readmeContent }, { contentEntries, contentError }, sideBarContent] = await settleInOrder([
+    loadReadme(),
+    loadContentEntriesResult(),
+    loadSideBarContent(extensionId, extensionVersion, extensionUri, isBuiltin, extension, showSizeLink, created, lastUpdated),
+  ])
+  const { categories, displaySize, folderSize, installationEntries, marketplaceEntries, resources } = sideBarContent
   const disabled = extension?.disabled
   const extensionColorThemeId = getColorThemeId(extension) || ''
   const extensionColorThemeLabel = getColorThemeLabel(extension) || ''
@@ -147,20 +179,6 @@ const loadContentInternal = async (
   const enabledTabs = tabs.filter(isEnabled)
   const contentReadmeUri = contentEntries.find((entry) => entry.name === 'README.md')?.uri || ''
   const sizeValue = GetViewletSize.getViewletSize(width || 0)
-  const showSizeLink = platform !== PlatformType.Web
-  const created = ParseCreated.parseCreated(extension)
-  const lastUpdated = ParseLastUpdated.parseLastUpdated(extension)
-  const { categories, displaySize, folderSize, installationEntries, marketplaceEntries, resources } = await loadSideBarContent(
-    extensionId,
-    extensionVersion,
-    extensionUri,
-    isBuiltin,
-    extension,
-    showSizeLink,
-    created,
-    lastUpdated,
-  )
-  const linkProtectionEnabled = await getLinkProtectionEnabled()
   const loadedState: ExtensionDetailState = {
     ...state,
     badge,
