@@ -1,0 +1,9 @@
+{
+  "id": "test.data-collection",
+  "name": "Data Collection",
+  "description": "An extension that declares the data it collects",
+  "dataCollection": {
+    "collects": true,
+    "types": ["browsingActivity", "personallyIdentifyingInfo"]
+  }
+}

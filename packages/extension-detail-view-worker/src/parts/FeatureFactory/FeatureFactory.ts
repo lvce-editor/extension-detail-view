@@ -5,6 +5,9 @@ import * as FeatureActivationEventsVirtualDom from '../FeatureActivationEventsVi
 import * as FeatureCommandsDetails from '../FeatureCommandsDetails/FeatureCommandsDetails.ts'
 import * as FeatureCommandsEnabled from '../FeatureCommandsEnabled/FeatureCommandsEnabled.ts'
 import * as FeatureCommandsVirtualDom from '../FeatureCommandsVirtualDom/FeatureCommandsVirtualDom.ts'
+import * as FeatureDataCollectionDetails from '../FeatureDataCollectionDetails/FeatureDataCollectionDetails.ts'
+import * as FeatureDataCollectionEnabled from '../FeatureDataCollectionEnabled/FeatureDataCollectionEnabled.ts'
+import * as FeatureDataCollectionVirtualDom from '../FeatureDataCollectionVirtualDom/FeatureDataCollectionVirtualDom.ts'
 import * as FeatureJsonValidationDetails from '../FeatureJsonValidationDetails/FeatureJsonValidationDetails.ts'
 import * as FeatureJsonValidationEnabled from '../FeatureJsonValidationEnabled/FeatureJsonValidationEnabled.ts'
 import * as FeatureJsonValidationVirtualDom from '../FeatureJsonValidationVirtualDom/FeatureJsonValidationVirtualDom.ts'
@@ -93,6 +96,13 @@ export const registerAllFeatures = (): void => {
     getVirtualDom: FeatureRuntimeStatusVirtualDom.getRuntimeStatusVirtualDom,
     id: InputName.RuntimeStatus,
     isEnabled: FeatureRuntimeStatusEnabled.featureRuntimeStatusEnabled,
+  })
+  register({
+    getDetails: FeatureDataCollectionDetails.getDataCollectionDetails,
+    getLabel: ExtensionDetailStrings.dataCollection,
+    getVirtualDom: FeatureDataCollectionVirtualDom.getDataCollectionVirtualDom,
+    id: InputName.DataCollection,
+    isEnabled: FeatureDataCollectionEnabled.featureDataCollectionEnabled,
   })
   register({
     getDetails: FeatureSecurityDetails.getSecurityDetails,
