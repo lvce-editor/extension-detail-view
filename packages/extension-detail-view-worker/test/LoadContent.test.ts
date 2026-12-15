@@ -19,6 +19,10 @@ beforeAll(() => {
 
 afterEach(clearRegistry)
 
+const isReadmeRender = (invocation: readonly unknown[]): boolean => {
+  return invocation[0] === 'Markdown.render' && invocation[1] === '# Test README Content'
+}
+
 // Independent RPC calls are issued concurrently, so their order is not fixed.
 // Assert the same calls were made, each exactly once.
 const expectInvocationsInAnyOrder = (actual: readonly unknown[], expected: unknown[]): void => {
@@ -439,7 +443,7 @@ test('loadContent - selects first available feature when saved feature is unavai
     ['Preferences.get', 'application.linkProtectionEnabled'],
   ])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
 })
 
 test('loadContent - loads the selected feature details when restoring the features tab', async () => {
@@ -525,7 +529,7 @@ test('loadContent - loads the selected feature details when restoring the featur
   expect(getDetails).toHaveBeenCalledWith(mockExtension, '/test/path', 'https:', 'test-app/extension-readme-markdown-cache')
   expect(mockRendererRpc.invocations.length).toBeGreaterThan(0)
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
 })
 
 test('loadContent - loads changelog content when restoring the changelog tab', async () => {
@@ -672,4 +676,103 @@ test('loadContent - with different platform', async () => {
   ])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
   expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
+})
+
+const createReadmeOnlyMocks = (): {
+  mockExtension: any
+  mockFileSystemRpc: ReturnType<typeof FileSystemWorker.registerMockRpc>
+  mockMarkdownRpc: ReturnType<typeof MarkdownWorker.registerMockRpc>
+  mockRendererRpc: ReturnType<typeof RendererWorker.registerMockRpc>
+} => {
+  const mockExtension: any = {
+    builtin: false,
+    description: 'A test extension',
+    id: 'test-extension',
+    name: 'Test Extension',
+    path: '/test/path',
+    uri: 'https://example.com/test/uri',
+    version: '1.0.0',
+  }
+  const mockRendererRpc = RendererWorker.registerMockRpc({
+    'ExtensionManagement.getExtension': () => {
+      return mockExtension
+    },
+    'Layout.getApplicationName': () => {
+      return 'test-app'
+    },
+    'Layout.getCommit': () => {
+      return 'test-commit'
+    },
+    'Preferences.get': () => {
+      return true
+    },
+  })
+  const mockFileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.exists': () => {
+      return true
+    },
+    'FileSystem.getFolderSize': () => {
+      return 1024
+    },
+    'FileSystem.readFile': (uri: string) => {
+      return uri.endsWith('/CHANGELOG.md') ? '# Changelog\n\n## Version 1.0.0' : '# Test README Content'
+    },
+  })
+  const mockMarkdownRpc = MarkdownWorker.registerMockRpc({
+    'Markdown.getMarkdownDom': () => {
+      return []
+    },
+    'Markdown.getVirtualDom': () => {
+      return [{ childCount: 0, type: 1 }]
+    },
+    'Markdown.render': () => {
+      return '<h1>Test README Content</h1>'
+    },
+  })
+  return { mockExtension, mockFileSystemRpc, mockMarkdownRpc, mockRendererRpc }
+}
+
+test('loadContent - does not render the readme when restoring the changelog tab', async () => {
+  const { mockFileSystemRpc, mockMarkdownRpc, mockRendererRpc } = createReadmeOnlyMocks()
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uri: 'extension-detail://test-extension',
+  }
+
+  const result = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Changelog })
+
+  expect(result.selectedTab).toBe(InputName.Changelog)
+  expect(result.detailsVirtualDom).toEqual([])
+  expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
+  expect(mockFileSystemRpc.invocations).toContainEqual(['FileSystem.readFile', 'https://example.com/test/uri/README.md'])
+  expect(mockRendererRpc.invocations.length).toBeGreaterThan(0)
+})
+
+test('loadContent - loads the raw readme without rendering it when restoring the contents tab', async () => {
+  const { mockMarkdownRpc } = createReadmeOnlyMocks()
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uri: 'extension-detail://test-extension',
+  }
+
+  const result = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Contents })
+
+  expect(result.selectedTab).toBe(InputName.Contents)
+  expect(result.contentFileContent).toBe('# Test README Content')
+  expect(result.detailsVirtualDom).toEqual([])
+  expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
+})
+
+test('loadContent - still renders the readme when restoring the details tab', async () => {
+  const { mockMarkdownRpc } = createReadmeOnlyMocks()
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uri: 'extension-detail://test-extension',
+  }
+
+  const result = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Details })
+
+  expect(result.selectedTab).toBe(InputName.Details)
+  expect(result.detailsVirtualDom.length).toBeGreaterThan(0)
+  expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(1)
 })
