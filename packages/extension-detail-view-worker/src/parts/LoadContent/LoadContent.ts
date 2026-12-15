@@ -119,8 +119,15 @@ const loadContentInternal = async (
       existsFile(changelogUrl),
     ])
   const cacheName = `${applicationName}/extension-readme-markdown-cache`
+  const { changelogScrollTop, readmeScrollTop, selectedFeature, selectedTab } = RestoreState.restoreState(savedState)
+  const normalizedSelectedTab = !contentsEnabled && selectedTab === InputName.Contents ? InputName.Details : selectedTab
   const loadReadme = async (): Promise<{ detailsVirtualDom: Awaited<ReturnType<typeof getMarkdownVirtualDom>>; readmeContent: string }> => {
+    // The raw readme is always needed for the Contents tab, but the markdown render is only displayed on the Details tab.
+    // selectTabDetails renders it lazily when the user switches to Details.
     const readmeContent = hasReadme ? await GetExtensionReadme.loadReadmeContent(readmeUri) : ExtensionDetailStrings.noReadmeFound()
+    if (normalizedSelectedTab !== InputName.Details) {
+      return { detailsVirtualDom: [], readmeContent }
+    }
     const readmeHtml = await RenderMarkdown.renderMarkdown(
       readmeContent,
       {
@@ -169,12 +176,10 @@ const loadContentInternal = async (
     extension.hasWorkspace === true,
   )
   const size = GetViewletSize.getViewletSize(width)
-  const { changelogScrollTop, readmeScrollTop, selectedFeature, selectedTab } = RestoreState.restoreState(savedState)
   const features = FeatureRegistry.getFeatures(selectedFeature || InputName.Theme, extension)
   const actualSelectedFeature = features.find((feature) => feature.selected)?.id || ''
   const hasFeatures = features.length > 0
   const hasGithubReleases = Boolean(getGithubRepository(extension))
-  const normalizedSelectedTab = !contentsEnabled && selectedTab === InputName.Contents ? InputName.Details : selectedTab
   const tabs: readonly Tab[] = GetTabs.getTabs(normalizedSelectedTab, hasReadme, hasFeatures, hasChangelog || hasGithubReleases, contentsEnabled)
   const enabledTabs = tabs.filter(isEnabled)
   const contentReadmeUri = contentEntries.find((entry) => entry.name === 'README.md')?.uri || ''
