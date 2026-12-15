@@ -1,4 +1,5 @@
 import { mergeClassNames, AriaRoles, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { Extension } from '../Extension/Extension.ts'
 import type { SecurityEntry } from '../SecurityEntry/SecurityEntry.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
@@ -38,7 +39,7 @@ const getEntry = (entry: SecurityEntry): readonly VirtualDomNode[] => {
   ]
 }
 
-export const getSecurityVirtualDom = (extension: any): readonly VirtualDomNode[] => {
+export const getSecurityVirtualDom = (extension: Extension): readonly VirtualDomNode[] => {
   const entries = getSecurityInfo(extension)
   return [
     securityPanelNode,

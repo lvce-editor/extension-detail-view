@@ -1,3 +1,4 @@
+import type { ExtensionSetting } from '../Extension/Extension.ts'
 import type { Row } from '../Row/Row.ts'
 import * as TableCellType from '../TableCellType/TableCellType.ts'
 
@@ -25,7 +26,7 @@ const getDefaultValueText = (defaultValue: unknown): string => {
   }
 }
 
-export const getSettingsTableEntry = (setting: any): Row => {
+export const getSettingsTableEntry = (setting: ExtensionSetting): Row => {
   const { default: defaultValue, description, id, label } = setting
   const descriptionValue = getDescriptionValue(description, label)
   const defaultText = getDefaultValueText(defaultValue)

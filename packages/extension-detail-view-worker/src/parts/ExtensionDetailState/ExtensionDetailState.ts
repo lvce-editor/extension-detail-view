@@ -1,6 +1,7 @@
 import type { ActivationEntry } from '../ActivationEntry/ActivationEntry.ts'
 import type { Category } from '../Category/Category.ts'
 import type { ContentEntry } from '../ContentEntry/ContentEntry.ts'
+import type { Extension } from '../Extension/Extension.ts'
 import type { Feature } from '../Feature/Feature.ts'
 import type { ExtensionDetailButton } from '../GetExtensionDetailButtons/ExtensionDetailButton.ts'
 import type { MoreInfoEntry } from '../MoreInfoEntry/MoreInfoEntry.ts'
@@ -40,7 +41,7 @@ export interface ExtensionDetailState {
   readonly downloadCount: string
   readonly errorMessage: string
   readonly errorTitle: string
-  readonly extension: any
+  readonly extension: Extension
   readonly extensionId: string
   readonly extensionUri: string
   readonly extensionVersion: string

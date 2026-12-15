@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { Extension } from '../src/parts/Extension/Extension.ts'
 import * as ExtensionDetailStrings from '../src/parts/ExtensionDetailStrings/ExtensionDetailStrings.ts'
 import { getFeatureDetailsJsonValidation } from '../src/parts/GetFeatureDetailsJsonValidation/GetFeatureDetailsJsonValidation.ts'
 import * as GetJsonValidationTableEntries from '../src/parts/GetJsonValidationTableEntries/GetJsonValidationTableEntries.ts'
@@ -17,7 +18,7 @@ test('get json validation table entries with validations', () => {
       },
     ],
   }
-  const { jsonValidation } = getFeatureDetailsJsonValidation(extension)
+  const { jsonValidation } = getFeatureDetailsJsonValidation(extension as unknown as Extension)
   expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation || [])).toEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [

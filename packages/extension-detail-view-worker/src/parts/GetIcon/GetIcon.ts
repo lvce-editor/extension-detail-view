@@ -1,9 +1,10 @@
+import type { Extension } from '../Extension/Extension.ts'
 import * as Icon from '../Icon/Icon.ts'
 import * as IsLanguageBasicsExtension from '../IsLanguageBasicsExtension/IsLanguageBasicsExtension.ts'
 import * as IsThemeExtension from '../IsThemeExtension/IsThemeExtension.ts'
 import * as PlatformType from '../PlatformType/PlatformType.ts'
 
-export const getIcon = (extension: any, platform: number, assetDir: string): string => {
+export const getIcon = (extension: Extension | null | undefined, platform: number, assetDir: string): string => {
   if (!extension) {
     return Icon.extensionDefaultIcon(assetDir)
   }

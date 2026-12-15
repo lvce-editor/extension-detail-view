@@ -1,4 +1,5 @@
-export const getDownloadCount = (extension: any): string => {
+import type { Extension } from '../Extension/Extension.ts'
+export const getDownloadCount = (extension: Extension | null | undefined): string => {
   if (!extension) {
     return 'n/a'
   }
