@@ -1,3 +1,4 @@
+import type { Extension } from '../Extension/Extension.ts'
 import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDetailStrings.ts'
 
 export interface DataCollectionInfo {
@@ -9,10 +10,14 @@ const isNonEmptyString = (value: unknown): value is string => {
   return typeof value === 'string' && value.length > 0
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> => {
+  return typeof value === 'object' && value !== null
+}
+
 // extension.json: "dataCollection": { "collects": boolean, "types": string[] }
-export const getDataCollectionInfo = (extension: any): DataCollectionInfo => {
+export const getDataCollectionInfo = (extension: Extension): DataCollectionInfo => {
   const dataCollection = extension?.dataCollection
-  if (!dataCollection || typeof dataCollection !== 'object' || typeof dataCollection.collects !== 'boolean') {
+  if (!isRecord(dataCollection) || typeof dataCollection.collects !== 'boolean') {
     return { message: ExtensionDetailStrings.dataCollectionNotDeclared(), types: [] }
   }
   if (!dataCollection.collects) {

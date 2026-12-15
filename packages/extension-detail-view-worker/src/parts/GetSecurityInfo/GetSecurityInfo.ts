@@ -1,3 +1,4 @@
+import type { Extension } from '../Extension/Extension.ts'
 import type { SecurityEntry } from '../SecurityEntry/SecurityEntry.ts'
 import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDetailStrings.ts'
 
@@ -24,14 +25,18 @@ const getDirectiveSources = (policies: readonly unknown[], directiveName: string
   return sources
 }
 
-const asArray = (value: unknown): readonly any[] => {
+const asArray = (value: unknown): readonly unknown[] => {
   return Array.isArray(value) ? value : []
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => {
+  return typeof value === 'object' && value !== null
 }
 
 const getNestedPolicies = (items: unknown): readonly unknown[] => {
   const policies: unknown[] = []
   for (const item of asArray(items)) {
-    if (Array.isArray(item?.contentSecurityPolicy)) {
+    if (isRecord(item) && Array.isArray(item.contentSecurityPolicy)) {
       policies.push(...item.contentSecurityPolicy)
     }
   }
@@ -41,14 +46,18 @@ const getNestedPolicies = (items: unknown): readonly unknown[] => {
 const getIframePolicies = (views: unknown): readonly string[] => {
   const policies: string[] = []
   for (const view of asArray(views)) {
-    if (typeof view?.iframe?.csp === 'string') {
-      policies.push(view.iframe.csp)
+    if (!isRecord(view) || !isRecord(view.iframe)) {
+      continue
+    }
+    const { csp } = view.iframe
+    if (typeof csp === 'string') {
+      policies.push(csp)
     }
   }
   return policies
 }
 
-const getManifestPolicies = (extension: any): readonly unknown[] => {
+const getManifestPolicies = (extension: Extension): readonly unknown[] => {
   return [
     ...asArray(extension?.contentSecurityPolicy),
     ...getNestedPolicies(extension?.rpc),
@@ -87,7 +96,7 @@ const getNetworkRequests = (hasNodeCode: boolean, hasBrowserCode: boolean, isIso
   return 'No'
 }
 
-export const getSecurityInfo = (extension: any): readonly SecurityEntry[] => {
+export const getSecurityInfo = (extension: Extension): readonly SecurityEntry[] => {
   const hasNodeCode = isNonEmptyString(extension?.main)
   const hasBrowserCode = isNonEmptyString(extension?.browser)
   const isIsolated = hasBrowserCode && extension?.isolated === true

@@ -3,7 +3,8 @@ import type { ExtensionDetailState } from '../ExtensionDetailState/ExtensionDeta
 
 export const handleClickSize = async (state: ExtensionDetailState): Promise<ExtensionDetailState> => {
   const { extension } = state
-  const { uri } = extension
+  // uri is optional in the manifest; the previously untyped value is passed through unchanged.
+  const uri = extension.uri as string
   await RendererWorker.openNativeFolder(uri)
   return state
 }

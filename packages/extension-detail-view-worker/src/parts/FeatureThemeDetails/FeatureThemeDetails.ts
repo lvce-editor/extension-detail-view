@@ -1,10 +1,11 @@
+import type { Extension } from '../Extension/Extension.ts'
 import type { FeatureState } from '../FeatureState/FeatureState.ts'
 import { getThemeDetailsVirtualDom } from '../GetThemeDetailsVirtualDom/GetThemeDetailsVirtualDom.ts'
 
 export type FeatureThemeState = FeatureState<'themesMarkdownDom'>
 
 export const getThemeDetails = async (
-  extension: any,
+  extension: Extension,
   _baseUrl: string,
   _locationProtocol: string,
   _cacheName: string,

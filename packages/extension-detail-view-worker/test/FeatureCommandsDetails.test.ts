@@ -4,8 +4,8 @@ import * as FeatureCommandsDetails from '../src/parts/FeatureCommandsDetails/Fea
 test('getCommandsDetails should return command details', async () => {
   const extension = {
     commands: [
-      { command: 'extension.command1', title: 'Command 1' },
-      { command: 'extension.command2', title: 'Command 2' },
+      { id: 'extension.command1', label: 'Command 1' },
+      { id: 'extension.command2', label: 'Command 2' },
     ],
   }
 

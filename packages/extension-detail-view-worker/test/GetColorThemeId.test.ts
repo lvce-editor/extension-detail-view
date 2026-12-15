@@ -1,4 +1,5 @@
 import { test, expect } from '@jest/globals'
+import type { Extension } from '../src/parts/Extension/Extension.ts'
 import { getColorThemeId } from '../src/parts/GetColorThemeId/GetColorThemeId.ts'
 
 test('getColorThemeId returns undefined for null extension', () => {
@@ -26,7 +27,7 @@ test('getColorThemeId returns undefined for extension with empty colorThemes arr
 test('getColorThemeId returns id from first colorTheme', () => {
   const extension = {
     colorThemes: [{ id: 'theme-id-1' }, { id: 'theme-id-2' }],
-  }
+  } as unknown as Extension
   const result = getColorThemeId(extension)
   expect(result).toBe('theme-id-1')
 })
@@ -48,7 +49,7 @@ test('getColorThemeId prefers id over label', () => {
 })
 
 test('getColorThemeId returns undefined when colorThemes is not an array', () => {
-  const extension = { colorThemes: 'not-an-array' }
+  const extension = { colorThemes: 'not-an-array' } as unknown as Extension
   const result = getColorThemeId(extension)
   expect(result).toBeUndefined()
 })

@@ -1,4 +1,5 @@
-export const getRating = (extension: any): string => {
+import type { Extension } from '../Extension/Extension.ts'
+export const getRating = (extension: Extension | null | undefined): string => {
   if (!extension) {
     return 'n/a'
   }
@@ -20,7 +21,7 @@ export const getRating = (extension: any): string => {
   return rating.toFixed(1)
 }
 
-export const getRatingCount = (extension: any): string => {
+export const getRatingCount = (extension: Extension | null | undefined): string => {
   if (!extension) {
     return ''
   }

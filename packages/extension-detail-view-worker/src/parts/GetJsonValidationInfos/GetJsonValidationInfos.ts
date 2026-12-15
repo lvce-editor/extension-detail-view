@@ -1,3 +1,4 @@
+import type { ExtensionJsonValidation } from '../Extension/Extension.ts'
 import { existsJson } from '../ExistsJson/ExistsJson.ts'
 import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDetailStrings.ts'
 import { getSchemaLinkUrl } from '../GetSchemaLinkUrl/GetSchemaLinkUrl.ts'
@@ -10,7 +11,10 @@ export interface JsonValidationInfo {
   readonly stringValue: string
 }
 
-export const getJsonValidationInfos = async (extensionUri: string, validations: readonly any[]): Promise<readonly JsonValidationInfo[]> => {
+export const getJsonValidationInfos = async (
+  extensionUri: string,
+  validations: readonly ExtensionJsonValidation[],
+): Promise<readonly JsonValidationInfo[]> => {
   const validationInfos: JsonValidationInfo[] = []
   for (const validation of validations) {
     const schema = validation.schema ?? validation.url

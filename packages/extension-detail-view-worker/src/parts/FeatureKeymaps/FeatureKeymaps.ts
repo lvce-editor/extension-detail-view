@@ -1,4 +1,5 @@
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { Extension } from '../Extension/Extension.ts'
 import type { FeatureState } from '../FeatureState/FeatureState.ts'
 import type { Row } from '../Row/Row.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
@@ -13,7 +14,7 @@ export const isEnabled = (extension: unknown): boolean => {
   return hasProperty(extension, 'keyMap') && typeof extension.keyMap === 'object' && extension.keyMap !== null
 }
 
-export const getDetails = async (extension: unknown): Promise<FeatureState<'extension'>> => ({ extension })
+export const getDetails = async (extension: Extension): Promise<FeatureState<'extension'>> => ({ extension })
 
 const asRecord = (value: unknown): Readonly<Record<string, unknown>> => {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Readonly<Record<string, unknown>>) : {}

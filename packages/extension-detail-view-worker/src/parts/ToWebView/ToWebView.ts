@@ -1,6 +1,7 @@
+import type { ExtensionWebView } from '../Extension/Extension.ts'
 import type { WebView } from '../WebView/WebView.ts'
 
-export const toWebView = (rawWebView: any): WebView => {
+export const toWebView = (rawWebView: ExtensionWebView): WebView => {
   const { contentSecurityPolicy, elements, id, selector } = rawWebView
   return {
     contentSecurityPolicyString: JSON.stringify(contentSecurityPolicy),

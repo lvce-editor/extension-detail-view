@@ -1,4 +1,5 @@
-export const getName = (extension: any): string => {
+import type { Extension } from '../Extension/Extension.ts'
+export const getName = (extension: Extension | null | undefined): string => {
   if (extension && extension.name) {
     return extension.name
   }

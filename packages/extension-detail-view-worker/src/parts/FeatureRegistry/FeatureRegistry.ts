@@ -1,3 +1,4 @@
+import type { Extension } from '../Extension/Extension.ts'
 import type { ExtensionDetailState } from '../ExtensionDetailState/ExtensionDetailState.ts'
 import type { Feature } from '../Feature/Feature.ts'
 import type { FeatureDefinition } from '../FeatureDefinition/FeatureDefinition.ts'
@@ -10,7 +11,7 @@ interface RegisteredFeature {
   readonly getLabel: () => string
   readonly getVirtualDom: FeatureDomHandler
   readonly id: string
-  readonly isEnabled: (extension: any) => boolean
+  readonly isEnabled: (extension: Extension) => boolean
 }
 
 const features: Record<string, RegisteredFeature> = Object.create(null)
@@ -19,7 +20,7 @@ export const register = <Key extends keyof ExtensionDetailState>(feature: Featur
   features[feature.id] = feature
 }
 
-export const getFeatures = (selectedFeature: string, extension: any): readonly Feature[] => {
+export const getFeatures = (selectedFeature: string, extension: Extension): readonly Feature[] => {
   const allFeatures = Object.values(features)
   const enabledFeatures = allFeatures.filter((item) => item.isEnabled(extension))
   const hasSelectedFeature = enabledFeatures.some((item) => item.id === selectedFeature)

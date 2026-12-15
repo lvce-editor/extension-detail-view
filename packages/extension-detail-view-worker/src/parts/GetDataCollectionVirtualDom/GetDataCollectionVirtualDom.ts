@@ -1,4 +1,5 @@
 import { AriaRoles, mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { Extension } from '../Extension/Extension.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDetailStrings.ts'
@@ -40,7 +41,7 @@ const getListNode = (childCount: number): VirtualDomNode => {
   }
 }
 
-export const getDataCollectionVirtualDom = (extension: any): readonly VirtualDomNode[] => {
+export const getDataCollectionVirtualDom = (extension: Extension): readonly VirtualDomNode[] => {
   const { message, types } = getDataCollectionInfo(extension)
   const listNodes: readonly VirtualDomNode[] =
     types.length === 0 ? [] : [getListNode(types.length), ...types.flatMap((type) => [listItemNode, text(type)])]
