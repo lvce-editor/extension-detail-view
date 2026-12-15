@@ -24,7 +24,8 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
     await expect(featuresTab).toBeVisible()
     await ExtensionDetail.selectFeatures()
     const features = Locator('.FeaturesList > button.Feature')
-    await expect(features).toHaveCount(1)
-    await expect(features).toHaveText('Security')
+    await expect(features).toHaveCount(2)
+    await expect(features.nth(0)).toHaveText('Data Collection')
+    await expect(features.nth(1)).toHaveText('Security')
   }
 }
