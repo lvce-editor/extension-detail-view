@@ -173,6 +173,26 @@ export const runtimeStatus = (): string => {
   return I18nString.i18nString(UiStrings.RuntimeStatus)
 }
 
+export const dataCollection = (): string => {
+  return I18nString.i18nString(UiStrings.DataCollection)
+}
+
+export const dataCollectionCollects = (): string => {
+  return I18nString.i18nString(UiStrings.DataCollectionCollects)
+}
+
+export const dataCollectionNone = (): string => {
+  return I18nString.i18nString(UiStrings.DataCollectionNone)
+}
+
+export const dataCollectionNotDeclared = (): string => {
+  return I18nString.i18nString(UiStrings.DataCollectionNotDeclared)
+}
+
+export const dataCollectionUnspecified = (): string => {
+  return I18nString.i18nString(UiStrings.DataCollectionUnspecified)
+}
+
 export const security = (): string => {
   return I18nString.i18nString(UiStrings.Security)
 }
