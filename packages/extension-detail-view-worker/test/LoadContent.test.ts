@@ -19,6 +19,13 @@ beforeAll(() => {
 
 afterEach(clearRegistry)
 
+// Independent RPC calls are issued concurrently, so their order is not fixed.
+// Assert the same calls were made, each exactly once.
+const expectInvocationsInAnyOrder = (actual: readonly unknown[], expected: unknown[]): void => {
+  expect(actual).toHaveLength(expected.length)
+  expect(actual).toEqual(expect.arrayContaining(expected))
+}
+
 test('loadContent - successful load', async () => {
   using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.getLanguages': () => [{ extensions: ['.js'], id: 'javascript', tokenize: '/extensions/javascript/tokenize.js' }],
@@ -115,7 +122,7 @@ test('loadContent - successful load', async () => {
   expect(result.sizeValue).toBeDefined()
   expect(result.hasColorTheme).toBeDefined()
   expect(result.settingsButtonEnabled).toBe(true)
-  expect(mockRendererRpc.invocations).toEqual([
+  expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
     ['Preferences.get', 'workbench.colorTheme'],
     ['Preferences.getAll'],
@@ -184,10 +191,79 @@ test('loadContent - unexpected load error', async () => {
     extensionId: 'test-extension',
     initial: false,
   })
-  expect(mockRpc.invocations).toEqual([
-    ['ExtensionManagement.getExtension', 'test-extension'],
-    ['Preferences.get', 'workbench.colorTheme'],
-  ])
+  // The lookups run concurrently, so every failing preference read is issued before the first rejection is handled.
+  expect(mockRpc.invocations).toEqual(
+    expect.arrayContaining([
+      ['ExtensionManagement.getExtension', 'test-extension'],
+      ['Preferences.get', 'workbench.colorTheme'],
+    ]),
+  )
+})
+
+test('loadContent - error in a parallel branch produces the same error state', async () => {
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getLanguages': () => [],
+  })
+  using mockRendererRpc = RendererWorker.registerMockRpc({
+    'ExtensionManagement.getExtension': () => {
+      return {
+        id: 'test-extension',
+        name: 'Test Extension',
+        path: '/test/path',
+        uri: '/test/uri',
+      }
+    },
+    'Layout.getApplicationName': () => {
+      return 'test-app'
+    },
+    'Layout.getCommit': () => {
+      return 'test-commit'
+    },
+    'Preferences.get': () => {
+      return true
+    },
+  })
+  using mockFileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.exists': () => {
+      return true
+    },
+    'FileSystem.getFolderSize': () => {
+      return 1024
+    },
+    'FileSystem.readDirWithFileTypes': () => [],
+    'FileSystem.readFile': () => {
+      return '# Test README Content'
+    },
+  })
+  using mockMarkdownRpc = MarkdownWorker.registerMockRpc({
+    'Markdown.getMarkdownDom': () => {
+      return [{ children: ['Test README Content'], type: 'h1' }]
+    },
+    'Markdown.getVirtualDom': () => {
+      return [{ children: ['Test README Content'], type: 'h1' }]
+    },
+    'Markdown.render': () => {
+      throw new Error('Markdown render failed')
+    },
+  })
+
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uri: 'extension-detail://test-extension',
+  }
+
+  const result = await LoadContent.loadContent(state, 1, {}, true)
+
+  expect(result).toMatchObject({
+    errorMessage: 'The extension details could not be loaded: Markdown render failed',
+    errorTitle: 'Unable to load extension',
+    extensionId: 'test-extension',
+    initial: false,
+  })
+  expect(mockExtensionManagementRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockRendererRpc.invocations).toContainEqual(['Layout.getCommit'])
+  expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockMarkdownRpc.invocations).toContainEqual(['Markdown.render', '# Test README Content', expect.anything()])
 })
 
 test('loadContent - with builtin extension', async () => {
@@ -248,7 +324,7 @@ test('loadContent - with builtin extension', async () => {
   expect(result.extension).toEqual(mockExtension)
   expect(result.badge).toBe('builtin')
   expect(result.marketplaceEntries).toEqual([])
-  expect(mockRendererRpc.invocations).toEqual([
+  expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'builtin.language-basics-java'],
     ['Preferences.get', 'workbench.colorTheme'],
     ['Preferences.getAll'],
@@ -352,7 +428,7 @@ test('loadContent - selects first available feature when saved feature is unavai
     },
   ])
   expect(result.selectedTab).toBe('details')
-  expect(mockRendererRpc.invocations).toEqual([
+  expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
     ['Preferences.get', 'workbench.colorTheme'],
     ['Preferences.getAll'],
@@ -584,7 +660,7 @@ test('loadContent - with different platform', async () => {
   const result: ExtensionDetailState = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Contents })
 
   expect(result.extension).toEqual(mockExtension)
-  expect(mockRendererRpc.invocations).toEqual([
+  expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
     ['Preferences.get', 'workbench.colorTheme'],
     ['Preferences.getAll'],
