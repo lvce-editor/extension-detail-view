@@ -48,6 +48,7 @@ export const createDefaultState = (): ExtensionDetailState => {
     installationEntries: [],
     jsonValidation: [],
     lastUpdated: null,
+    linkBrowser: '',
     linkProtectionEnabled: false,
     locationHost: '',
     locationProtocol: '',

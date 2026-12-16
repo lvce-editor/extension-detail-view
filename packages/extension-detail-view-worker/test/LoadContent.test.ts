@@ -19,6 +19,14 @@ beforeAll(() => {
 
 afterEach(clearRegistry)
 
+const preferenceKeys = [
+  'workbench.colorTheme',
+  'workbnech.colorTheme',
+  'extensionsShowContents',
+  'application.linkProtectionEnabled',
+  'extensions.linkBrowser',
+]
+
 const isReadmeRender = (invocation: readonly unknown[]): boolean => {
   return invocation[0] === 'Markdown.render' && invocation[1] === '# Test README Content'
 }
@@ -55,8 +63,8 @@ test('loadContent - successful load', async () => {
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
 
@@ -128,13 +136,9 @@ test('loadContent - successful load', async () => {
   expect(result.settingsButtonEnabled).toBe(true)
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
-    ['Preferences.get', 'workbench.colorTheme'],
-    ['Preferences.getAll'],
-    ['Preferences.get', 'workbnech.colorTheme'],
+    ['Preferences.getMany', preferenceKeys],
     ['Layout.getApplicationName'],
     ['Layout.getCommit'],
-    ['Preferences.get', 'extensionsShowContents'],
-    ['Preferences.get', 'application.linkProtectionEnabled'],
   ])
   expect(mockFileSystemRpc.invocations).toEqual([
     ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/README.md'],
@@ -177,7 +181,7 @@ test('loadContent - unexpected load error', async () => {
         path: '/test/path',
       }
     },
-    'Preferences.get': () => {
+    'Preferences.getMany': () => {
       throw new Error('Network request failed')
     },
   })
@@ -195,11 +199,10 @@ test('loadContent - unexpected load error', async () => {
     extensionId: 'test-extension',
     initial: false,
   })
-  // The lookups run concurrently, so every failing preference read is issued before the first rejection is handled.
   expect(mockRpc.invocations).toEqual(
     expect.arrayContaining([
       ['ExtensionManagement.getExtension', 'test-extension'],
-      ['Preferences.get', 'workbench.colorTheme'],
+      ['Preferences.getMany', preferenceKeys],
     ]),
   )
 })
@@ -223,8 +226,8 @@ test('loadContent - error in a parallel branch produces the same error state', a
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
   using mockFileSystemRpc = FileSystemWorker.registerMockRpc({
@@ -289,8 +292,8 @@ test('loadContent - with builtin extension', async () => {
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
 
@@ -330,13 +333,9 @@ test('loadContent - with builtin extension', async () => {
   expect(result.marketplaceEntries).toEqual([])
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'builtin.language-basics-java'],
-    ['Preferences.get', 'workbench.colorTheme'],
-    ['Preferences.getAll'],
-    ['Preferences.get', 'workbnech.colorTheme'],
+    ['Preferences.getMany', preferenceKeys],
     ['Layout.getApplicationName'],
     ['Layout.getCommit'],
-    ['Preferences.get', 'extensionsShowContents'],
-    ['Preferences.get', 'application.linkProtectionEnabled'],
   ])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
   expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
@@ -362,8 +361,8 @@ test('loadContent - selects first available feature when saved feature is unavai
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
 
@@ -434,13 +433,9 @@ test('loadContent - selects first available feature when saved feature is unavai
   expect(result.selectedTab).toBe('details')
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
-    ['Preferences.get', 'workbench.colorTheme'],
-    ['Preferences.getAll'],
-    ['Preferences.get', 'workbnech.colorTheme'],
+    ['Preferences.getMany', preferenceKeys],
     ['Layout.getApplicationName'],
     ['Layout.getCommit'],
-    ['Preferences.get', 'extensionsShowContents'],
-    ['Preferences.get', 'application.linkProtectionEnabled'],
   ])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
   expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
@@ -483,8 +478,8 @@ test('loadContent - loads the selected feature details when restoring the featur
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
 
@@ -555,8 +550,8 @@ test('loadContent - loads changelog content when restoring the changelog tab', a
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
 
@@ -626,8 +621,8 @@ test('loadContent - with different platform', async () => {
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': (key: string) => {
-      return key !== 'extensionsShowContents'
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map((key) => key !== 'extensionsShowContents')
     },
   })
 
@@ -666,13 +661,9 @@ test('loadContent - with different platform', async () => {
   expect(result.extension).toEqual(mockExtension)
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
-    ['Preferences.get', 'workbench.colorTheme'],
-    ['Preferences.getAll'],
-    ['Preferences.get', 'workbnech.colorTheme'],
+    ['Preferences.getMany', preferenceKeys],
     ['Layout.getApplicationName'],
     ['Layout.getCommit'],
-    ['Preferences.get', 'extensionsShowContents'],
-    ['Preferences.get', 'application.linkProtectionEnabled'],
   ])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
   expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
@@ -703,8 +694,8 @@ const createReadmeOnlyMocks = (): {
     'Layout.getCommit': () => {
       return 'test-commit'
     },
-    'Preferences.get': () => {
-      return true
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
     },
   })
   const mockFileSystemRpc = FileSystemWorker.registerMockRpc({
@@ -775,4 +766,45 @@ test('loadContent - still renders the readme when restoring the details tab', as
   expect(result.selectedTab).toBe(InputName.Details)
   expect(result.detailsVirtualDom.length).toBeGreaterThan(0)
   expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(1)
+})
+
+test('loadContent - loads all preferences with one call', async () => {
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getLanguages': () => [],
+  })
+  using mockRendererRpc = RendererWorker.registerMockRpc({
+    'ExtensionManagement.getExtension': () => {
+      return { id: 'test-extension', name: 'Test Extension', path: '/test/path', uri: '/test/uri' }
+    },
+    'Layout.getApplicationName': () => {
+      return 'test-app'
+    },
+    'Layout.getCommit': () => {
+      return 'test-commit'
+    },
+    'Preferences.getMany': () => {
+      return ['dark-theme', 'legacy-theme', 'true', true, 'simpleBrowser']
+    },
+  })
+  using mockFileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.exists': () => false,
+    'FileSystem.getFolderSize': () => 0,
+    'FileSystem.readDirWithFileTypes': () => [],
+  })
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uri: 'extension-detail://test-extension',
+  }
+
+  const result = await LoadContent.loadContent(state, 1, {})
+
+  expect(result.errorMessage).toBe('')
+  expect(result.currentColorThemeId).toBe('dark-theme')
+  expect(result.contentsEnabled).toBe(true)
+  expect(result.linkProtectionEnabled).toBe(true)
+  expect(result.linkBrowser).toBe('simpleBrowser')
+  const preferenceInvocations = mockRendererRpc.invocations.filter((invocation) => invocation[0].startsWith('Preferences.'))
+  expect(preferenceInvocations).toEqual([['Preferences.getMany', preferenceKeys]])
+  expect(mockExtensionManagementRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
 })

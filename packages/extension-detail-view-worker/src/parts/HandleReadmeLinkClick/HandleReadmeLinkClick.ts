@@ -7,7 +7,7 @@ const openSimpleBrowser = async (href: string): Promise<void> => {
   await RendererWorker.invoke('SimpleBrowser.setUrl', href)
 }
 
-export const handleReadmeLinkClick = async (linkProtectionEnabled: boolean, platform: number, href: string): Promise<void> => {
+export const handleReadmeLinkClick = async (linkProtectionEnabled: boolean, linkBrowser: string, platform: number, href: string): Promise<void> => {
   // TODO what to do about relative links? open them in editor?
   // TODO what to do about mail links?
   if (linkProtectionEnabled) {
@@ -17,8 +17,7 @@ export const handleReadmeLinkClick = async (linkProtectionEnabled: boolean, plat
       return
     }
   }
-  const browser = await RendererWorker.getPreference('extensions.linkBrowser')
-  if (browser === 'simpleBrowser') {
+  if (linkBrowser === 'simpleBrowser') {
     // Showing the preview resizes this view. Let the click finish so the resize can run.
     void openSimpleBrowser(href).catch(Logger.error)
     return
