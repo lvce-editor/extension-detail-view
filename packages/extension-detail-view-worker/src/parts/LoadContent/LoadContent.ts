@@ -12,14 +12,11 @@ import { getApplicationName } from '../GetApplicationName/GetApplicationName.ts'
 import * as GetBaseUrl from '../GetBaseUrl/GetBaseUrl.ts'
 import { getColorThemeId, getColorThemeLabel } from '../GetColorThemeId/GetColorThemeId.ts'
 import { getCommit } from '../GetCommit/GetCommit.ts'
-import { getContentsEnabled } from '../GetContentsEnabled/GetContentsEnabled.ts'
-import { getCurrentColorTheme } from '../GetCurrentColorThemeId/GetCurrentColorThemeId.ts'
 import { getErrorMessage } from '../GetErrorMessage/GetErrorMessage.ts'
 import { getExtensionDetailButtons } from '../GetExtensionDetailButtons/GetExtensionDetailButtons.ts'
 import { getExtensionIdFromUri } from '../GetExtensionIdFromUri/GetExtensionIdFromUri.ts'
 import { getExtensionUri } from '../GetExtensionUri/GetExtensionUri.ts'
 import { getGithubRepository } from '../GetGithubRepository/GetGithubRepository.ts'
-import { getLinkProtectionEnabled } from '../GetLinkProtectionEnabled/GetLinkProtectionEnabled.ts'
 import { getMarkdownVirtualDom } from '../GetMarkdownVirtualDom/GetMarkdownVirtualDom.ts'
 import { getOpenUri } from '../GetOpenUri/GetOpenUri.ts'
 import { getResponsiveLayout } from '../GetResponsiveLayout/GetResponsiveLayout.ts'
@@ -31,6 +28,7 @@ import * as InputSource from '../InputSource/InputSource.ts'
 import { isBuiltinExtension } from '../IsBuiltinExtension/IsBuiltinExtension.ts'
 import * as LoadContentEntries from '../LoadContentEntries/LoadContentEntries.ts'
 import * as LoadHeaderContent from '../LoadHeaderContent/LoadHeaderContent.ts'
+import { loadPreferences } from '../LoadPreferences/LoadPreferences.ts'
 import * as GetExtensionReadme from '../LoadReadmeContent/LoadReadmeContent.ts'
 import { loadSideBarContent } from '../LoadSideBarContent/LoadSideBarContent.ts'
 import * as ParseCreated from '../ParseCreated/ParseCreated.ts'
@@ -107,17 +105,15 @@ const loadContentInternal = async (
   const created = ParseCreated.parseCreated(extension)
   const lastUpdated = ParseLastUpdated.parseLastUpdated(extension)
   // These lookups do not depend on each other, so they run concurrently.
-  const [currentColorThemeId, applicationName, commit, languages, contentsEnabled, linkProtectionEnabled, hasReadme, hasChangelog] =
-    await settleInOrder([
-      getCurrentColorTheme(),
-      getApplicationName(),
-      getCommit(),
-      getSyntaxLanguages(platform, assetDir),
-      getContentsEnabled(),
-      getLinkProtectionEnabled(),
-      existsFile(readmeUri),
-      existsFile(changelogUrl),
-    ])
+  const [preferences, applicationName, commit, languages, hasReadme, hasChangelog] = await settleInOrder([
+    loadPreferences(),
+    getApplicationName(),
+    getCommit(),
+    getSyntaxLanguages(platform, assetDir),
+    existsFile(readmeUri),
+    existsFile(changelogUrl),
+  ])
+  const { contentsEnabled, currentColorThemeId, linkBrowser, linkProtectionEnabled } = preferences
   const cacheName = `${applicationName}/extension-readme-markdown-cache`
   const { changelogScrollTop, readmeScrollTop, selectedFeature, selectedTab } = RestoreState.restoreState(savedState)
   const normalizedSelectedTab = !contentsEnabled && selectedTab === InputName.Contents ? InputName.Details : selectedTab
@@ -219,6 +215,7 @@ const loadContentInternal = async (
     initial: false,
     installationEntries,
     lastUpdated,
+    linkBrowser,
     linkProtectionEnabled,
     locationHost,
     locationProtocol,

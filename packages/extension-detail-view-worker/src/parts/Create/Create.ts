@@ -50,6 +50,7 @@ export const create = (uid: number, uri: string, x: number, y: number, width: nu
     installationEntries: [],
     jsonValidation: [],
     lastUpdated: null,
+    linkBrowser: '',
     linkProtectionEnabled: false,
     locationHost: '',
     locationProtocol: '',

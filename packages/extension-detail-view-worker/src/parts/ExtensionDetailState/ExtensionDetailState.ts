@@ -58,6 +58,7 @@ export interface ExtensionDetailState {
   readonly installationEntries: readonly MoreInfoEntry[]
   readonly jsonValidation: readonly Row[]
   readonly lastUpdated: number | null
+  readonly linkBrowser: string
   readonly linkProtectionEnabled: boolean
   readonly locationHost: string
   readonly locationProtocol: string

@@ -22,10 +22,10 @@ export const handleResourceLinkClick = async (state: ExtensionDetailState, href:
     void RendererWorker.invoke('Main.openUri', href).catch(Logger.error)
     return state
   }
-  const { linkProtectionEnabled, platform } = state
+  const { linkBrowser, linkProtectionEnabled, platform } = state
   if (!href || !isExternalLink(href)) {
     return state
   }
-  await handleReadmeLinkClick(linkProtectionEnabled, platform, href)
+  await handleReadmeLinkClick(linkProtectionEnabled, linkBrowser, platform, href)
   return state
 }

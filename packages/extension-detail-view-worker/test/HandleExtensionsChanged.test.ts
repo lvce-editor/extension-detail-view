@@ -35,8 +35,7 @@ const registerMocks = (disabled: boolean): Disposable[] => {
       'ExtensionManagement.getExtension': () => extension,
       'Layout.getApplicationName': () => 'test-app',
       'Layout.getCommit': () => 'test-commit',
-      'Preferences.get': () => false,
-      'Preferences.getAll': () => ({}),
+      'Preferences.getMany': (keys: readonly string[]) => keys.map(() => false),
     }),
     FileSystemWorker.registerMockRpc({
       'FileSystem.exists': () => true,

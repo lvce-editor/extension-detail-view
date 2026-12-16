@@ -19,7 +19,6 @@ test.each(['http://example.com', 'https://example.com'])('opens an external reso
     'Open.openUrl': () => {
       /**/
     },
-    'Preferences.get': () => undefined,
   })
   const state = {
     ...createDefaultState(),
@@ -29,10 +28,7 @@ test.each(['http://example.com', 'https://example.com'])('opens an external reso
   const result = await handleResourceLinkClick(state, href)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
-    ['Preferences.get', 'extensions.linkBrowser'],
-    ['Open.openUrl', href],
-  ])
+  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
 })
 
 test('opens color theme file in editor', async () => {
@@ -63,4 +59,28 @@ test('opens a file link in the editor', async () => {
 
   expect(result).toBe(state)
   expect(mockRpc.invocations).toEqual([['Main.openUri', uri]])
+})
+
+test('opens an external resource link in the simple browser from the loaded preference', async () => {
+  const navigation = Promise.withResolvers<void>()
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Layout.showPreview': () => {
+      /**/
+    },
+    'SimpleBrowser.setUrl': () => navigation.resolve(),
+  })
+  const state = {
+    ...createDefaultState(),
+    linkBrowser: 'simpleBrowser',
+    platform: PlatformType.Web,
+  }
+
+  const result = await handleResourceLinkClick(state, 'https://example.com')
+  await navigation.promise
+
+  expect(result).toBe(state)
+  expect(mockRpc.invocations).toEqual([
+    ['Layout.showPreview', 'simple-browser://'],
+    ['SimpleBrowser.setUrl', 'https://example.com'],
+  ])
 })
