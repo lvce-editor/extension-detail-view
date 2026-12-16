@@ -1,26 +1,26 @@
 import { expect, test } from '@jest/globals'
 import * as ParseLastUpdated from '../src/parts/ParseLastUpdated/ParseLastUpdated.ts'
 
-test('parseLastUpdated returns null for undefined extension', () => {
-  expect(ParseLastUpdated.parseLastUpdated(undefined)).toBe(null)
+test('parseLastUpdated returns undefined for undefined extension', () => {
+  expect(ParseLastUpdated.parseLastUpdated(undefined)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null for null extension', () => {
-  expect(ParseLastUpdated.parseLastUpdated(null)).toBe(null)
+test('parseLastUpdated returns undefined for null extension', () => {
+  expect(ParseLastUpdated.parseLastUpdated(null)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null for non-object extension', () => {
-  expect(ParseLastUpdated.parseLastUpdated('string')).toBe(null)
+test('parseLastUpdated returns undefined for non-object extension', () => {
+  expect(ParseLastUpdated.parseLastUpdated('string')).toBe(undefined)
 })
 
-test('parseLastUpdated returns null when lastUpdated is undefined', () => {
+test('parseLastUpdated returns undefined when lastUpdated is undefined', () => {
   const extension = {}
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null when lastUpdated is null', () => {
+test('parseLastUpdated returns undefined when lastUpdated is null', () => {
   const extension = { lastUpdated: null }
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })
 
 test('parseLastUpdated returns milliseconds when lastUpdated is a millisecond timestamp', () => {
@@ -43,22 +43,22 @@ test('parseLastUpdated parses an ISO date string', () => {
   expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(1_705_294_800_000)
 })
 
-test('parseLastUpdated returns null when lastUpdated is an invalid string', () => {
+test('parseLastUpdated returns undefined when lastUpdated is an invalid string', () => {
   const extension = { lastUpdated: 'invalid' }
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null when lastUpdated is zero', () => {
+test('parseLastUpdated returns undefined when lastUpdated is zero', () => {
   const extension = { lastUpdated: 0 }
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null when lastUpdated is negative', () => {
+test('parseLastUpdated returns undefined when lastUpdated is negative', () => {
   const extension = { lastUpdated: -1 }
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })
 
-test('parseLastUpdated returns null for unsupported lastUpdated values', () => {
+test('parseLastUpdated returns undefined for unsupported lastUpdated values', () => {
   const extension = { lastUpdated: true }
-  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(null)
+  expect(ParseLastUpdated.parseLastUpdated(extension)).toBe(undefined)
 })

@@ -27,8 +27,8 @@ test('formatCreated uses English when the runtime locale is German', async () =>
   }
 })
 
-test('formatCreated returns n/a for null', () => {
-  expect(FormatCreated.formatCreated(null)).toBe('n/a')
+test('formatCreated returns n/a for undefined', () => {
+  expect(FormatCreated.formatCreated(undefined)).toBe('n/a')
 })
 
 test('formatCreated returns relative time for past date', () => {

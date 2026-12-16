@@ -1,8 +1,8 @@
 import { expect, test } from '@jest/globals'
 import * as FormatLastUpdated from '../src/parts/FormatLastUpdated/FormatLastUpdated.ts'
 
-test('formatLastUpdated returns n/a for null', () => {
-  expect(FormatLastUpdated.formatLastUpdated(null)).toBe('n/a')
+test('formatLastUpdated returns n/a for undefined', () => {
+  expect(FormatLastUpdated.formatLastUpdated(undefined)).toBe('n/a')
 })
 
 test('formatLastUpdated returns relative time for a past date', () => {

@@ -33,7 +33,7 @@ export interface ExtensionDetailState {
   readonly contentFileContent: string
   readonly contentSelectedUri: string
   readonly contentsEnabled: boolean
-  readonly created: number | null
+  readonly created: number | undefined
   readonly currentColorThemeId: string
   readonly description: string
   readonly detailsVirtualDom: readonly VirtualDomNode[]
@@ -58,7 +58,7 @@ export interface ExtensionDetailState {
   readonly initial: boolean
   readonly installationEntries: readonly MoreInfoEntry[]
   readonly jsonValidation: readonly Row[]
-  readonly lastUpdated: number | null
+  readonly lastUpdated: number | undefined
   readonly linkBrowser: string
   readonly linkProtectionEnabled: boolean
   readonly locationHost: string
