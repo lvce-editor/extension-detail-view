@@ -13,17 +13,17 @@ import * as MenuWorker from '../MenuWorker/MenuWorker.ts'
 export const listen = async (): Promise<void> => {
   registerCommands(CommandMap.commandMap)
   await RendererWorker.initializeRendererWorkerForWorker(CommandMap.commandMap)
-  const [dialogRpc, menuRpc] = await Promise.all([
-    LazyTransferMessagePortRpcParent.create({
-      commandMap: {},
-      send: RendererWorker.sendMessagePortToDialogWorker,
-    }),
-    LazyTransferMessagePortRpcParent.create({
-      commandMap: {},
-      send: async (port: MessagePort): Promise<void> => {
-        await RendererWorker.invokeAndTransfer('SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker', port)
-      },
-    }),
+  const dialogRpc = LazyTransferMessagePortRpcParent.create({
+    commandMap: {},
+    send: RendererWorker.sendMessagePortToDialogWorker,
+  })
+  const menuRpc = LazyTransferMessagePortRpcParent.create({
+    commandMap: {},
+    send: async (port: MessagePort): Promise<void> => {
+      await RendererWorker.invokeAndTransfer('SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker', port)
+    },
+  })
+  await Promise.all([
     initializeMarkdownWorker(),
     initializeFileSystemWorker(),
     initializeExtensionHostWorker(),

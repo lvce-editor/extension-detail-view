@@ -23,7 +23,7 @@ test('rejects an invalid live component state', async () => {
   ExtensionDetailStates.set(uid, state, state)
 
   await expect(setComponentState(uid, { ...state, uid: 103 })).rejects.toThrow('Extension Detail state uid must remain 102')
-  await expect(setComponentState(uid, [] as unknown)).rejects.toThrow('Extension Detail state must be an object')
+  await expect(setComponentState(uid, [] as never)).rejects.toThrow('Extension Detail state must be an object')
 })
 
 test('inspects the current virtual DOM without advancing rendered state', () => {
