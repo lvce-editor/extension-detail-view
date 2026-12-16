@@ -120,7 +120,7 @@ const renderGithubReleases = async (
 }
 
 export const selectTabChangelog = async (state: ExtensionDetailState): Promise<ExtensionDetailState> => {
-  const { assetDir, baseUrl, cacheName, extension, extensionUri, locationProtocol, platform } = state
+  const { assetDir, baseUrl, cacheName, changelogFileName, extension, extensionUri, locationProtocol, platform } = state
   const languages = await getSyntaxLanguages(platform, assetDir)
   const githubRepository = getGithubRepository(extension)
   let changelogDom: readonly VirtualDomNode[]
@@ -138,7 +138,7 @@ export const selectTabChangelog = async (state: ExtensionDetailState): Promise<E
       changelogDom = await getMarkdownVirtualDom(html, { scrollToTopEnabled: true })
     }
   } else {
-    const changelogContent = await LoadChangelogContent.loadChangelogContent(extensionUri)
+    const changelogContent = await LoadChangelogContent.loadChangelogContent(extensionUri, changelogFileName)
     const html = await renderChangelogMarkdown(changelogContent, { baseUrl, languages, linksExternal: true, locationProtocol }, cacheName)
     changelogDom = await getMarkdownVirtualDom(html, { scrollToTopEnabled: true })
   }

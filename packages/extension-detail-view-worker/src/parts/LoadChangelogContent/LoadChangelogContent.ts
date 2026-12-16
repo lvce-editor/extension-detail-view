@@ -10,9 +10,9 @@ interface IChangelogCache {
   readonly set: (uri: string, value: string) => Promise<void>
 }
 
-export const loadChangelogContent = async (path: string, cache: IChangelogCache = ChangelogCache): Promise<string> => {
+export const loadChangelogContent = async (path: string, changelogFileName: string, cache: IChangelogCache = ChangelogCache): Promise<string> => {
   try {
-    const changelogUrl = Path.join(path, 'CHANGELOG.md')
+    const changelogUrl = Path.join(path, changelogFileName)
     const cachedContent = await cache.get(changelogUrl)
     if (cachedContent !== undefined) {
       return cachedContent

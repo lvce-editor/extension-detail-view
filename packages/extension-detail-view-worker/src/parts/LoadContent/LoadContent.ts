@@ -73,7 +73,7 @@ const loadContentInternal = async (
   if (isTest) {
     savedState = undefined
   }
-  const { assetDir, uri, width } = state
+  const { assetDir, changelogFileName, readmeFileName, uri, width } = state
   const id = getExtensionIdFromUri(uri)
   const extension = await ExtensionManagement.getExtension(id, platform)
   if (!extension) {
@@ -93,8 +93,8 @@ const loadContentInternal = async (
     rating,
   } = headerData
   const extensionUri = getExtensionUri(unresolvedExtensionUri, platform, location.origin)
-  const readmeUri = Path.join(extensionUri, 'README.md')
-  const changelogUrl = Path.join(extensionUri, 'CHANGELOG.md')
+  const readmeUri = Path.join(extensionUri, readmeFileName)
+  const changelogUrl = Path.join(extensionUri, changelogFileName)
   const contentUri = getContentUri(unresolvedExtensionUri)
   const baseUrl = GetBaseUrl.getBaseUrl(extension.path, platform)
   // TODO maybe pass these as arguments also
@@ -178,7 +178,7 @@ const loadContentInternal = async (
   const hasGithubReleases = Boolean(getGithubRepository(extension))
   const tabs: readonly Tab[] = GetTabs.getTabs(normalizedSelectedTab, hasReadme, hasFeatures, hasChangelog || hasGithubReleases, contentsEnabled)
   const enabledTabs = tabs.filter(isEnabled)
-  const contentReadmeUri = contentEntries.find((entry) => entry.name === 'README.md')?.uri || ''
+  const contentReadmeUri = contentEntries.find((entry) => entry.name === readmeFileName)?.uri || ''
   const sizeValue = GetViewletSize.getViewletSize(width || 0)
   const loadedState: ExtensionDetailState = {
     ...state,

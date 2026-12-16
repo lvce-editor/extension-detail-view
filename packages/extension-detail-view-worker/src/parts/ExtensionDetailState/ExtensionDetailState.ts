@@ -22,6 +22,7 @@ export interface ExtensionDetailState {
   readonly buttons: readonly ExtensionDetailButton[]
   readonly cacheName: string
   readonly categories: readonly Category[]
+  readonly changelogFileName: string
   readonly changelogScrollTop: number
   readonly changelogVirtualDom: readonly VirtualDomNode[]
   readonly commands: readonly Row[]
@@ -70,6 +71,7 @@ export interface ExtensionDetailState {
   readonly platform: number
   readonly programmingLanguages: readonly Row[]
   readonly rating: string
+  readonly readmeFileName: string
   readonly readmeScrollTop: number
   readonly readmeUri: string
   readonly resources: readonly Resource[]
