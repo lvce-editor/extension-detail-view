@@ -1,16 +1,16 @@
 import { expect, test } from '@jest/globals'
 import * as ParseCreated from '../src/parts/ParseCreated/ParseCreated.ts'
 
-test('parseCreated returns null for undefined extension', () => {
-  expect(ParseCreated.parseCreated(undefined)).toBe(null)
+test('parseCreated returns undefined for undefined extension', () => {
+  expect(ParseCreated.parseCreated(undefined)).toBe(undefined)
 })
 
-test('parseCreated returns null when created is missing', () => {
-  expect(ParseCreated.parseCreated({})).toBe(null)
+test('parseCreated returns undefined when created is missing', () => {
+  expect(ParseCreated.parseCreated({})).toBe(undefined)
 })
 
-test('parseCreated returns null when created is invalid', () => {
-  expect(ParseCreated.parseCreated({ created: 'invalid' })).toBe(null)
+test('parseCreated returns undefined when created is invalid', () => {
+  expect(ParseCreated.parseCreated({ created: 'invalid' })).toBe(undefined)
 })
 
 test('parseCreated returns timestamp when created is an iso date string', () => {

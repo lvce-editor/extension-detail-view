@@ -22,8 +22,8 @@ export const getInstallationEntries = (
   extensionVersion: string,
   extensionUri: string,
   showSizeLink: boolean,
-  created: number | null,
-  lastUpdated: number | null,
+  created: number | undefined,
+  lastUpdated: number | undefined,
 ): readonly MoreInfoEntry[] => {
   const entries: MoreInfoEntry[] = [
     {
@@ -43,7 +43,7 @@ export const getInstallationEntries = (
       value: extensionVersion,
     },
   ]
-  if (created !== null) {
+  if (created !== undefined) {
     entries.push({
       code: undefined,
       key: ExtensionDetailStrings.created(),

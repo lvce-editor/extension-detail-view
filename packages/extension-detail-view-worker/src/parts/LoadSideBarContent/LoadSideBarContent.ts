@@ -16,8 +16,8 @@ export const loadSideBarContent = async (
   isBuiltin: boolean,
   extension: unknown,
   showSizeLink: boolean,
-  created: number | null,
-  lastUpdated: number | null,
+  created: number | undefined,
+  lastUpdated: number | undefined,
 ): Promise<SideBarContent> => {
   const folderSize = await GetFolderSize.getFolderSize(extensionUri)
   const displaySize = GetDisplaySize.getDisplaySize(folderSize)

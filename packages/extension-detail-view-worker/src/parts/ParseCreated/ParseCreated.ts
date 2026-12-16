@@ -1,14 +1,14 @@
-export const parseCreated = (extension: unknown): number | null => {
+export const parseCreated = (extension: unknown): number | undefined => {
   if (!extension || typeof extension !== 'object') {
-    return null
+    return undefined
   }
   const { created } = extension as { created?: unknown }
   if (typeof created !== 'string' || created === '') {
-    return null
+    return undefined
   }
   const timestamp = Date.parse(created)
   if (!Number.isFinite(timestamp)) {
-    return null
+    return undefined
   }
   return timestamp
 }

@@ -1,8 +1,8 @@
 const secondsToMillisecondsThreshold = 10_000_000_000
 
-const normalizeTimestamp = (timestamp: number): number | null => {
+const normalizeTimestamp = (timestamp: number): number | undefined => {
   if (!Number.isFinite(timestamp) || timestamp <= 0) {
-    return null
+    return undefined
   }
   if (timestamp < secondsToMillisecondsThreshold) {
     return timestamp * 1000
@@ -10,13 +10,13 @@ const normalizeTimestamp = (timestamp: number): number | null => {
   return timestamp
 }
 
-export const parseLastUpdated = (extension: unknown): number | null => {
+export const parseLastUpdated = (extension: unknown): number | undefined => {
   if (!extension || typeof extension !== 'object') {
-    return null
+    return undefined
   }
   const { lastUpdated } = extension as { lastUpdated?: unknown }
   if (lastUpdated === undefined || lastUpdated === null) {
-    return null
+    return undefined
   }
   if (typeof lastUpdated === 'number') {
     return normalizeTimestamp(lastUpdated)
@@ -28,5 +28,5 @@ export const parseLastUpdated = (extension: unknown): number | null => {
     }
     return normalizeTimestamp(Date.parse(lastUpdated))
   }
-  return null
+  return undefined
 }

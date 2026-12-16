@@ -25,8 +25,8 @@ const getRelativeValue = (diff: number): readonly [number, Intl.RelativeTimeForm
   return [Math.trunc(diff / minute), 'minute']
 }
 
-export const formatCreated = (created: number | null, now: number = Date.now()): string => {
-  if (created === null || !Number.isFinite(created)) {
+export const formatCreated = (created: number | undefined, now: number = Date.now()): string => {
+  if (created === undefined || !Number.isFinite(created)) {
     return 'n/a'
   }
   const diff = created - now
