@@ -2,6 +2,7 @@ import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as AddMarkdownImageErrorHandlers from '../AddMarkdownImageErrorHandlers/AddMarkdownImageErrorHandlers.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import { getNodeChildCount } from '../GetNodeChildCount/GetNodeChildCount.ts'
 import { getScrollToTopVirtualDom } from '../GetScrollToTopVirtualDom/GetScrollToTopVirtualDom.ts'
 import * as MarkdownWorker from '../MarkdownWorker/MarkdownWorker.ts'
 
@@ -14,7 +15,7 @@ const addReadmeContextMenu = (dom: readonly VirtualDomNode[]): readonly VirtualD
   let pendingChildren = 0
   return dom.map((node) => {
     const isTopLevelNode = pendingChildren === 0
-    pendingChildren = Math.max(0, pendingChildren - 1) + node.childCount
+    pendingChildren = Math.max(0, pendingChildren - 1) + getNodeChildCount(node)
     if (!isTopLevelNode) {
       return node
     }
@@ -31,7 +32,7 @@ export const addScrollToTopVirtualDom = (dom: readonly VirtualDomNode[]): readon
   return [
     {
       ...firstNode,
-      childCount: firstNode.childCount + 1,
+      childCount: getNodeChildCount(firstNode) + 1,
       onClick: DomEventListenerFunctions.HandleReadmeClick,
       onScroll: DomEventListenerFunctions.HandleReadmeScroll,
       onSelectionChange: DomEventListenerFunctions.HandleSelectionChange,

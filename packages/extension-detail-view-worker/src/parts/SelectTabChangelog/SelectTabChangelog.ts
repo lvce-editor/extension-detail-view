@@ -8,6 +8,7 @@ import * as GetChangelogVirtualDom from '../GetChangelogVirtualDom/GetChangelogV
 import { getGithubReleasesMarkdown } from '../GetGithubReleasesMarkdown/GetGithubReleasesMarkdown.ts'
 import { getGithubRepository } from '../GetGithubRepository/GetGithubRepository.ts'
 import { addScrollToTopVirtualDom, getMarkdownVirtualDom } from '../GetMarkdownVirtualDom/GetMarkdownVirtualDom.ts'
+import { getNodeChildCount } from '../GetNodeChildCount/GetNodeChildCount.ts'
 import { getSyntaxLanguages } from '../GetSyntaxLanguages/GetSyntaxLanguages.ts'
 import { GithubReleasesError } from '../GithubReleasesError/GithubReleasesError.ts'
 import * as InputName from '../InputName/InputName.ts'
@@ -84,7 +85,7 @@ const mergeMarkdownVirtualDoms = (chunks: readonly (readonly VirtualDomNode[])[]
     if (!chunkRoot) {
       continue
     }
-    root = root ? { ...root, childCount: root.childCount + chunkRoot.childCount } : chunkRoot
+    root = root ? { ...root, childCount: getNodeChildCount(root) + getNodeChildCount(chunkRoot) } : chunkRoot
     children.push(...chunkChildren)
   }
   return root ? [root, ...children] : []

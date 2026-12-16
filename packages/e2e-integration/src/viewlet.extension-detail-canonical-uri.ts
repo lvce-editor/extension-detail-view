@@ -12,7 +12,7 @@ export const test: Test = async ({ Command, expect, ExtensionDetail, ExtensionSe
   const canonicalUri = `extension-detail:///${extensionId}`
   const assertDetail = async (): Promise<void> => {
     await expect(Locator('.ExtensionDetailName')).toHaveText('Atom One Dark Themebuiltin')
-    const components = (await Command.execute('ComponentState.getComponents')) as readonly ComponentInfo[]
+    const components = await Command.execute<readonly ComponentInfo[]>('ComponentState.getComponents')
     const component = components.find((item) => item.moduleId === 'ExtensionDetail')
     if (!component) {
       throw new Error('Expected an ExtensionDetail component')

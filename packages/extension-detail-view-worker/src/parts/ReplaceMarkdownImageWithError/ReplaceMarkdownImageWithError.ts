@@ -1,6 +1,7 @@
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as GetMarkdownImageErrorVirtualDom from '../GetMarkdownImageErrorVirtualDom/GetMarkdownImageErrorVirtualDom.ts'
+import { getNodeChildCount } from '../GetNodeChildCount/GetNodeChildCount.ts'
 
 const isMatchingImageSrc = (nodeSrc: unknown, failedSrc: string): boolean => {
   if (typeof nodeSrc !== 'string' || !failedSrc) {
@@ -15,9 +16,10 @@ export const replaceMarkdownImageWithError = (dom: readonly VirtualDomNode[], fa
   const newDom: VirtualDomNode[] = []
   for (const node of dom) {
     if (node.type === VirtualDomElements.Img && isMatchingImageSrc(node.src, failedSrc)) {
-      if (node.childCount > 0) {
+      const childCount = getNodeChildCount(node)
+      if (childCount > 0) {
         newDom.push({
-          childCount: node.childCount + 1,
+          childCount: childCount + 1,
           type: VirtualDomElements.Span,
         })
       }
