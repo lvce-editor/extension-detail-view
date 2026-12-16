@@ -149,6 +149,86 @@ test('loadContent - successful load', async () => {
   expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
 })
 
+test('loadContent - uses configured readme and changelog file names', async () => {
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getLanguages': () => [],
+  })
+
+  const mockExtension: any = {
+    builtin: false,
+    description: 'A test extension',
+    id: 'test-extension',
+    name: 'Test Extension',
+    path: '/test/path',
+    uri: '/test/uri',
+    version: '1.0.0',
+  }
+
+  using mockRendererRpc = RendererWorker.registerMockRpc({
+    'ExtensionManagement.getExtension': () => {
+      return mockExtension
+    },
+    'Layout.getApplicationName': () => {
+      return 'test-app'
+    },
+    'Layout.getCommit': () => {
+      return 'test-commit'
+    },
+    'Preferences.getMany': (keys: readonly string[]) => {
+      return keys.map(() => true)
+    },
+  })
+
+  using mockFileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.exists': () => {
+      return true
+    },
+    'FileSystem.getFolderSize': () => {
+      return 1024
+    },
+    'FileSystem.readDirWithFileTypes': () => [],
+    'FileSystem.readFile': () => {
+      return '# Test README Content'
+    },
+  })
+
+  using mockMarkdownRpc = MarkdownWorker.registerMockRpc({
+    'Markdown.getMarkdownDom': () => {
+      return [{ children: ['Test README Content'], type: 'h1' }]
+    },
+    'Markdown.getVirtualDom': () => {
+      return [{ children: ['Test README Content'], type: 'h1' }]
+    },
+    'Markdown.render': () => {
+      return '<h1>Test README Content</h1>'
+    },
+  })
+
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    assetDir: '/test/assets',
+    changelogFileName: 'HISTORY.md',
+    readmeFileName: 'MANUAL.md',
+    uri: 'extension-detail://test-extension',
+    width: 800,
+  }
+
+  const result: ExtensionDetailState = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Details }, true)
+
+  expect(result.readmeUri).toBe('https://lvce-editor.github.io/test/uri/MANUAL.md')
+  expect(result.changelogFileName).toBe('HISTORY.md')
+  expect(result.readmeFileName).toBe('MANUAL.md')
+  expect(mockFileSystemRpc.invocations).toEqual([
+    ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/MANUAL.md'],
+    ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/HISTORY.md'],
+    ['FileSystem.readFile', 'https://lvce-editor.github.io/test/uri/MANUAL.md'],
+    ['FileSystem.readDirWithFileTypes', '/test/uri'],
+  ])
+  expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
+  expect(mockRendererRpc.invocations).toContainEqual(['ExtensionManagement.getExtension', 'test-extension'])
+  expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getLanguages', 1, '/test/assets'])
+})
+
 test('loadContent - extension not found', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ExtensionManagement.getExtension': () => {

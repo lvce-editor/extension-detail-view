@@ -11,9 +11,21 @@ test('loadChangelogContent successfully loads changelog', async () => {
     },
   })
 
-  const result = await LoadChangelogContent.loadChangelogContent('/test/extension')
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'CHANGELOG.md')
   expect(result).toBe(changelogContent)
   expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/extension/CHANGELOG.md']])
+})
+
+test('loadChangelogContent reads the configured changelog file name', async () => {
+  using mockRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': () => {
+      return '# History'
+    },
+  })
+
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'HISTORY.md')
+  expect(result).toBe('# History')
+  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/extension/HISTORY.md']])
 })
 
 test('loadChangelogContent uses cached content without reading the file', async () => {
@@ -27,7 +39,7 @@ test('loadChangelogContent uses cached content without reading the file', async 
     },
   })
 
-  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', cache)
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'CHANGELOG.md', cache)
 
   expect(result).toBe('# Cached changelog')
   expect(cache.get).toHaveBeenCalledWith('/test/extension/CHANGELOG.md')
@@ -46,7 +58,7 @@ test('loadChangelogContent caches content after reading the file', async () => {
     },
   })
 
-  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', cache)
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'CHANGELOG.md', cache)
 
   expect(result).toBe('# Network changelog')
   expect(cache.get).toHaveBeenCalledWith('/test/extension/CHANGELOG.md')
@@ -63,7 +75,7 @@ test('loadChangelogContent returns empty string when file not found', async () =
     },
   })
 
-  const result = await LoadChangelogContent.loadChangelogContent('/test/extension')
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'CHANGELOG.md')
   expect(result).toBe('')
   expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/extension/CHANGELOG.md']])
 })
@@ -77,7 +89,7 @@ test('loadChangelogContent returns error message for other errors', async () => 
     'FileSystem.writeFile': () => {},
   })
 
-  const result = await LoadChangelogContent.loadChangelogContent('/test/extension')
+  const result = await LoadChangelogContent.loadChangelogContent('/test/extension', 'CHANGELOG.md')
   expect(result).toBe('Error: Permission denied')
   expect(mockRpc.invocations).toContainEqual([
     'FileSystem.writeFile',
@@ -93,8 +105,8 @@ test('loadChangelogContent handles different path formats', async () => {
     },
   })
 
-  await LoadChangelogContent.loadChangelogContent('extension-name')
-  await LoadChangelogContent.loadChangelogContent('/absolute/path')
+  await LoadChangelogContent.loadChangelogContent('extension-name', 'CHANGELOG.md')
+  await LoadChangelogContent.loadChangelogContent('/absolute/path', 'CHANGELOG.md')
   expect(mockRpc.invocations).toEqual([
     ['FileSystem.readFile', 'extension-name/CHANGELOG.md'],
     ['FileSystem.readFile', '/absolute/path/CHANGELOG.md'],
