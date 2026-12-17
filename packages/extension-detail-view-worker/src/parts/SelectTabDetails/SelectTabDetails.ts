@@ -30,6 +30,7 @@ export const selectTabDetails = async (state: ExtensionDetailState): Promise<Ext
     }
   })
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- tab handlers receive a state snapshot; selectTabWithContext applies the result through context.updateState, and moving the handlers to the context API is a separate refactor
     ...state,
     detailsVirtualDom: detailsDom,
     selectedTab: InputName.Details,

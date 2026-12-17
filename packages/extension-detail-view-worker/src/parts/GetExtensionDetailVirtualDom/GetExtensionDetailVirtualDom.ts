@@ -38,7 +38,7 @@ export const getExtensionDetailVirtualDom = (newState: ExtensionDetailState, sel
     tabs,
   } = newState
 
-  const width = newState?.width || 500
+  const width = newState.width || 500
   const sizeClass = ViewletSizeMap.getClassNames(sizeValue)
   const dom = [
     {

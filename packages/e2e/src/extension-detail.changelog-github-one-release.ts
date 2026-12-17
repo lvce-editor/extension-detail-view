@@ -3,6 +3,7 @@ import { createRelease, openGithubChangelog } from './_GithubReleaseTest.js'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
+  // eslint-disable-next-line e2e/no-nondeterministic-values -- the changelog shows the publish date relative to now, so the input has to be relative to the current time
   const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
 
   // act

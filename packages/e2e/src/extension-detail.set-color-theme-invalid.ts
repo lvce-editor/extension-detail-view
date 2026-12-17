@@ -15,6 +15,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await expect(setColorThemeButton).toBeVisible()
 
   // act
+  // eslint-disable-next-line e2e/require-assertion-after-last-action -- the error dialog cannot be observed until alerts are mocked (see TODO); the test is skipped
   await ExtensionDetail.handleClickSetColorTheme()
 
   // assert

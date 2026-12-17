@@ -18,7 +18,7 @@ export const handleColorThemeChanged = (state: ExtensionDetailState, colorThemeI
     extensionColorThemeId,
     extensionColorThemeLabel,
     colorThemeId,
-    extension?.hasWorkspace === true,
+    extension.hasWorkspace === true,
   )
   return {
     ...state,

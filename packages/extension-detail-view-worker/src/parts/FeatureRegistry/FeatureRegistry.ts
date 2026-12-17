@@ -37,7 +37,7 @@ export const getFeatures = (selectedFeature: string, extension: Extension): read
 }
 
 export const getFeatureDetailsHandler = (featureName: string): FeatureDetailsHandler => {
-  const feature = features[featureName]
+  const feature = features[featureName] as RegisteredFeature | undefined
   if (!feature) {
     throw new FeatureNotFoundError(featureName)
   }
@@ -45,7 +45,7 @@ export const getFeatureDetailsHandler = (featureName: string): FeatureDetailsHan
 }
 
 export const getFeatureVirtualDomHandler = (featureName: string): FeatureDomHandler => {
-  const feature = features[featureName]
+  const feature = features[featureName] as RegisteredFeature | undefined
   if (!feature) {
     return getFeatureUnsupportedVirtualDom
   }

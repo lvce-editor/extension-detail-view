@@ -20,7 +20,9 @@ const getDefaultValueText = (defaultValue: unknown): string => {
     return defaultValue
   }
   try {
-    return JSON.stringify(defaultValue) ?? ''
+    // JSON.stringify returns undefined for undefined, functions and symbols.
+    const json = JSON.stringify(defaultValue) as string | undefined
+    return json ?? ''
   } catch {
     return ''
   }

@@ -27,7 +27,7 @@ export const get = async (uri: string, now: number = Date.now(), getCacheFunctio
     if (!isFresh(cachedAt, now)) {
       return undefined
     }
-    return response.text()
+    return await response.text()
   } catch {
     return undefined
   }

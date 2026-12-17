@@ -26,7 +26,7 @@ test('waits for the cache worker ready message before handling rpc requests', as
     await expect(rpc.invoke('Cache.getCacheStorageItem')).resolves.toBe('cached value')
     expect(cacheWorkerRpc).toBeDefined()
   } finally {
-    await rpc.dispose?.()
-    await cacheWorkerRpc?.dispose?.()
+    await rpc.dispose()
+    await cacheWorkerRpc?.dispose()
   }
 })

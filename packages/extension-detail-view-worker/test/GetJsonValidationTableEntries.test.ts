@@ -18,8 +18,8 @@ test('get json validation table entries with validations', () => {
       },
     ],
   }
-  const { jsonValidation } = getFeatureDetailsJsonValidation(extension as unknown as Extension)
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation || [])).toEqual({
+  const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension as unknown as Extension)
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [
       [
@@ -48,8 +48,8 @@ test('get json validation table entries with validations', () => {
 
 test('get json validation table entries with no validations', () => {
   const extension = {}
-  const { jsonValidation } = getFeatureDetailsJsonValidation(extension)
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation || [])).toEqual({
+  const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension)
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [],
   })
@@ -59,9 +59,9 @@ test('get json validation table entries with empty validations array', () => {
   const extension = {
     jsonValidation: [],
   }
-  const { jsonValidation } = getFeatureDetailsJsonValidation(extension)
+  const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension)
 
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation || [])).toEqual({
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [],
   })

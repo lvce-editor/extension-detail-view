@@ -1,10 +1,14 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { ExtensionDetailState } from '../src/parts/ExtensionDetailState/ExtensionDetailState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as ExtensionDetailStates from '../src/parts/ExtensionDetailStates/ExtensionDetailStates.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
+
+beforeEach(() => {
+  ExtensionDetailStates.clear()
+})
 
 test('diff2 should return empty array when all modules return true', () => {
   const state: ExtensionDetailState = CreateDefaultState.createDefaultState()
@@ -97,7 +101,7 @@ test('diff2 should return multiple diff types when multiple modules return false
 test('diff2 should throw error for non-existent uid', () => {
   expect(() => {
     Diff2.diff2(999)
-  }).toThrow()
+  }).toThrow("Cannot destructure property 'newState'")
 })
 
 test('diff2 should not return DiffScrollTop when scrollSource is User', () => {

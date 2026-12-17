@@ -12,8 +12,8 @@ const stringifyRow = ({ key, value }: Row): string => {
 
 export const getExtensionInfoText = (state: ExtensionDetailState): string => {
   const { description, extension, extensionId, extensionVersion, name } = state
-  const publisher = extension?.publisherDisplayName || extension?.publisher || 'n/a'
-  const marketplaceLink = typeof extension?.url === 'string' ? extension.url : ''
+  const publisher = extension.publisherDisplayName || extension.publisher || 'n/a'
+  const marketplaceLink = typeof extension.url === 'string' ? extension.url : ''
   const rows: readonly Row[] = [
     {
       key: ExtensionDetailStrings.name(),

@@ -81,7 +81,8 @@ const mergeMarkdownVirtualDoms = (chunks: readonly (readonly VirtualDomNode[])[]
   let root: VirtualDomNode | undefined
   const children: VirtualDomNode[] = []
   for (const chunk of chunks) {
-    const [chunkRoot, ...chunkChildren] = chunk
+    // A chunk can be empty.
+    const [chunkRoot, ...chunkChildren] = chunk as readonly [VirtualDomNode | undefined, ...VirtualDomNode[]]
     if (!chunkRoot) {
       continue
     }
@@ -144,6 +145,7 @@ export const selectTabChangelog = async (state: ExtensionDetailState): Promise<E
   }
   const newTabs = getTabsForChangelog(state)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- tab handlers receive a state snapshot; selectTabWithContext applies the result through context.updateState, and moving the handlers to the context API is a separate refactor
     ...state,
     changelogVirtualDom: changelogDom,
     selectedTab: InputName.Changelog,

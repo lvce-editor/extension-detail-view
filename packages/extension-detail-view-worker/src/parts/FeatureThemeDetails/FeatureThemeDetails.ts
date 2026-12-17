@@ -10,8 +10,8 @@ export const getThemeDetails = async (
   _locationProtocol: string,
   _cacheName: string,
 ): Promise<FeatureThemeState> => {
-  const { colorThemes, iconThemes, productIconThemes } = extension
-  const themesMarkdownDom = getThemeDetailsVirtualDom(colorThemes || [], iconThemes || [], productIconThemes || [])
+  const { colorThemes = [], iconThemes = [], productIconThemes = [] } = extension
+  const themesMarkdownDom = getThemeDetailsVirtualDom(colorThemes, iconThemes, productIconThemes)
   return {
     themesMarkdownDom,
   }
