@@ -20,8 +20,8 @@ test('get settings table entries with settings', () => {
       },
     ],
   }
-  const { settings } = getFeatureDetailsSettings(extension)
-  expect(GetSettingsTableEntries.getSettingsTableEntries(settings || [])).toEqual({
+  const { settings = [] } = getFeatureDetailsSettings(extension)
+  expect(GetSettingsTableEntries.getSettingsTableEntries(settings)).toEqual({
     headings: ['ID', 'Description', 'Default'],
     rows: [
       [
