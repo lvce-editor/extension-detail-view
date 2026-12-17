@@ -16,5 +16,6 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   await ExtensionDetail.selectTab('Details')
 
   // assert
+  await expect(markdown).toBeVisible()
   // await expect(markdown).toHaveJSProperty('scrollTop', 10)
 }

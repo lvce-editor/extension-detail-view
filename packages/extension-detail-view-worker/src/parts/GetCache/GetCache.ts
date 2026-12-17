@@ -63,8 +63,11 @@ const getCacheInternal = async (cacheName: string, bucketName: string): Promise<
   }
 }
 
+// Separates bucket and cache names; it cannot occur in either name.
+const cacheKeySeparator = '\u{0}'
+
 export const getCache = (cacheName: string, bucketName: string): Promise<ICache> => {
-  const cacheKey = `${bucketName}\u{0}${cacheName}`
+  const cacheKey = `${bucketName}${cacheKeySeparator}${cacheName}`
   if (!(cacheKey in cachedCaches)) {
     cachedCaches[cacheKey] = getCacheInternal(cacheName, bucketName)
   }

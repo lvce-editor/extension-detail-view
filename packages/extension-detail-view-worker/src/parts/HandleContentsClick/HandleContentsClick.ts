@@ -35,6 +35,7 @@ const expandDirectory = async (state: ExtensionDetailState, uri: string): Promis
     const index = contentEntries.indexOf(entry)
     const updatedContentEntries = [...contentEntries.slice(0, index + 1), ...children, ...contentEntries.slice(index + 1)]
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleContentsClick runs through wrapSerialCommand, so no other serial command updates this view's state while it awaits
       ...state,
       contentEntries: updatedContentEntries,
       contentError: '',
@@ -42,6 +43,7 @@ const expandDirectory = async (state: ExtensionDetailState, uri: string): Promis
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleContentsClick runs through wrapSerialCommand, so no other serial command updates this view's state while it awaits
       ...state,
       contentError: String(error),
     }
@@ -52,6 +54,7 @@ const selectFile = async (state: ExtensionDetailState, uri: string): Promise<Ext
   try {
     const content = await FileSystem.readFile(uri)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleContentsClick runs through wrapSerialCommand, so no other serial command updates this view's state while it awaits
       ...state,
       contentError: '',
       contentFileContent: content,
@@ -60,6 +63,7 @@ const selectFile = async (state: ExtensionDetailState, uri: string): Promise<Ext
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleContentsClick runs through wrapSerialCommand, so no other serial command updates this view's state while it awaits
       ...state,
       contentError: String(error),
       contentFileContent: '',

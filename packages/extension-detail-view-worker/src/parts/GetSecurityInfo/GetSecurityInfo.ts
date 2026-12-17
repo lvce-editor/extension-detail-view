@@ -59,10 +59,10 @@ const getIframePolicies = (views: unknown): readonly string[] => {
 
 const getManifestPolicies = (extension: Extension): readonly unknown[] => {
   return [
-    ...asArray(extension?.contentSecurityPolicy),
-    ...getNestedPolicies(extension?.rpc),
-    ...getNestedPolicies(extension?.webViews),
-    ...getIframePolicies(extension?.views),
+    ...asArray(extension.contentSecurityPolicy),
+    ...getNestedPolicies(extension.rpc),
+    ...getNestedPolicies(extension.webViews),
+    ...getIframePolicies(extension.views),
   ]
 }
 
@@ -97,9 +97,9 @@ const getNetworkRequests = (hasNodeCode: boolean, hasBrowserCode: boolean, isIso
 }
 
 export const getSecurityInfo = (extension: Extension): readonly SecurityEntry[] => {
-  const hasNodeCode = isNonEmptyString(extension?.main)
-  const hasBrowserCode = isNonEmptyString(extension?.browser)
-  const isIsolated = hasBrowserCode && extension?.isolated === true
+  const hasNodeCode = isNonEmptyString(extension.main)
+  const hasBrowserCode = isNonEmptyString(extension.browser)
+  const isIsolated = hasBrowserCode && extension.isolated === true
   const policies = getManifestPolicies(extension)
   const externalSources = getExternalSources(policies)
 
@@ -118,7 +118,7 @@ export const getSecurityInfo = (extension: Extension): readonly SecurityEntry[] 
       id: 'TerminalExecution',
       label: ExtensionDetailStrings.securityTerminalExecution(),
       value:
-        Array.isArray(extension?.permissions) &&
+        Array.isArray(extension.permissions) &&
         extension.permissions.every((permission: unknown) => typeof permission === 'string') &&
         extension.permissions.includes('terminal.execute')
           ? 'Yes'

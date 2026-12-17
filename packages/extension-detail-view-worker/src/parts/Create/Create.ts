@@ -2,12 +2,21 @@ import type { ExtensionDetailState } from '../ExtensionDetailState/ExtensionDeta
 import * as ExtensionDetailStates from '../ExtensionDetailStates/ExtensionDetailStates.ts'
 import { getResponsiveLayout } from '../GetResponsiveLayout/GetResponsiveLayout.ts'
 
-export const create = (uid: number, uri: string, x: number, y: number, width: number, height: number, platform: number, assetDir: string): void => {
+export const create = (
+  uid: number,
+  uri: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  platform: number,
+  assetDir: string = '',
+): void => {
   const state: ExtensionDetailState = {
     activationEntries: [],
     activationEvents: [],
     activationTime: 0,
-    assetDir: assetDir || '',
+    assetDir,
     badge: '',
     baseUrl: '',
     builtinExtensionsBadgeEnabled: true,

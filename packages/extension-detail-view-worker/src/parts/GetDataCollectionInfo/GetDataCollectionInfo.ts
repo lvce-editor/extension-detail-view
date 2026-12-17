@@ -16,7 +16,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => {
 
 // extension.json: "dataCollection": { "collects": boolean, "types": string[] }
 export const getDataCollectionInfo = (extension: Extension): DataCollectionInfo => {
-  const dataCollection = extension?.dataCollection
+  const { dataCollection } = extension
   if (!isRecord(dataCollection) || typeof dataCollection.collects !== 'boolean') {
     return { message: ExtensionDetailStrings.dataCollectionNotDeclared(), types: [] }
   }

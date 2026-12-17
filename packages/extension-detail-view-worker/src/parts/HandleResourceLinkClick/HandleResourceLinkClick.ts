@@ -9,7 +9,12 @@ const isExternalLink = (href: string): boolean => {
   return href.startsWith('http://') || href.startsWith('https://')
 }
 
-export const handleResourceLinkClick = async (state: ExtensionDetailState, href: string, themePath: string = ''): Promise<ExtensionDetailState> => {
+// href comes from event.target.href, which is undefined when the target is not a link.
+export const handleResourceLinkClick = async (
+  state: ExtensionDetailState,
+  href: string | undefined,
+  themePath: string = '',
+): Promise<ExtensionDetailState> => {
   if (themePath) {
     const { extensionUri } = state
     const themeUri = getOpenUri(Path.join(extensionUri, themePath))
