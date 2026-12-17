@@ -12,13 +12,13 @@ import { getApplicationName } from '../GetApplicationName/GetApplicationName.ts'
 import * as GetBaseUrl from '../GetBaseUrl/GetBaseUrl.ts'
 import { getColorThemeId, getColorThemeLabel } from '../GetColorThemeId/GetColorThemeId.ts'
 import { getCommit } from '../GetCommit/GetCommit.ts'
+import { getContentUri } from '../GetContentUri/GetContentUri.ts'
 import { getErrorMessage } from '../GetErrorMessage/GetErrorMessage.ts'
 import { getExtensionDetailButtons } from '../GetExtensionDetailButtons/GetExtensionDetailButtons.ts'
 import { getExtensionIdFromUri } from '../GetExtensionIdFromUri/GetExtensionIdFromUri.ts'
 import { getExtensionUri } from '../GetExtensionUri/GetExtensionUri.ts'
 import { getGithubRepository } from '../GetGithubRepository/GetGithubRepository.ts'
 import { getMarkdownVirtualDom } from '../GetMarkdownVirtualDom/GetMarkdownVirtualDom.ts'
-import { getOpenUri } from '../GetOpenUri/GetOpenUri.ts'
 import { getResponsiveLayout } from '../GetResponsiveLayout/GetResponsiveLayout.ts'
 import { getSyntaxLanguages } from '../GetSyntaxLanguages/GetSyntaxLanguages.ts'
 import * as GetTabs from '../GetTabs/GetTabs.ts'
@@ -41,14 +41,6 @@ import * as SelectTabChangelog from '../SelectTabChangelog/SelectTabChangelog.ts
 
 const isEnabled = (tab: Tab): boolean => {
   return tab.enabled
-}
-
-const getContentUri = (uri: string): string => {
-  if (!uri.startsWith('http://') && !uri.startsWith('https://')) {
-    return uri
-  }
-  const openUri = getOpenUri(uri)
-  return openUri.startsWith('/') ? `file://${encodeURI(openUri)}` : uri
 }
 
 // Runs independent lookups concurrently. If several fail, rethrows the first failure in declaration order,
