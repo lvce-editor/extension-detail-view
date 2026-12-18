@@ -63,6 +63,13 @@ export default defineConfig([
     },
   },
   {
+    // Advisories are published independently of commits, so the bundled dependency audit needs a schedule.
+    files: ['.github/workflows/audit.yml'],
+    rules: {
+      'github-actions/on': 'off',
+    },
+  },
+  {
     // The pinned application supplies its own Node runtime.
     files: ['.github/workflows/integration.yml'],
     rules: { 'github-actions/node-version-file': 'off', 'github-actions/on': 'off' },

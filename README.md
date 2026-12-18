@@ -9,6 +9,10 @@ sidebar, README, and changelog web links in the integrated Simple Browser previe
 The default is `"external"`, which opens links in your external browser. Changes
 apply to the next click. Link protection confirmation remains enabled when configured.
 
+## Bundled dependencies
+
+The published worker inlines third-party npm packages such as pretty-bytes, so dependency scanners cannot see them in `package.json`. `npm run build` writes a CycloneDX SBOM of every bundled package to `dist/bundled-dependencies.cdx.json` in the published package, and the weekly `audit` workflow scans it with [osv-scanner](https://github.com/google/osv-scanner).
+
 ## Contributing
 
 ```sh

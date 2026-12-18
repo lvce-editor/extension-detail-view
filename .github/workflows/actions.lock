@@ -3,6 +3,10 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/audit.yml':
+        - 'actions/cache@v6'
+        - 'actions/checkout@v7'
+        - 'actions/setup-node@v6'
     '.github/workflows/ci.yml':
         - 'actions/cache@v6'
         - 'actions/checkout@v7'
