@@ -3,6 +3,7 @@ import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ExtensionDetailState } from '../src/parts/ExtensionDetailState/ExtensionDetailState.ts'
 import * as createDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as FileSystemWorker from '../src/parts/FileSystemWorker/FileSystemWorker.ts'
 import * as GithubApiRequest from '../src/parts/GithubApiRequest/GithubApiRequest.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
@@ -46,8 +47,14 @@ test('selectTabChangelog should update state with changelog content', async () =
   expect(result).not.toHaveProperty('languages')
   expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getLanguages', state.platform, state.assetDir])
   expect(result.selectedTab).toBe(InputName.Changelog)
-  expect(result.changelogVirtualDom).toHaveLength(3)
-  expect(result.changelogVirtualDom[0]).toMatchObject({ childCount: 2, type: VirtualDomElements.Div })
+  expect(result.changelogVirtualDom).toHaveLength(1)
+  expect(result.changelogVirtualDom[0]).toMatchObject({ childCount: 1, type: VirtualDomElements.Div })
+  expect(result.changelogVirtualDom).not.toContainEqual(expect.objectContaining({ name: InputName.ScrollToTop }))
+  expect(result.changelogVirtualDom[0]).toMatchObject({
+    onClick: DomEventListenerFunctions.HandleReadmeClick,
+    onScroll: DomEventListenerFunctions.HandleReadmeScroll,
+    onSelectionChange: DomEventListenerFunctions.HandleSelectionChange,
+  })
   expect(mockFileSystemRpc.invocations).toEqual([
     ['FileSystem.readFile', 'https://lvce-editor.github.io/extension-detail-view/hash/extensions/test.extension/CHANGELOG.md'],
   ])
