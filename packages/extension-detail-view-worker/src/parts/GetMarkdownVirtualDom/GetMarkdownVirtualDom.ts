@@ -26,16 +26,31 @@ const addReadmeContextMenu = (dom: readonly VirtualDomNode[]): readonly VirtualD
   })
 }
 
-export const addScrollToTopVirtualDom = (dom: readonly VirtualDomNode[]): readonly VirtualDomNode[] => {
+const withMarkdownEventHandlers = (node: VirtualDomNode): VirtualDomNode => {
+  return {
+    ...node,
+    onClick: DomEventListenerFunctions.HandleReadmeClick,
+    onScroll: DomEventListenerFunctions.HandleReadmeScroll,
+    onSelectionChange: DomEventListenerFunctions.HandleSelectionChange,
+  }
+}
+
+// Attaches the link-click, scroll-position and selection handlers to the root node without adding a scroll-to-top button.
+export const addMarkdownEventHandlers = (dom: readonly VirtualDomNode[]): readonly VirtualDomNode[] => {
+  if (dom.length === 0) {
+    return dom
+  }
+  const [firstNode, ...rest] = dom
+  return [withMarkdownEventHandlers(firstNode), ...rest]
+}
+
+const addScrollToTopVirtualDom = (dom: readonly VirtualDomNode[]): readonly VirtualDomNode[] => {
   const [firstNode, ...rest] = dom
   const extraDom = getScrollToTopVirtualDom(true)
   return [
     {
-      ...firstNode,
+      ...withMarkdownEventHandlers(firstNode),
       childCount: getNodeChildCount(firstNode) + 1,
-      onClick: DomEventListenerFunctions.HandleReadmeClick,
-      onScroll: DomEventListenerFunctions.HandleReadmeScroll,
-      onSelectionChange: DomEventListenerFunctions.HandleSelectionChange,
     },
     ...extraDom,
     ...rest,

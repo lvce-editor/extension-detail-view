@@ -7,7 +7,7 @@ import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDeta
 import * as GetChangelogVirtualDom from '../GetChangelogVirtualDom/GetChangelogVirtualDom.ts'
 import { getGithubReleasesMarkdown } from '../GetGithubReleasesMarkdown/GetGithubReleasesMarkdown.ts'
 import { getGithubRepository } from '../GetGithubRepository/GetGithubRepository.ts'
-import { addScrollToTopVirtualDom, getMarkdownVirtualDom } from '../GetMarkdownVirtualDom/GetMarkdownVirtualDom.ts'
+import { addMarkdownEventHandlers, getMarkdownVirtualDom } from '../GetMarkdownVirtualDom/GetMarkdownVirtualDom.ts'
 import { getNodeChildCount } from '../GetNodeChildCount/GetNodeChildCount.ts'
 import { getSyntaxLanguages } from '../GetSyntaxLanguages/GetSyntaxLanguages.ts'
 import { GithubReleasesError } from '../GithubReleasesError/GithubReleasesError.ts'
@@ -117,7 +117,7 @@ const renderGithubReleases = async (
     const html = await renderChangelogMarkdown(markdown, { baseUrl, languages, linksExternal: true, locationProtocol }, cacheName)
     chunks.push([...(await getMarkdownVirtualDom(html))])
   }
-  return addScrollToTopVirtualDom(mergeMarkdownVirtualDoms(chunks))
+  return addMarkdownEventHandlers(mergeMarkdownVirtualDoms(chunks))
 }
 
 export const selectTabChangelog = async (state: ExtensionDetailState): Promise<ExtensionDetailState> => {
@@ -136,12 +136,12 @@ export const selectTabChangelog = async (state: ExtensionDetailState): Promise<E
         { baseUrl, languages, linksExternal: true, locationProtocol },
         cacheName,
       )
-      changelogDom = await getMarkdownVirtualDom(html, { scrollToTopEnabled: true })
+      changelogDom = addMarkdownEventHandlers(await getMarkdownVirtualDom(html))
     }
   } else {
     const changelogContent = await LoadChangelogContent.loadChangelogContent(extensionUri, changelogFileName)
     const html = await renderChangelogMarkdown(changelogContent, { baseUrl, languages, linksExternal: true, locationProtocol }, cacheName)
-    changelogDom = await getMarkdownVirtualDom(html, { scrollToTopEnabled: true })
+    changelogDom = addMarkdownEventHandlers(await getMarkdownVirtualDom(html))
   }
   const newTabs = getTabsForChangelog(state)
   return {
