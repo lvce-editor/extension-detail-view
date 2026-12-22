@@ -14,7 +14,7 @@ test('shows mode, key, extension command, and transition as escaped text', async
   const state = await getDetails(extension)
   const dom = getVirtualDom(state)
   const values = dom.filter((node) => 'text' in node).map((node) => node.text)
-  expect(values).toEqual(expect.arrayContaining(['Keymaps', 'Mode', 'Key', 'Command', 'Next Mode', 'normal', 'h', 'vim.handleKey', 'insert']))
+  expect(values).toStrictEqual(expect.arrayContaining(['Keymaps', 'Mode', 'Key', 'Command', 'Next Mode', 'normal', 'h', 'vim.handleKey', 'insert']))
 })
 
 test('tolerates incomplete contributed modes and bindings', async () => {

@@ -11,12 +11,12 @@ import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 test('adds a context menu listener to the extension detail header details', () => {
   const result = GetExtensionDetailHeaderVirtualDom.getExtensionDetailHeaderVirtualDom('name', 'icon.png', 'description', '', [], false)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ExtensionDetailIconWrapper,
     type: VirtualDomElements.Div,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     alt: '',
     childCount: 0,
     className: ClassNames.ExtensionDetailIcon,
@@ -25,7 +25,7 @@ test('adds a context menu listener to the extension detail header details', () =
     src: 'icon.png',
     type: VirtualDomElements.Img,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 3,
     className: ClassNames.ExtensionDetailHeaderDetails,
     onContextMenu: DomEventListenerFunctions.HandleHeaderContextMenu,
@@ -46,7 +46,7 @@ test('does not render extension metadata when values are unavailable', () => {
 test('renders only available extension metadata', () => {
   const result = GetExtensionDetailHeaderVirtualDom.getExtensionDetailHeaderVirtualDom('name', 'icon.png', 'description', '', [], false, '98,765')
 
-  expect(result.slice(8, 11)).toEqual([
+  expect(result.slice(8, 11)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ExtensionDetailMetadata,
@@ -75,7 +75,7 @@ test('renders download count and rating in the extension detail header', () => {
     '4.8',
   )
 
-  expect(result.slice(8, 13)).toEqual([
+  expect(result.slice(8, 13)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionDetailMetadata,
@@ -116,7 +116,7 @@ test.skip('extension detail header virtual dom', () => {
       buttonDefs,
       true,
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionDetailHeader,
@@ -171,7 +171,7 @@ test.skip('handles missing extension details', () => {
       buttonDefs,
       true,
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionDetailHeader,
@@ -270,7 +270,7 @@ test.skip('handles builtin extension - shows only disable button', () => {
       buttonDefs,
       true,
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionDetailHeader,

@@ -3,11 +3,11 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import { getRuntimeActivationEventVirtualDom } from '../src/parts/GetRuntimeActivationEventVirtualDom/GetRuntimeActivationEventVirtualDom.ts'
 
 test('returns no nodes without an activation event', () => {
-  expect(getRuntimeActivationEventVirtualDom('')).toEqual([])
+  expect(getRuntimeActivationEventVirtualDom('')).toStrictEqual([])
 })
 
 test('renders the activation event', () => {
-  expect(getRuntimeActivationEventVirtualDom('onCommand:runtimeStatus.activate')).toEqual([
+  expect(getRuntimeActivationEventVirtualDom('onCommand:runtimeStatus.activate')).toStrictEqual([
     {
       childCount: 1,
       className: 'RuntimeStatusDefinitionListKey',

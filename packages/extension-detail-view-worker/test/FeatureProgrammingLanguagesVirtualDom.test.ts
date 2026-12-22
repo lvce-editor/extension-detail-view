@@ -13,7 +13,7 @@ test('returns virtual dom for empty programming languages', () => {
   const result = FeatureProgrammingLanguagesVirtualDom.getProgrammingLanguagesVirtualDom(state)
 
   const expected = GetFeatureProgrammingLanguagesVirtualDom.getFeatureProgrammingLanguagesVirtualDom([])
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('returns virtual dom for programming languages with entries', () => {
@@ -34,7 +34,7 @@ test('returns virtual dom for programming languages with entries', () => {
   const result = FeatureProgrammingLanguagesVirtualDom.getProgrammingLanguagesVirtualDom(state)
 
   const expected = GetFeatureProgrammingLanguagesVirtualDom.getFeatureProgrammingLanguagesVirtualDom(programmingLanguages)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('returns virtual dom for multiple programming languages', () => {
@@ -62,5 +62,5 @@ test('returns virtual dom for multiple programming languages', () => {
   const result = FeatureProgrammingLanguagesVirtualDom.getProgrammingLanguagesVirtualDom(state)
 
   const expected = GetFeatureProgrammingLanguagesVirtualDom.getFeatureProgrammingLanguagesVirtualDom(programmingLanguages)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

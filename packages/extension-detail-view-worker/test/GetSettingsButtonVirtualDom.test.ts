@@ -4,7 +4,7 @@ import * as GetSettingsButtonVirtualDom from '../src/parts/GetSettingsButtonVirt
 import * as InputName from '../src/parts/InputName/InputName.ts'
 
 test('returns settings button virtual dom when enabled', () => {
-  expect(GetSettingsButtonVirtualDom.getSettingsButtonVirtualDom(true)).toEqual([
+  expect(GetSettingsButtonVirtualDom.getSettingsButtonVirtualDom(true)).toStrictEqual([
     {
       ariaHasPopup: 'menu',
       ariaLabel: 'Settings',
@@ -24,5 +24,5 @@ test('returns settings button virtual dom when enabled', () => {
 })
 
 test('returns empty array when settings button is disabled', () => {
-  expect(GetSettingsButtonVirtualDom.getSettingsButtonVirtualDom(false)).toEqual([])
+  expect(GetSettingsButtonVirtualDom.getSettingsButtonVirtualDom(false)).toStrictEqual([])
 })

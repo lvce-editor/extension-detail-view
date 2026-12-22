@@ -81,10 +81,10 @@ test('selectTab with Details name calls selectTabDetails handler', async () => {
   const result = await SelectTab.selectTab(state, InputName.Details)
 
   expect(result.selectedTab).toBe(InputName.Details)
-  expect(result.detailsVirtualDom).toEqual(expectedDom)
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(result.detailsVirtualDom).toStrictEqual(expectedDom)
+  expect(mockRendererRpc.invocations).toStrictEqual([])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockMarkdownRpc.invocations).toEqual([
+  expect(mockMarkdownRpc.invocations).toStrictEqual([
     ['Markdown.render', expect.any(String), expect.any(Object)],
     ['Markdown.getVirtualDom', expect.any(String)],
   ])
@@ -134,7 +134,7 @@ test('selectTab with Features name calls selectTabFeatures handler', async () =>
   const result = await SelectTab.selectTab(state, InputName.Features)
 
   expect(result.selectedTab).toBe(InputName.Features)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('selectTab with unknown name calls selectTabDefault handler', async () => {

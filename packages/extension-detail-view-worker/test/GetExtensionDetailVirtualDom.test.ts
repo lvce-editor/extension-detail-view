@@ -14,7 +14,7 @@ test('extension detail virtual dom with load error', () => {
     errorTitle: 'Unable to load extension',
   }
 
-  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, '')).toEqual([
+  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, '')).toStrictEqual([
     {
       childCount: 1,
       className: 'Viewlet ExtensionDetail ExtensionDetailError',
@@ -54,7 +54,7 @@ test.skip('extension detail virtual dom with content', () => {
     name: 'Test Extension',
   }
   const selectedTab = 'Details'
-  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, selectedTab)).toEqual([
+  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, selectedTab)).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.ExtensionDetail}`,
@@ -170,7 +170,7 @@ test.skip('extension detail virtual dom with empty content', () => {
     name: '',
   }
   const selectedTab = 'Details'
-  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, selectedTab)).toEqual([
+  expect(GetExtensionDetailVirtualDom.getExtensionDetailVirtualDom(extensionDetail, selectedTab)).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.ExtensionDetail}`,

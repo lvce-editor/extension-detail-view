@@ -24,7 +24,7 @@ test('renders a two-pane tree and literal file content', () => {
 
 test('renders empty and error content messages', () => {
   const empty = GetContentsVirtualDom.getContentsVirtualDom(createDefaultState())
-  expect(empty.at(-1)).toEqual(expect.objectContaining({ text: 'No extension contents found.' }))
+  expect(empty.at(-1)).toStrictEqual(expect.objectContaining({ text: 'No extension contents found.' }))
   const error = GetContentsVirtualDom.getContentsVirtualDom({ ...createDefaultState(), contentError: 'Error: failed' })
-  expect(error.at(-1)).toEqual(expect.objectContaining({ text: 'Unable to load extension contents: Error: failed' }))
+  expect(error.at(-1)).toStrictEqual(expect.objectContaining({ text: 'Unable to load extension contents: Error: failed' }))
 })

@@ -25,7 +25,7 @@ test('handleImageContextMenu calls Menu.show2 with correct parameters and return
 
   const result = await HandleImageContextMenu.handleImageContextMenu(state, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -59,7 +59,7 @@ test('handleImageContextMenu passes correct coordinates to Menu.show2', async ()
 
   await HandleImageContextMenu.handleImageContextMenu(state, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -94,7 +94,7 @@ test('handleImageContextMenu returns state regardless of coordinates', async () 
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,

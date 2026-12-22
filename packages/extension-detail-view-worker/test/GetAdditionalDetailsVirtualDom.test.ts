@@ -20,7 +20,7 @@ test('getAdditionalDetailsVirtualDom - showAdditionalDetails false', () => {
     'Fourth Heading',
     [],
   )
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getAdditionalDetailsVirtualDom - showAdditionalDetails true with empty data', () => {
@@ -35,7 +35,7 @@ test('getAdditionalDetailsVirtualDom - showAdditionalDetails true with empty dat
     'Fourth Heading',
     [],
   )
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.Aside,
@@ -69,7 +69,7 @@ test('getAdditionalDetailsVirtualDom - with sample data', () => {
     'Resources',
     mockResources,
   )
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.Aside,
@@ -105,7 +105,7 @@ test('getAdditionalDetailsVirtualDom - different headings', () => {
     'Custom Resources',
     [],
   )
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.Aside,

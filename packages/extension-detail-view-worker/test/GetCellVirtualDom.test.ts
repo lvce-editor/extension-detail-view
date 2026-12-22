@@ -15,19 +15,19 @@ const emptyCellDom = [
 ]
 
 test('renders a placeholder for an empty text cell', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: '' })).toEqual(emptyCellDom)
+  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: '' })).toStrictEqual(emptyCellDom)
 })
 
 test('renders a placeholder for an undefined text cell', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: undefined as any })).toEqual(emptyCellDom)
+  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: undefined as any })).toStrictEqual(emptyCellDom)
 })
 
 test('renders a placeholder for an empty code list cell', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ listItems: [], type: TableCellType.CodeList, value: '' })).toEqual(emptyCellDom)
+  expect(GetCellVirtualDom.getCellVirtualDom({ listItems: [], type: TableCellType.CodeList, value: '' })).toStrictEqual(emptyCellDom)
 })
 
 test('renders check mark cells normally', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ checked: false, type: TableCellType.CheckMark, value: '' })).toEqual([
+  expect(GetCellVirtualDom.getCellVirtualDom({ checked: false, type: TableCellType.CheckMark, value: '' })).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -38,7 +38,7 @@ test('renders check mark cells normally', () => {
 })
 
 test('renders a populated text cell normally', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: 'value' })).toEqual([
+  expect(GetCellVirtualDom.getCellVirtualDom({ type: TableCellType.Text, value: 'value' })).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -49,7 +49,7 @@ test('renders a populated text cell normally', () => {
 })
 
 test('renders an explicitly empty default value without a placeholder', () => {
-  expect(GetCellVirtualDom.getCellVirtualDom({ preserveEmptyValue: true, type: TableCellType.Text, value: '' })).toEqual([
+  expect(GetCellVirtualDom.getCellVirtualDom({ preserveEmptyValue: true, type: TableCellType.Text, value: '' })).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,

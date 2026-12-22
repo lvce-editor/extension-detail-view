@@ -19,7 +19,7 @@ test('getFeatureDetailsWebView - extension with webViews', () => {
     ],
   }
   const result = GetFeatureDetailsWebView.getFeatureDetailsWebView(extension)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     webViews: [
       {
         contentSecurityPolicyString: '{"default-src":"\'self\'"}',
@@ -40,7 +40,7 @@ test('getFeatureDetailsWebView - extension with webViews', () => {
 test('getFeatureDetailsWebView - extension without webViews', () => {
   const extension = {}
   const result = GetFeatureDetailsWebView.getFeatureDetailsWebView(extension)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     webViews: [],
   })
 })
@@ -48,7 +48,7 @@ test('getFeatureDetailsWebView - extension without webViews', () => {
 test('getFeatureDetailsWebView - extension with null webViews', () => {
   const extension = { webViews: null }
   const result = GetFeatureDetailsWebView.getFeatureDetailsWebView(extension)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     webViews: [],
   })
 })
@@ -56,7 +56,7 @@ test('getFeatureDetailsWebView - extension with null webViews', () => {
 test('getFeatureDetailsWebView - extension with empty webViews array', () => {
   const extension = { webViews: [] }
   const result = GetFeatureDetailsWebView.getFeatureDetailsWebView(extension)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     webViews: [],
   })
 })
@@ -73,7 +73,7 @@ test('getFeatureDetailsWebView - single webView', () => {
     ],
   }
   const result = GetFeatureDetailsWebView.getFeatureDetailsWebView(extension)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     webViews: [
       {
         contentSecurityPolicyString: '{}',

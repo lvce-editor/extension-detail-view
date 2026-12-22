@@ -28,7 +28,7 @@ test('copyImage calls readFileAsBlob and writeClipBoardImage and returns state u
 
   const result = await CopyImage.copyImage(state)
 
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFileAsBlob', 'https://example.com/test/icon.png']])
-  expect(mockClipboardRpc.invocations).toEqual([['ClipBoard.writeImage', mockBlob]])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFileAsBlob', 'https://example.com/test/icon.png']])
+  expect(mockClipboardRpc.invocations).toStrictEqual([['ClipBoard.writeImage', mockBlob]])
   expect(result).toBe(state)
 })

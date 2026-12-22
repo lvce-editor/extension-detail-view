@@ -52,7 +52,7 @@ test('getActivationTimeVirtualDom should return correct virtual DOM structure wh
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getActivationTimeVirtualDom should return correct virtual DOM structure when only activation time is provided', () => {
@@ -99,7 +99,7 @@ test('getActivationTimeVirtualDom should return correct virtual DOM structure wh
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getActivationTimeVirtualDom should return correct virtual DOM structure when both times are provided', () => {
@@ -146,5 +146,5 @@ test('getActivationTimeVirtualDom should return correct virtual DOM structure wh
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })

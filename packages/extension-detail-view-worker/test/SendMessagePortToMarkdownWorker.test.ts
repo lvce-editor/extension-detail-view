@@ -11,7 +11,7 @@ test('sends message port to markdown worker', async () => {
 
   await SendMessagePortToMarkdownWorker.sendMessagePortToMarkdownWorker(mockPort)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToMarkdownWorker', mockPort, 'Markdown.handleMessagePort', 0],
   ])
 })

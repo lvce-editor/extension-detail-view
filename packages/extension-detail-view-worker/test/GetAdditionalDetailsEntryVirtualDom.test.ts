@@ -18,7 +18,7 @@ test('additional details entry virtual dom with items', () => {
       text(items.join(', ')),
     ]
   }
-  expect(GetAdditionalDetailsEntryVirtualDom.getAdditionalDetailsEntryVirtualDom(heading, items, renderer)).toEqual([
+  expect(GetAdditionalDetailsEntryVirtualDom.getAdditionalDetailsEntryVirtualDom(heading, items, renderer)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.AdditionalDetailsEntry,

@@ -14,7 +14,7 @@ test('more info entry virtual dom', () => {
     title: undefined,
     value: 'MIT',
   }
-  expect(GetMoreInfoEntryVirtualDom.getMoreInfoEntryVirtualDom(entry)).toEqual([
+  expect(GetMoreInfoEntryVirtualDom.getMoreInfoEntryVirtualDom(entry)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.MoreInfoEntry,
@@ -29,6 +29,7 @@ test('more info entry virtual dom', () => {
     {
       childCount: 1,
       className: ClassNames.MoreInfoEntryValue,
+      onClick: undefined,
       type: VirtualDomElements.Dd,
     },
     text('MIT'),
@@ -45,7 +46,7 @@ test('odd more info entry virtual dom', () => {
     value: 'MIT',
   }
   const result = GetMoreInfoEntryVirtualDom.getMoreInfoEntryVirtualDom(entry)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: `${ClassNames.MoreInfoEntry} ${ClassNames.MoreInfoEntryOdd}`,
     type: VirtualDomElements.Div,

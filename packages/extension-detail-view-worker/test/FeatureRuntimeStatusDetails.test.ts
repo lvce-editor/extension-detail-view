@@ -27,14 +27,14 @@ test('getRuntimeStatusDetails should return runtime status details for extension
 
   const result = await getRuntimeStatusDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationTime: 150.75,
     importTime: 0,
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
     wasActivatedByEvent: 'onStartupFinished',
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'test-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'test-extension']])
 })
 
 test('getRuntimeStatusDetails should handle different activation events', async () => {
@@ -59,14 +59,14 @@ test('getRuntimeStatusDetails should handle different activation events', async 
 
   const result = await getRuntimeStatusDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationTime: 200,
     importTime: 0,
     memoryUsage: 0,
     status: RuntimeStatusType.Activating,
     wasActivatedByEvent: 'onCommand:test.command',
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'another-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'another-extension']])
 })
 
 test('getRuntimeStatusDetails should handle error status', async () => {
@@ -91,14 +91,14 @@ test('getRuntimeStatusDetails should handle error status', async () => {
 
   const result = await getRuntimeStatusDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationTime: 0,
     importTime: 0,
     memoryUsage: 0,
     status: RuntimeStatusType.Error,
     wasActivatedByEvent: '',
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'error-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'error-extension']])
 })
 
 test('getRuntimeStatusDetails should propagate errors from getRuntimeStatus', async () => {
@@ -114,5 +114,5 @@ test('getRuntimeStatusDetails should propagate errors from getRuntimeStatus', as
   }
 
   await expect(getRuntimeStatusDetails(extension)).rejects.toThrow('Runtime status error')
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'failing-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'failing-extension']])
 })

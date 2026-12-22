@@ -11,7 +11,7 @@ test.each(['', 'README.md'])('ignores an invalid resource link: %p', async (href
   const result = await handleResourceLinkClick(state, href)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test.each(['http://example.com', 'https://example.com'])('opens an external resource link: %p', async (href) => {
@@ -28,7 +28,7 @@ test.each(['http://example.com', 'https://example.com'])('opens an external reso
   const result = await handleResourceLinkClick(state, href)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', href]])
 })
 
 test('opens color theme file in editor', async () => {
@@ -45,7 +45,7 @@ test('opens color theme file in editor', async () => {
   const result = await handleResourceLinkClick(state, '#', 'themes/color-theme.json')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Main.openUri', '/extensions/test-theme/themes/color-theme.json']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', '/extensions/test-theme/themes/color-theme.json']])
 })
 
 test('opens a file link in the editor', async () => {
@@ -58,7 +58,7 @@ test('opens a file link in the editor', async () => {
   const result = await handleResourceLinkClick(state, uri)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Main.openUri', uri]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', uri]])
 })
 
 test('opens an external resource link in the simple browser from the loaded preference', async () => {
@@ -79,7 +79,7 @@ test('opens an external resource link in the simple browser from the loaded pref
   await navigation.promise
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPreview', 'simple-browser://'],
     ['SimpleBrowser.setUrl', 'https://example.com'],
   ])

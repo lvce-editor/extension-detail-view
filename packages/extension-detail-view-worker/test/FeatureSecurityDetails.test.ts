@@ -4,5 +4,5 @@ import { getSecurityDetails } from '../src/parts/FeatureSecurityDetails/FeatureS
 test('returns the extension', async () => {
   const extension = { browser: 'main.js' }
 
-  expect(await getSecurityDetails(extension)).toEqual({ extension })
+  expect(await getSecurityDetails(extension)).toStrictEqual({ extension })
 })

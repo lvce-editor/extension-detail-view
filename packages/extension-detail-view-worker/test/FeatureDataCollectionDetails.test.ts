@@ -4,5 +4,5 @@ import { getDataCollectionDetails } from '../src/parts/FeatureDataCollectionDeta
 test('returns the extension', async () => {
   const extension = { dataCollection: { collects: false } }
 
-  expect(await getDataCollectionDetails(extension)).toEqual({ extension })
+  expect(await getDataCollectionDetails(extension)).toStrictEqual({ extension })
 })

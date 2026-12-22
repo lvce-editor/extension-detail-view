@@ -10,21 +10,21 @@ test('getFeatureSettingsVirtualDom - returns correct structure with empty rows',
   const rows: readonly Row[] = []
   const virtualDom = GetFeatureSettingsVirtualDom.getFeatureSettingsVirtualDom(rows)
 
-  expect(virtualDom[0]).toEqual({
+  expect(virtualDom[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.FeatureContent,
     type: VirtualDomElements.Div,
   })
 
-  expect(virtualDom[1]).toEqual({
+  expect(virtualDom[1]).toStrictEqual({
     childCount: 1,
     className: 'FeatureContentHeading',
     type: VirtualDomElements.H1,
   })
 
-  expect(virtualDom[2]).toEqual(text(ExtensionDetailStrings.settings()))
+  expect(virtualDom[2]).toStrictEqual(text(ExtensionDetailStrings.settings()))
 
-  expect(virtualDom[3]).toEqual({
+  expect(virtualDom[3]).toStrictEqual({
     childCount: 2,
     className: ClassNames.Table,
     type: VirtualDomElements.Table,
@@ -50,61 +50,61 @@ test('getFeatureSettingsVirtualDom - returns correct structure with rows', () =>
   ]
   const virtualDom = GetFeatureSettingsVirtualDom.getFeatureSettingsVirtualDom(rows)
 
-  expect(virtualDom[0]).toEqual({
+  expect(virtualDom[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.FeatureContent,
     type: VirtualDomElements.Div,
   })
 
-  expect(virtualDom[1]).toEqual({
+  expect(virtualDom[1]).toStrictEqual({
     childCount: 1,
     className: 'FeatureContentHeading',
     type: VirtualDomElements.H1,
   })
 
-  expect(virtualDom[2]).toEqual(text(ExtensionDetailStrings.settings()))
+  expect(virtualDom[2]).toStrictEqual(text(ExtensionDetailStrings.settings()))
 
-  expect(virtualDom[3]).toEqual({
+  expect(virtualDom[3]).toStrictEqual({
     childCount: 2,
     className: ClassNames.Table,
     type: VirtualDomElements.Table,
   })
 
-  expect(virtualDom[4]).toEqual({
+  expect(virtualDom[4]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.THead,
   })
 
-  expect(virtualDom[5]).toEqual({
+  expect(virtualDom[5]).toStrictEqual({
     childCount: 3,
     type: VirtualDomElements.Tr,
   })
 
-  expect(virtualDom[6]).toEqual({
+  expect(virtualDom[6]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.TableHeading} ${ClassNames.TableCell}`,
     type: VirtualDomElements.Th,
   })
 
-  expect(virtualDom[7]).toEqual(text(ExtensionDetailStrings.id()))
+  expect(virtualDom[7]).toStrictEqual(text(ExtensionDetailStrings.id()))
 
-  expect(virtualDom[8]).toEqual({
+  expect(virtualDom[8]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.TableHeading} ${ClassNames.TableCell}`,
     type: VirtualDomElements.Th,
   })
 
-  expect(virtualDom[9]).toEqual(text(ExtensionDetailStrings.description()))
+  expect(virtualDom[9]).toStrictEqual(text(ExtensionDetailStrings.description()))
 
-  expect(virtualDom[10]).toEqual({
+  expect(virtualDom[10]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.TableHeading} ${ClassNames.TableCell}`,
     type: VirtualDomElements.Th,
   })
 
-  expect(virtualDom[11]).toEqual(text(ExtensionDetailStrings.defaultValue()))
+  expect(virtualDom[11]).toStrictEqual(text(ExtensionDetailStrings.defaultValue()))
 
-  expect(virtualDom[12]).toEqual({
+  expect(virtualDom[12]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.TBody,
   })

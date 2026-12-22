@@ -8,7 +8,7 @@ test('getActivationEventsDetails should return activation events', async () => {
 
   const result = await FeatureActivationEventsDetails.getActivationEventsDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationEntries: [
       {
         errorMessage: '',
@@ -30,7 +30,7 @@ test('getActivationEventsDetails should handle empty activation events', async (
 
   const result = await FeatureActivationEventsDetails.getActivationEventsDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationEntries: [],
     activationEvents: [],
   })
@@ -43,7 +43,7 @@ test('getActivationEventsDetails should handle null activation events', async ()
 
   const result = await FeatureActivationEventsDetails.getActivationEventsDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     activationEntries: [],
     activationEvents: [],
   })

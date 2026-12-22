@@ -4,7 +4,7 @@ import * as GetMarkdownImageErrorVirtualDom from '../src/parts/GetMarkdownImageE
 
 test('shows an icon and original image URL as text', () => {
   const src = 'https://example.com/<image>.png?size=2&theme=dark'
-  expect(GetMarkdownImageErrorVirtualDom.getMarkdownImageErrorVirtualDom(src)).toEqual([
+  expect(GetMarkdownImageErrorVirtualDom.getMarkdownImageErrorVirtualDom(src)).toStrictEqual([
     { childCount: 2, className: 'MarkdownImageError', type: VirtualDomElements.Span },
     { childCount: 0, className: 'MaskIcon MaskIconWarning', type: VirtualDomElements.Span },
     text(`Image cannot be loaded: ${src}`),
@@ -12,5 +12,5 @@ test('shows an icon and original image URL as text', () => {
 })
 
 test.each([undefined, null, 42, ''])('handles a missing image source: %p', (src) => {
-  expect(GetMarkdownImageErrorVirtualDom.getMarkdownImageErrorVirtualDom(src).at(-1)).toEqual(text('Image cannot be loaded'))
+  expect(GetMarkdownImageErrorVirtualDom.getMarkdownImageErrorVirtualDom(src).at(-1)).toStrictEqual(text('Image cannot be loaded'))
 })

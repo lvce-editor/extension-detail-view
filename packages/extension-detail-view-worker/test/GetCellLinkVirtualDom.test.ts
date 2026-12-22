@@ -10,7 +10,7 @@ test('getCellLinkVirtualDom returns correct structure with href only', () => {
   const props: { readonly href: string } = { href: 'https://example.com' }
   const result = getCellLinkVirtualDom(value, props)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -36,7 +36,7 @@ test('getCellLinkVirtualDom includes className when provided', () => {
   }
   const result = getCellLinkVirtualDom(value, props)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.TableCell} CustomClass`,
     type: VirtualDomElements.Td,
@@ -51,7 +51,7 @@ test('getCellLinkVirtualDom includes title when provided', () => {
   }
   const result = getCellLinkVirtualDom(value, props)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TableCell,
     title: 'Tooltip text',
@@ -72,7 +72,7 @@ test('getCellLinkVirtualDom includes both className and title when provided', ()
   }
   const result = getCellLinkVirtualDom(value, props)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.TableCell} CustomClass`,
     title: 'Tooltip text',
@@ -84,12 +84,12 @@ test('getCellLinkVirtualDom works without props', () => {
   const value: string = 'Link text'
   const result = getCellLinkVirtualDom(value)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TableCell,
     type: VirtualDomElements.Td,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Link,
     href: undefined,
@@ -97,7 +97,7 @@ test('getCellLinkVirtualDom works without props', () => {
     target: '_blank',
     type: VirtualDomElements.A,
   })
-  expect(result[2]).toEqual(text('Link text'))
+  expect(result[2]).toStrictEqual(text('Link text'))
 })
 
 test('getCellLinkVirtualDom uses correct href value', () => {
@@ -105,7 +105,7 @@ test('getCellLinkVirtualDom uses correct href value', () => {
   const props: { readonly href: string } = { href: 'https://github.com' }
   const result = getCellLinkVirtualDom(value, props)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Link,
     href: 'https://github.com',
@@ -123,7 +123,7 @@ test('getCellLinkVirtualDom structure is correct', () => {
   expect(result.length).toBe(3)
   expect(result[0].type).toBe(VirtualDomElements.Td)
   expect(result[1].type).toBe(VirtualDomElements.A)
-  expect(result[2]).toEqual(text('Test link'))
+  expect(result[2]).toStrictEqual(text('Test link'))
 })
 
 test('getCellLinkVirtualDom does not include title when not provided', () => {

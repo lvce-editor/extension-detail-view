@@ -21,7 +21,7 @@ test('getCommandsDetails should handle empty commands', async () => {
 
   const result = await FeatureCommandsDetails.getCommandsDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     commands: [],
   })
 })

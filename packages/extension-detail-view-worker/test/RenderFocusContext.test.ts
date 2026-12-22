@@ -9,7 +9,7 @@ test('renderFocusContext - returns focus element by name command when focus is n
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 41, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 41, ''])
 })
 
 test('renderFocusContext - returns set focus context command when focus is 451', () => {
@@ -22,7 +22,7 @@ test('renderFocusContext - returns set focus context command when focus is 451',
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', 123, 451])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 123, 451])
 })
 
 test('renderFocusContext - with different uid values', () => {
@@ -35,7 +35,7 @@ test('renderFocusContext - with different uid values', () => {
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', 456, 451])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 456, 451])
 })
 
 test('renderFocusContext - with different focus values not equal to 451', () => {
@@ -48,7 +48,7 @@ test('renderFocusContext - with different focus values not equal to 451', () => 
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 789, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 789, ''])
 })
 
 test('renderFocusContext - with focus 0', () => {
@@ -61,7 +61,7 @@ test('renderFocusContext - with focus 0', () => {
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 999, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 999, ''])
 })
 
 test('renderFocusContext - with complex states', () => {
@@ -80,5 +80,5 @@ test('renderFocusContext - with complex states', () => {
 
   const result: readonly any[] = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', 111, 451])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 111, 451])
 })

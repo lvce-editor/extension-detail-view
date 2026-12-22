@@ -9,7 +9,7 @@ test('renderFocus - returns focus command', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 41, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 41, ''])
 })
 
 test('renderFocus - with different states', () => {
@@ -27,7 +27,7 @@ test('renderFocus - with different states', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 42, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 42, ''])
 })
 
 test('renderFocus - with empty states', () => {
@@ -36,7 +36,7 @@ test('renderFocus - with empty states', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 43, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 43, ''])
 })
 
 test('renderFocus - with complex states', () => {
@@ -58,7 +58,7 @@ test('renderFocus - with complex states', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 44, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 44, ''])
 })
 
 test('renderFocus - when focus is 451 returns focus command with uid and tab name', () => {
@@ -80,7 +80,7 @@ test('renderFocus - when focus is 451 returns focus command with uid and tab nam
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 123, 'details-tab'])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 123, 'details-tab'])
 })
 
 test('renderFocus - when focus is 451 with different tab index', () => {
@@ -108,7 +108,7 @@ test('renderFocus - when focus is 451 with different tab index', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 456, 'features-tab'])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 456, 'features-tab'])
 })
 
 test('renderFocus - when focus is 451 with different uid', () => {
@@ -130,7 +130,7 @@ test('renderFocus - when focus is 451 with different uid', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 789, 'settings-tab'])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 789, 'settings-tab'])
 })
 
 test('renderFocus - when focus is not 451 returns empty name', () => {
@@ -152,7 +152,7 @@ test('renderFocus - when focus is not 451 returns empty name', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 123, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 123, ''])
 })
 
 test('renderFocus - when focus is not 451 even with tabs and uid', () => {
@@ -174,5 +174,5 @@ test('renderFocus - when focus is not 451 even with tabs and uid', () => {
 
   const result: readonly any[] = RenderFocus.renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusElementByName', 999, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 999, ''])
 })

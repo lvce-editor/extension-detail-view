@@ -5,7 +5,7 @@ import { getExtensionDetailDescriptionVirtualDom } from '../src/parts/GetExtensi
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('getExtensionDetailDescriptionVirtualDom - with description', () => {
-  expect(getExtensionDetailDescriptionVirtualDom('Test Description')).toEqual([
+  expect(getExtensionDetailDescriptionVirtualDom('Test Description')).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ExtensionDetailDescription,
@@ -16,7 +16,7 @@ test('getExtensionDetailDescriptionVirtualDom - with description', () => {
 })
 
 test('getExtensionDetailDescriptionVirtualDom - empty description', () => {
-  expect(getExtensionDetailDescriptionVirtualDom('')).toEqual([
+  expect(getExtensionDetailDescriptionVirtualDom('')).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ExtensionDetailDescription,

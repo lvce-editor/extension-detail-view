@@ -24,7 +24,7 @@ test('creates a lazy rpc that transfers its port to cache-worker on first use', 
   expect(result).toBe(rpc)
   expect(mockRendererWorker.invokeAndTransfer).not.toHaveBeenCalled()
   const [{ commandMap, send }] = mockLazyTransferMessagePortRpcParent.create.mock.calls[0] as any
-  expect(commandMap).toEqual({})
+  expect(commandMap).toStrictEqual({})
   const port = {} as MessagePort
   await send(port)
   expect(mockRendererWorker.invokeAndTransfer).toHaveBeenCalledWith('SendMessagePortToExtensionHostWorker.sendMessagePortToCacheWorker', port)

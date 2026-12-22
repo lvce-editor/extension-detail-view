@@ -96,7 +96,7 @@ test('cache operations use cache-worker with serializable text and headers', asy
     expect(await unsupportedBucket.match('/readme')).toBeUndefined()
     await unsupportedBucket.put('/readme', new Response('ignored'))
     expect(setCacheStorageItem).toHaveBeenCalledTimes(2)
-    expect(invocations.map(([method]) => method)).toEqual([
+    expect(invocations.map(([method]) => method)).toStrictEqual([
       'Cache.setCacheStorageItem',
       'Cache.getCacheStorageItem',
       'Cache.getCacheStorageItem',

@@ -44,13 +44,13 @@ test('uses explicit mock response values', async () => {
   const response = await GithubApiRequest.request('https://api.github.com/test')
   expect(response.status).toBe(500)
   expect(response.statusText).toBe('Custom Server Error')
-  await expect(response.json()).resolves.toEqual({ message: 'custom body' })
+  await expect(response.json()).resolves.toStrictEqual({ message: 'custom body' })
 })
 
 test('defaults an omitted mock body to an empty array', async () => {
   GithubApiRequest.mockGithubApi({ type: 'success' })
   const response = await GithubApiRequest.request('https://api.github.com/test')
-  await expect(response.json()).resolves.toEqual([])
+  await expect(response.json()).resolves.toStrictEqual([])
 })
 
 test('defaults a missing page query parameter when generating releases', async () => {

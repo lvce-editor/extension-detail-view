@@ -55,12 +55,12 @@ test('selectTabChangelog should update state with changelog content', async () =
     onScroll: DomEventListenerFunctions.HandleReadmeScroll,
     onSelectionChange: DomEventListenerFunctions.HandleSelectionChange,
   })
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'https://lvce-editor.github.io/extension-detail-view/hash/extensions/test.extension/CHANGELOG.md'],
   ])
   expect(mockMarkdownRpc.invocations.length).toBeGreaterThan(0)
   expect(result.tabs.every((tab) => tab.selected === (tab.name === InputName.Changelog))).toBe(true)
-  expect(mockMarkdownRpc.invocations).toEqual([
+  expect(mockMarkdownRpc.invocations).toStrictEqual([
     [
       'Markdown.render',
       changelogContent,
@@ -115,7 +115,7 @@ test('selectTabChangelog shows a loading state before reading uncached content',
   expect(currentState.tabs[0].selected).toBe(false)
   expect(currentState.changelogVirtualDom).toContainEqual({ childCount: 0, text: 'Loading…', type: VirtualDomElements.Text })
   await readingChangelog.promise
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'https://lvce-editor.github.io/extension-detail-view/hash/extensions/test.extension/CHANGELOG.md'],
   ])
   expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getLanguages', currentState.platform, currentState.assetDir])
@@ -194,7 +194,7 @@ test('selectTabChangelog immediately reuses content already loaded in the view s
 
   expect(currentState.selectedTab).toBe(InputName.Changelog)
   expect(currentState.changelogVirtualDom[1].text).toBe('Cached changelog')
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 test('selectTabChangelog does not reload content when the selected changelog is already populated', async () => {
@@ -220,7 +220,7 @@ test('selectTabChangelog does not reload content when the selected changelog is 
 
   await SelectTabChangelog.selectTabChangelogWithContext(context)
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 test('selectTabChangelog renders GitHub releases without reading a local changelog', async () => {
@@ -246,12 +246,12 @@ test('selectTabChangelog renders GitHub releases without reading a local changel
   const result = await SelectTabChangelog.selectTabChangelog(state)
 
   expect(result.selectedTab).toBe(InputName.Changelog)
-  expect(mockMarkdownRpc.invocations[0]).toEqual([
+  expect(mockMarkdownRpc.invocations[0]).toStrictEqual([
     'Markdown.render',
     expect.stringContaining(`**Important** fix in ${issueUrl}`),
     expect.objectContaining({ baseUrl: 'https://github.com/test-owner/test-repository/blob/HEAD/' }),
   ])
-  expect(mockMarkdownRpc.invocations[1]).toEqual(['Markdown.getVirtualDom', `<h1>Version 1</h1><a href="${issueUrl}">#82</a>`])
+  expect(mockMarkdownRpc.invocations[1]).toStrictEqual(['Markdown.getVirtualDom', `<h1>Version 1</h1><a href="${issueUrl}">#82</a>`])
 })
 
 test('selectTabChangelog renders a friendly GitHub error', async () => {
@@ -267,7 +267,7 @@ test('selectTabChangelog renders a friendly GitHub error', async () => {
 
   await SelectTabChangelog.selectTabChangelog(state)
 
-  expect(mockMarkdownRpc.invocations[0]).toEqual(['Markdown.render', expect.stringContaining('GitHub is not reachable'), expect.any(Object)])
+  expect(mockMarkdownRpc.invocations[0]).toStrictEqual(['Markdown.render', expect.stringContaining('GitHub is not reachable'), expect.any(Object)])
 })
 
 test('selectTabChangelog shows a generic message for unexpected rendering errors', async () => {

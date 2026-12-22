@@ -21,7 +21,7 @@ test('getFeatureDetailsProgrammingLanguages should handle empty languages', asyn
 
   const result = await FeatureProgrammingLanguagesDetails.getFeatureDetailsProgrammingLanguages(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     programmingLanguages: [],
   })
 })
@@ -33,7 +33,7 @@ test('getFeatureDetailsProgrammingLanguages should handle undefined languages', 
 
   const result = await FeatureProgrammingLanguagesDetails.getFeatureDetailsProgrammingLanguages(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     programmingLanguages: [],
   })
 })

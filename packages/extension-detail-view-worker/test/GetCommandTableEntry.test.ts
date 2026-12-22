@@ -7,7 +7,7 @@ test('get command table entry with title and command', () => {
     id: 'workbench.action.openFile',
     label: 'Open File',
   }
-  expect(GetCommandTableEntry.getCommandTableEntry(command)).toEqual([
+  expect(GetCommandTableEntry.getCommandTableEntry(command)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: 'workbench.action.openFile',
@@ -24,7 +24,7 @@ test('get command table entry with empty values', () => {
     id: '',
     label: '',
   }
-  expect(GetCommandTableEntry.getCommandTableEntry(command)).toEqual([
+  expect(GetCommandTableEntry.getCommandTableEntry(command)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: '',

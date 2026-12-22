@@ -35,7 +35,7 @@ test('feature programming languages virtual dom', () => {
       },
     ],
   ]
-  expect(GetFeatureProgrammingLanguagesVirtualDom.getFeatureProgrammingLanguagesVirtualDom(programmingLanguages)).toEqual([
+  expect(GetFeatureProgrammingLanguagesVirtualDom.getFeatureProgrammingLanguagesVirtualDom(programmingLanguages)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,

@@ -15,7 +15,7 @@ test('getFeaturesVirtualDom - empty features array', () => {
   const state: ExtensionDetailState = createDefaultState()
   const result = GetFeaturesVirtualDom.getFeaturesVirtualDom(features, '', state)
   expect(result.length).toBe(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Features,
     type: VirtualDomElements.Div,
@@ -60,7 +60,7 @@ test('getFeaturesVirtualDom - non-empty features with registered feature', () =>
   const result = GetFeaturesVirtualDom.getFeaturesVirtualDom(features, 'TestFeature', state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Features,
     type: VirtualDomElements.Div,
@@ -88,7 +88,7 @@ test('getFeaturesVirtualDom - non-empty features with unregistered feature', () 
   const result = GetFeaturesVirtualDom.getFeaturesVirtualDom(features, 'UnregisteredFeature', state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Features,
     type: VirtualDomElements.Div,
@@ -153,7 +153,7 @@ test('getFeaturesVirtualDom - multiple features', () => {
   const result = GetFeaturesVirtualDom.getFeaturesVirtualDom(features, 'Feature2', state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Features,
     type: VirtualDomElements.Div,

@@ -19,7 +19,7 @@ test('copies the formatted extension information', async () => {
   }
   const result = await copyExtensionInfo(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ClipBoard.writeText',
       ['Name: Test Extension', 'Id: test.extension', 'Description: A useful extension', 'Version: 1.2.3', 'Publisher: test-publisher'].join('\n'),

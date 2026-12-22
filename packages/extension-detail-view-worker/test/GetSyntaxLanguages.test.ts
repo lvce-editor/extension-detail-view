@@ -18,7 +18,7 @@ test('returns normalized extension-contributed languages', async () => {
     ],
   })
 
-  await expect(getSyntaxLanguages(1, '/assets')).resolves.toEqual([
+  await expect(getSyntaxLanguages(1, '/assets')).resolves.toStrictEqual([
     {
       aliases: ['JavaScript'],
       extensions: ['.js'],
@@ -26,7 +26,7 @@ test('returns normalized extension-contributed languages', async () => {
       tokenize: '/extensions/javascript/tokenize.js',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 1, '/assets']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 1, '/assets']])
 })
 
 test('returns a language without optional aliases or extensions', async () => {
@@ -39,15 +39,13 @@ test('returns a language without optional aliases or extensions', async () => {
     ],
   })
 
-  await expect(getSyntaxLanguages(1, '/assets')).resolves.toEqual([
+  await expect(getSyntaxLanguages(1, '/assets')).resolves.toStrictEqual([
     {
-      aliases: undefined,
-      extensions: undefined,
       id: 'plaintext',
       tokenize: '/extensions/plaintext/tokenize.js',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 1, '/assets']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 1, '/assets']])
 })
 
 test('returns empty languages for invalid response', async () => {
@@ -55,7 +53,7 @@ test('returns empty languages for invalid response', async () => {
     'Extensions.getLanguages': () => ({}),
   })
 
-  await expect(getSyntaxLanguages(1, '/assets')).resolves.toEqual([])
+  await expect(getSyntaxLanguages(1, '/assets')).resolves.toStrictEqual([])
   expect(mockRpc.invocations).toHaveLength(1)
 })
 
@@ -66,6 +64,6 @@ test('returns empty languages when extension management fails', async () => {
     },
   })
 
-  await expect(getSyntaxLanguages(1, '/assets')).resolves.toEqual([])
+  await expect(getSyntaxLanguages(1, '/assets')).resolves.toStrictEqual([])
   expect(mockRpc.invocations).toHaveLength(1)
 })

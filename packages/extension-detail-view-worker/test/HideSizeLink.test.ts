@@ -26,21 +26,29 @@ test('hideSizeLink removes size entry from installationEntries', () => {
     showSizeLink: true,
   }
   const result = hideSizeLink(state)
-  expect(result.installationEntries).toEqual([
+  expect(result.installationEntries).toStrictEqual([
     {
       code: true,
       key: 'Identifier',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: 'test-extension',
     },
     {
       code: true,
       key: 'Version',
+      odd: undefined,
+      onClick: undefined,
+      title: undefined,
       value: '1.0.0',
     },
     {
+      code: undefined,
       key: 'Last Updated',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: 'n/a',
     },
   ])
@@ -79,21 +87,29 @@ test('hideSizeLink works when showSizeLink is already false', () => {
   }
   const result = hideSizeLink(state)
   expect(result.showSizeLink).toBe(false)
-  expect(result.installationEntries).toEqual([
+  expect(result.installationEntries).toStrictEqual([
     {
       code: true,
       key: 'Identifier',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: 'test-extension',
     },
     {
       code: true,
       key: 'Version',
+      odd: undefined,
+      onClick: undefined,
+      title: undefined,
       value: '1.0.0',
     },
     {
+      code: undefined,
       key: 'Last Updated',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: 'n/a',
     },
   ])
@@ -110,21 +126,29 @@ test('hideSizeLink works with empty extensionId and extensionVersion', () => {
   }
   const result = hideSizeLink(state)
   expect(result.showSizeLink).toBe(false)
-  expect(result.installationEntries).toEqual([
+  expect(result.installationEntries).toStrictEqual([
     {
       code: true,
       key: 'Identifier',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: '',
     },
     {
       code: true,
       key: 'Version',
+      odd: undefined,
+      onClick: undefined,
+      title: undefined,
       value: '',
     },
     {
+      code: undefined,
       key: 'Last Updated',
       odd: true,
+      onClick: undefined,
+      title: undefined,
       value: 'n/a',
     },
   ])

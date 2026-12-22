@@ -16,6 +16,6 @@ test('copyReadmeLink calls writeText with href and returns state unchanged', asy
 
   const result = await CopyReadmeLink.copyReadmeLink(state, href)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', href]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', href]])
   expect(result).toBe(state)
 })

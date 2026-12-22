@@ -13,7 +13,7 @@ test('writeClipboardImage calls writeClipBoardImage with correct blob', async ()
 
   await Clipboard.writeClipboardImage(mockBlob)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeImage', mockBlob]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeImage', mockBlob]])
 })
 
 test('writeText calls writeClipBoardText with correct text', async () => {
@@ -27,5 +27,5 @@ test('writeText calls writeClipBoardText with correct text', async () => {
 
   await Clipboard.writeText(text)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', text]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', text]])
 })

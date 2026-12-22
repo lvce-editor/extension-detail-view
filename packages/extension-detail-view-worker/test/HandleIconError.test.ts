@@ -16,7 +16,7 @@ test('replaces icon with default icon when error occurs', () => {
     ...CreateDefaultState.createDefaultState(),
     iconSrc: '/some/invalid/path.png',
   }
-  expect(HandleIconError.handleIconError(state)).toEqual({
+  expect(HandleIconError.handleIconError(state)).toStrictEqual({
     ...state,
     iconSrc: Icon.extensionDefaultIcon(state.assetDir),
   })
@@ -29,7 +29,7 @@ test('preserves other state properties when replacing icon', () => {
     iconSrc: '/some/invalid/path.png',
     name: 'test',
   }
-  expect(HandleIconError.handleIconError(state)).toEqual({
+  expect(HandleIconError.handleIconError(state)).toStrictEqual({
     ...state,
     iconSrc: Icon.extensionDefaultIcon(state.assetDir),
   })

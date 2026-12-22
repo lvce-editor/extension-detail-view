@@ -7,7 +7,7 @@ import { getFeatureUnsupportedVirtualDom } from '../src/parts/FeatureUnsupported
 test('feature unsupported virtual dom includes the feature content heading class', () => {
   const result = getFeatureUnsupportedVirtualDom(createDefaultState())
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.FeatureContentHeading,
     type: VirtualDomElements.H1,

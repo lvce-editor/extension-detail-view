@@ -18,12 +18,12 @@ test('creates the channel on the first error and serializes concurrent logs', as
       content = value
     },
   })
-  expect(rpc.invocations).toEqual([])
+  expect(rpc.invocations).toStrictEqual([])
   const first = new Error('first')
   const second = new Error('second')
   await Promise.all([Logger.error(first), Logger.error(second)])
   expect(content).toBe(`${first}\n${first.stack}\n${second}\n${second.stack}\n`)
-  expect(rpc.invocations.map((call) => call.slice(0, 2))).toEqual([
+  expect(rpc.invocations.map((call) => call.slice(0, 2))).toStrictEqual([
     ['FileSystem.readFile', uri],
     ['FileSystem.writeFile', uri],
     ['FileSystem.readFile', uri],

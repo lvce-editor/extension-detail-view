@@ -25,5 +25,5 @@ test('returns color theme details', async () => {
 test('handles empty themes', async () => {
   const result = await FeatureThemeDetails.getThemeDetails({}, '', '', '')
 
-  expect(result.themesMarkdownDom).toEqual([])
+  expect(result.themesMarkdownDom).toStrictEqual([])
 })

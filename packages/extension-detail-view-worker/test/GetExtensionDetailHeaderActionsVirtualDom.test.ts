@@ -36,7 +36,7 @@ test('renders enablement actions with a menu as one split-button child', () => {
   const result = GetExtensionDetailHeaderActionsVirtualDom.getExtensionDetailHeaderActionsVirtualDom([splitButton], false)
 
   expect(result[0].childCount).toBe(1)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { childCount: 1, className: 'ExtensionDetailHeaderActions', type: 4 },
     { childCount: 2, className: 'ExtensionEnablementSplitButton', type: 4 },
     {

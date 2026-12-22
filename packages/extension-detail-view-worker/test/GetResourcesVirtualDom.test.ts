@@ -6,7 +6,7 @@ import * as GetResourcesVirtualDom from '../src/parts/GetResourcesVirtualDom/Get
 
 test('resources virtual dom with empty resources', () => {
   const resources: readonly Resource[] = []
-  expect(GetResourcesVirtualDom.getResourcesVirtualDom(resources)).toEqual([
+  expect(GetResourcesVirtualDom.getResourcesVirtualDom(resources)).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.Resources,

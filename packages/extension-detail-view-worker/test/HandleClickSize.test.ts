@@ -19,5 +19,5 @@ test('handle click size - opens folder', async () => {
   }
   await HandleClickSize.handleClickSize(state)
 
-  expect(mockRpc.invocations).toEqual([['OpenNativeFolder.openNativeFolder', 'test://sample-folder']])
+  expect(mockRpc.invocations).toStrictEqual([['OpenNativeFolder.openNativeFolder', 'test://sample-folder']])
 })

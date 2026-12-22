@@ -10,7 +10,7 @@ test('resource virtual dom', () => {
     label: 'Test Resource',
     url: 'https://example.com',
   }
-  expect(GetResourceVirtualDom.getResourceVirtualDom(resource)).toEqual([
+  expect(GetResourceVirtualDom.getResourceVirtualDom(resource)).toStrictEqual([
     {
       childCount: 1,
       className: 'Resource',
@@ -30,7 +30,7 @@ test('resource virtual dom with an icon', () => {
     label: 'Repository',
     url: 'https://github.com/example/repository',
   }
-  expect(GetResourceVirtualDom.getResourceVirtualDom(resource)).toEqual([
+  expect(GetResourceVirtualDom.getResourceVirtualDom(resource)).toStrictEqual([
     {
       childCount: 2,
       className: 'Resource',

@@ -10,7 +10,7 @@ test('disable extension', async () => {
     },
   })
   await DisableExtension.disableExtension('test-id', PlatformType.Electron)
-  expect(mockRpc.invocations).toEqual([['Extensions.disable2', 'test-id', PlatformType.Electron]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.disable2', 'test-id', PlatformType.Electron]])
 })
 
 test('handles error during disable', async () => {
@@ -21,5 +21,5 @@ test('handles error during disable', async () => {
     },
   })
   await expect(DisableExtension.disableExtension('test-id', PlatformType.Electron)).rejects.toThrow('Failed to disable extension')
-  expect(mockRpc.invocations).toEqual([['Extensions.disable2', 'test-id', PlatformType.Electron]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.disable2', 'test-id', PlatformType.Electron]])
 })

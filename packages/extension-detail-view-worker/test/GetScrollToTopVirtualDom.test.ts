@@ -7,12 +7,12 @@ import * as GetScrollToTopVirtualDom from '../src/parts/GetScrollToTopVirtualDom
 
 test('getScrollToTopVirtualDom - returns empty array when disabled', () => {
   const result = GetScrollToTopVirtualDom.getScrollToTopVirtualDom(false)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getScrollToTopVirtualDom - returns button when enabled', () => {
   const result = GetScrollToTopVirtualDom.getScrollToTopVirtualDom(true)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: ExtensionDetailStrings.scrollToTop(),
       childCount: 1,

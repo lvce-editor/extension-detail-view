@@ -21,7 +21,7 @@ test('getSettingsDetails should handle empty settings', async () => {
 
   const result = await FeatureSettingsDetails.getSettingsDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     settings: [],
   })
 })

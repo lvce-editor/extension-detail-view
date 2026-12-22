@@ -11,7 +11,7 @@ test('unselected feature', () => {
     label: 'Test Feature',
     selected: false,
   }
-  expect(GetFeatureListItemVirtualDom.getFeatureListItemVirtualDom(feature)).toEqual([
+  expect(GetFeatureListItemVirtualDom.getFeatureListItemVirtualDom(feature)).toStrictEqual([
     {
       ariaSelected: false,
       childCount: 1,
@@ -30,7 +30,7 @@ test('selected feature', () => {
     label: 'Selected Feature',
     selected: true,
   }
-  expect(GetFeatureListItemVirtualDom.getFeatureListItemVirtualDom(feature)).toEqual([
+  expect(GetFeatureListItemVirtualDom.getFeatureListItemVirtualDom(feature)).toStrictEqual([
     {
       ariaSelected: true,
       childCount: 1,

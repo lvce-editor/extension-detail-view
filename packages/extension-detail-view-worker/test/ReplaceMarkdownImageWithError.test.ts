@@ -20,7 +20,7 @@ test('preserves image children when replacing image with error', () => {
     trailingText,
   ]
 
-  expect(ReplaceMarkdownImageWithError.replaceMarkdownImageWithError(dom, './not-found.png')).toEqual([
+  expect(ReplaceMarkdownImageWithError.replaceMarkdownImageWithError(dom, './not-found.png')).toStrictEqual([
     dom[0],
     {
       childCount: 2,
@@ -47,7 +47,7 @@ test('uses Gitpod-specific error text for a Gitpod image', () => {
     },
   ]
 
-  expect(ReplaceMarkdownImageWithError.replaceMarkdownImageWithError(dom, src)).toEqual([
+  expect(ReplaceMarkdownImageWithError.replaceMarkdownImageWithError(dom, src)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.MarkdownImageError,

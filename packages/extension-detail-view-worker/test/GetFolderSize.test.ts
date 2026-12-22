@@ -9,7 +9,7 @@ test('get folder size', async () => {
     },
   })
   expect(await GetFolderSize.getFolderSize('/test/path')).toBe('1.2 MB')
-  expect(mockRpc.invocations).toEqual([['FileSystem.getFolderSize', '/test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.getFolderSize', '/test/path']])
 })
 
 test('get folder size - error case', async () => {
@@ -19,7 +19,7 @@ test('get folder size - error case', async () => {
     },
   })
   expect(await GetFolderSize.getFolderSize('/test/path')).toBe(0)
-  expect(mockRpc.invocations).toEqual([['FileSystem.getFolderSize', '/test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.getFolderSize', '/test/path']])
 })
 
 test('get folder size - missing uri', async () => {
@@ -34,7 +34,7 @@ test('get folder size - http uri', async () => {
     },
   })
   expect(await GetFolderSize.getFolderSize('http://example.com')).toBe(0)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('get folder size - https uri', async () => {
@@ -44,5 +44,5 @@ test('get folder size - https uri', async () => {
     },
   })
   expect(await GetFolderSize.getFolderSize('https://example.com')).toBe(0)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

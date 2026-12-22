@@ -3,7 +3,7 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import { getExtensionDetailErrorVirtualDom } from '../src/parts/GetExtensionDetailErrorVirtualDom/GetExtensionDetailErrorVirtualDom.ts'
 
 test('renders a friendly extension detail error', () => {
-  expect(getExtensionDetailErrorVirtualDom('Unable to load extension', 'The extension is not available.')).toEqual([
+  expect(getExtensionDetailErrorVirtualDom('Unable to load extension', 'The extension is not available.')).toStrictEqual([
     {
       childCount: 1,
       className: 'Viewlet ExtensionDetail ExtensionDetailError',

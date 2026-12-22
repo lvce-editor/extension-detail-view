@@ -21,7 +21,7 @@ test('handleMouseEnterEnable previews extension color theme', async () => {
 
   const result = await HandleMouseEnterEnable.handleMouseEnterEnable(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ColorTheme.previewColorTheme', 'theme1']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.previewColorTheme', 'theme1']])
 })
 
 test('handleMouseEnterEnable does nothing without color theme', async () => {
@@ -34,7 +34,7 @@ test('handleMouseEnterEnable does nothing without color theme', async () => {
 
   const result = await HandleMouseEnterEnable.handleMouseEnterEnable(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleMouseEnterEnable handles preview error gracefully', async () => {
@@ -55,6 +55,6 @@ test('handleMouseEnterEnable handles preview error gracefully', async () => {
 
   const result = await HandleMouseEnterEnable.handleMouseEnterEnable(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ColorTheme.previewColorTheme', 'missing-theme']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.previewColorTheme', 'missing-theme']])
   expect(warn).toHaveBeenCalledWith(error)
 })

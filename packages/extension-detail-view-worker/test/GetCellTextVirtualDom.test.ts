@@ -5,7 +5,7 @@ import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('get cell text virtual dom with string value', () => {
   const value = 'Test Value'
-  expect(GetCellTextVirtualDom.getCellTextVirtualDom(value)).toEqual([
+  expect(GetCellTextVirtualDom.getCellTextVirtualDom(value)).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

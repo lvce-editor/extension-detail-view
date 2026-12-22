@@ -17,7 +17,7 @@ test('feature json validation virtual dom with validation entries', () => {
       { type: TableCellType.Text, value: 'https://json.schemastore.org/tsconfig.json' },
     ],
   ]
-  expect(GetFeatureJsonValidationVirtualDom.getFeatureJsonValidationVirtualDom(jsonValidation)).toEqual([
+  expect(GetFeatureJsonValidationVirtualDom.getFeatureJsonValidationVirtualDom(jsonValidation)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,
@@ -95,7 +95,7 @@ test('feature json validation virtual dom with validation entries', () => {
 
 test('feature json validation virtual dom with empty validation entries', () => {
   const jsonValidation: readonly Row[] = []
-  expect(GetFeatureJsonValidationVirtualDom.getFeatureJsonValidationVirtualDom(jsonValidation)).toEqual([
+  expect(GetFeatureJsonValidationVirtualDom.getFeatureJsonValidationVirtualDom(jsonValidation)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,

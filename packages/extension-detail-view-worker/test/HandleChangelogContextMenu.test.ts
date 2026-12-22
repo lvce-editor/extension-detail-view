@@ -21,7 +21,7 @@ test('opens the changelog context menu with the clicked link', async () => {
   const result = await handleChangelogContextMenu(state, 10, 20, 'https://example.com')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       123,

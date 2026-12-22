@@ -11,7 +11,7 @@ test('selected category', () => {
     id: 'programming-languages',
     label: 'Programming Languages',
   }
-  expect(GetCategoryVirtualDom.getCategoryVirtualDom(category)).toEqual([
+  expect(GetCategoryVirtualDom.getCategoryVirtualDom(category)).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.Category}`,

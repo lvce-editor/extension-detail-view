@@ -26,5 +26,5 @@ test('renders color theme links and plain icon theme labels', () => {
 })
 
 test('omits empty sections', () => {
-  expect(getThemeDetailsVirtualDom([], [], [])).toEqual([])
+  expect(getThemeDetailsVirtualDom([], [], [])).toStrictEqual([])
 })

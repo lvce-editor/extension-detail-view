@@ -22,7 +22,7 @@ test('selects a file and preserves literal content', async () => {
     contentFileContent: '<h1># readme</h1>',
     contentSelectedUri: 'file:///extension/README.md',
   })
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'file:///extension/README.md']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///extension/README.md']])
 })
 
 test('shows a read error when a file cannot be read', async () => {
@@ -44,8 +44,8 @@ test('expands a directory and inserts sorted children', async () => {
     ],
   })
   const result = await HandleContentsClick.handleContentsClick(createState(), 'file:///extension/src')
-  expect(result.contentExpandedUris).toEqual(['file:///extension/src'])
-  expect(result.contentEntries.map((entry) => entry.name)).toEqual(['src', 'nested', 'index.js', 'README.md'])
+  expect(result.contentExpandedUris).toStrictEqual(['file:///extension/src'])
+  expect(result.contentEntries.map((entry) => entry.name)).toStrictEqual(['src', 'nested', 'index.js', 'README.md'])
   expect(mockRpc.invocations).toHaveLength(1)
 })
 
@@ -59,8 +59,8 @@ test('collapses an expanded directory and removes descendants', async () => {
     contentExpandedUris: ['file:///extension/src'],
   })
   const result = await HandleContentsClick.handleContentsClick(state, 'file:///extension/src')
-  expect(result.contentEntries.map((entry) => entry.name)).toEqual(['src', 'README.md'])
-  expect(result.contentExpandedUris).toEqual([])
+  expect(result.contentEntries.map((entry) => entry.name)).toStrictEqual(['src', 'README.md'])
+  expect(result.contentExpandedUris).toStrictEqual([])
 })
 
 test('keeps the tree usable when a directory cannot be read', async () => {

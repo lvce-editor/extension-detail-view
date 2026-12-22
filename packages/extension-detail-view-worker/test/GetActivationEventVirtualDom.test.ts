@@ -10,7 +10,7 @@ test('activation event virtual dom', () => {
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
   }
-  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toEqual([
+  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Li,
@@ -29,7 +29,7 @@ test('activation event virtual dom with different event', () => {
     isValid: true,
     stringValue: 'onLanguage:typescript',
   }
-  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toEqual([
+  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Li,
@@ -48,7 +48,7 @@ test('activation event virtual dom with empty event', () => {
     isValid: true,
     stringValue: '',
   }
-  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toEqual([
+  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Li,
@@ -67,7 +67,7 @@ test('activation event virtual dom with invalid event', () => {
     isValid: false,
     stringValue: 'invalid:event',
   }
-  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toEqual([
+  expect(GetActivationEventVirtualDom.getActivationEventVirtualDom(event)).toStrictEqual([
     {
       childCount: 1,
       className: 'ListItem ListItemInvalid',

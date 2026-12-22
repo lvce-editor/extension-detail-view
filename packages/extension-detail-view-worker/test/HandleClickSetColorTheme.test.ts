@@ -67,7 +67,7 @@ test('handleClickSetColorTheme - extension with color theme', async () => {
   expect(result).not.toBe(state)
   expect(result.currentColorThemeId).toBe('theme1')
   expect(result.buttons.some((button) => button.name === 'SetColorTheme')).toBe(false)
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'theme1']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'theme1']])
 })
 
 test('handleClickSetColorTheme - extension without color theme', async () => {
@@ -80,7 +80,7 @@ test('handleClickSetColorTheme - extension without color theme', async () => {
 
   const result = await HandleClickSetColorTheme.handleClickSetColorTheme(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleClickSetColorTheme - extension with empty color themes', async () => {
@@ -95,7 +95,7 @@ test('handleClickSetColorTheme - extension with empty color themes', async () =>
 
   const result = await HandleClickSetColorTheme.handleClickSetColorTheme(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleClickSetColorTheme - reports a color theme error', async () => {
@@ -121,6 +121,6 @@ test('handleClickSetColorTheme - reports a color theme error', async () => {
   const result = await HandleClickSetColorTheme.handleClickSetColorTheme(state)
   expect(result).not.toBe(state)
   expect(result.currentColorThemeId).toBe('theme1')
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'theme1']])
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', errorMessage]])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'theme1']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', errorMessage]])
 })

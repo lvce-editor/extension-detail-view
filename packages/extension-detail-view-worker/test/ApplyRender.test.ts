@@ -56,7 +56,7 @@ test('applyRender omits empty renderer commands', () => {
 
   const commands = ApplyRender.applyRender(oldState, newState, [DiffType.RenderScrollTop])
 
-  expect(commands).toEqual([])
+  expect(commands).toStrictEqual([])
 })
 
 test('applyRender throws error for unknown diff type', () => {

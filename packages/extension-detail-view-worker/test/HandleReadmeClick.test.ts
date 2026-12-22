@@ -13,7 +13,7 @@ test('handleReadmeClick returns state without calling openUrl when href is empty
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', '')
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 
@@ -29,7 +29,7 @@ test('handleReadmeClick returns state without calling openUrl when href is not e
   const result3 = await HandleReadmeClick.handleReadmeClick(state, 'A', 'mailto:test@example.com')
   const result4 = await HandleReadmeClick.handleReadmeClick(state, 'A', '#anchor')
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result1).toBe(state)
   expect(result2).toBe(state)
   expect(result3).toBe(state)
@@ -50,7 +50,7 @@ test('handleReadmeClick calls openUrl with http:// links and returns state', asy
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', href)
 
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', href]])
   expect(result).toBe(state)
 })
 
@@ -68,7 +68,7 @@ test('handleReadmeClick calls openUrl with https:// links and returns state', as
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', href)
 
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', href]])
   expect(result).toBe(state)
 })
 
@@ -88,7 +88,7 @@ test('handleReadmeClick works with different nodeName values', async () => {
   await HandleReadmeClick.handleReadmeClick(state, 'IMG', href)
   await HandleReadmeClick.handleReadmeClick(state, 'BUTTON', href)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Open.openUrl', href],
     ['Open.openUrl', href],
     ['Open.openUrl', href],
@@ -109,7 +109,7 @@ test('handleReadmeClick handles http:// and https:// prefixes correctly', async 
   await HandleReadmeClick.handleReadmeClick(state, 'A', 'http://example.com/page')
   await HandleReadmeClick.handleReadmeClick(state, 'A', 'https://example.com/page?query=1')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Open.openUrl', 'http://example.com/page'],
     ['Open.openUrl', 'https://example.com/page?query=1'],
   ])
@@ -130,7 +130,7 @@ test('handleReadmeClick opens link when linkProtectionEnabled is false', async (
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', href)
 
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', href]])
   expect(result).toBe(state)
 })
 
@@ -152,8 +152,8 @@ test('handleReadmeClick calls confirm and opens link when linkProtectionEnabled 
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', href)
 
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', `Do you want to open this external link?\n\n${href}`]])
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', href]])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', `Do you want to open this external link?\n\n${href}`]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', href]])
   expect(result).toBe(state)
 })
 
@@ -175,7 +175,7 @@ test('handleReadmeClick calls confirm and does not open link when linkProtection
 
   const result = await HandleReadmeClick.handleReadmeClick(state, 'A', href)
 
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', `Do you want to open this external link?\n\n${href}`]])
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', `Do you want to open this external link?\n\n${href}`]])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

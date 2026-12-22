@@ -19,7 +19,7 @@ test('get json validation table entries with validations', () => {
     ],
   }
   const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension as unknown as Extension)
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toStrictEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [
       [
@@ -29,7 +29,9 @@ test('get json validation table entries with validations', () => {
         },
         {
           className: 'TableCellInvalid',
+          title: undefined,
           type: TableCellType.Text,
+          value: undefined,
         },
       ],
       [
@@ -39,7 +41,9 @@ test('get json validation table entries with validations', () => {
         },
         {
           className: 'TableCellInvalid',
+          title: undefined,
           type: TableCellType.Text,
+          value: undefined,
         },
       ],
     ],
@@ -49,7 +53,7 @@ test('get json validation table entries with validations', () => {
 test('get json validation table entries with no validations', () => {
   const extension = {}
   const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension)
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toStrictEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [],
   })
@@ -61,7 +65,7 @@ test('get json validation table entries with empty validations array', () => {
   }
   const { jsonValidation = [] } = getFeatureDetailsJsonValidation(extension)
 
-  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toEqual({
+  expect(GetJsonValidationTableEntries.getJsonValidationTableEntries(jsonValidation)).toStrictEqual({
     headings: [ExtensionDetailStrings.fileMatch(), ExtensionDetailStrings.schema()],
     rows: [],
   })

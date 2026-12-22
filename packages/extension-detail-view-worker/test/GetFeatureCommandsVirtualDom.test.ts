@@ -19,7 +19,7 @@ test('feature commands virtual dom with commands', () => {
     ],
   }
   const { commands = [] } = getFeatureDetailsCommand(extension)
-  expect(GetFeatureCommandsVirtualDom.getFeatureCommandsVirtualDom(commands)).toEqual([
+  expect(GetFeatureCommandsVirtualDom.getFeatureCommandsVirtualDom(commands)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,

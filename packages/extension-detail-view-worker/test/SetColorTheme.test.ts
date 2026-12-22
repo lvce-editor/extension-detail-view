@@ -11,7 +11,7 @@ test('set color theme', async () => {
 
   const result = await SetColorTheme.setColorTheme('test-id')
   expect(result).toBe('theme-id')
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'test-id']])
 })
 
 test('handles error during set color theme', async () => {
@@ -23,5 +23,5 @@ test('handles error during set color theme', async () => {
   })
 
   await expect(SetColorTheme.setColorTheme('test-id')).rejects.toThrow('Failed to set color theme')
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'test-id']])
 })

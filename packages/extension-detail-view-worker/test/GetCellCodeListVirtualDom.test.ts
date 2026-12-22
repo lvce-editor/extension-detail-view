@@ -11,7 +11,7 @@ test('getCellCodeListVirtualDom returns correct structure with single item', () 
   }
   const result = getCellCodeListVirtualDom(value, props)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -33,26 +33,26 @@ test('getCellCodeListVirtualDom returns correct structure with multiple items', 
   const result = getCellCodeListVirtualDom(value, props)
 
   expect(result.length).toBe(7) // 1 Td + 3 items * 2 (Code + text) each
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.TableCell,
     type: VirtualDomElements.Td,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Code,
   })
-  expect(result[2]).toEqual(text('item1'))
-  expect(result[3]).toEqual({
+  expect(result[2]).toStrictEqual(text('item1'))
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Code,
   })
-  expect(result[4]).toEqual(text('item2'))
-  expect(result[5]).toEqual({
+  expect(result[4]).toStrictEqual(text('item2'))
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Code,
   })
-  expect(result[6]).toEqual(text('item3'))
+  expect(result[6]).toStrictEqual(text('item3'))
 })
 
 test('getCellCodeListVirtualDom returns correct structure with empty list', () => {
@@ -62,7 +62,7 @@ test('getCellCodeListVirtualDom returns correct structure with empty list', () =
   }
   const result = getCellCodeListVirtualDom(value, props)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.TableCell,
@@ -81,7 +81,7 @@ test('getCellCodeListVirtualDom ignores value parameter', () => {
   const result1 = getCellCodeListVirtualDom(value1, props)
   const result2 = getCellCodeListVirtualDom(value2, props)
 
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('getCellCodeListVirtualDom childCount matches listItems length', () => {
@@ -113,18 +113,18 @@ test('getCellCodeListVirtualDom creates correct structure for each list item', (
   const result = getCellCodeListVirtualDom(value, props)
 
   // First item
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Code,
   })
-  expect(result[2]).toEqual(text('code1'))
+  expect(result[2]).toStrictEqual(text('code1'))
 
   // Second item
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Code,
   })
-  expect(result[4]).toEqual(text('code2'))
+  expect(result[4]).toStrictEqual(text('code2'))
 })
 
 test('getCellCodeListVirtualDom handles special characters in list items', () => {
@@ -134,7 +134,7 @@ test('getCellCodeListVirtualDom handles special characters in list items', () =>
   }
   const result = getCellCodeListVirtualDom(value, props)
 
-  expect(result[2]).toEqual(text('item-1'))
-  expect(result[4]).toEqual(text('item_2'))
-  expect(result[6]).toEqual(text('item.3'))
+  expect(result[2]).toStrictEqual(text('item-1'))
+  expect(result[4]).toStrictEqual(text('item_2'))
+  expect(result[6]).toStrictEqual(text('item.3'))
 })

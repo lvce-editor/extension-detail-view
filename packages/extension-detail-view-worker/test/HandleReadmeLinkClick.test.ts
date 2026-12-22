@@ -13,7 +13,7 @@ test.each([PlatformType.Web, PlatformType.Electron])('opens links in the simple 
     },
   })
   await handleReadmeLinkClick(false, 'simpleBrowser', platform, 'https://example.com')
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Layout.showPreview', 'simple-browser://'],
     ['SimpleBrowser.setUrl', 'https://example.com'],
   ])
@@ -26,7 +26,7 @@ test.each(['', 'external', 'invalid'])('defaults to the external browser for %p'
     },
   })
   await handleReadmeLinkClick(false, setting, PlatformType.Electron, 'https://example.com')
-  expect(rpc.invocations).toEqual([['Open.openExternal', 'https://example.com']])
+  expect(rpc.invocations).toStrictEqual([['Open.openExternal', 'https://example.com']])
 })
 
 test('canceling link protection does not open the simple browser', async () => {
@@ -34,7 +34,7 @@ test('canceling link protection does not open the simple browser', async () => {
   using dialog = DialogWorker.registerMockRpc({ 'ConfirmPrompt.prompt': () => false })
   await handleReadmeLinkClick(true, 'simpleBrowser', PlatformType.Web, 'https://example.com')
   expect(dialog.invocations).toHaveLength(1)
-  expect(rpc.invocations).toEqual([])
+  expect(rpc.invocations).toStrictEqual([])
 })
 
 test('finishes the click while the preview waits for the extension view to resize', async () => {
@@ -46,9 +46,9 @@ test('finishes the click while the preview waits for the extension view to resiz
   })
 
   await handleReadmeLinkClick(false, 'simpleBrowser', PlatformType.Electron, 'https://example.com')
-  expect(rpc.invocations).toEqual([['Layout.showPreview', 'simple-browser://']])
+  expect(rpc.invocations).toStrictEqual([['Layout.showPreview', 'simple-browser://']])
 
   preview.resolve()
   await navigation.promise
-  expect(rpc.invocations.at(-1)).toEqual(['SimpleBrowser.setUrl', 'https://example.com'])
+  expect(rpc.invocations.at(-1)).toStrictEqual(['SimpleBrowser.setUrl', 'https://example.com'])
 })

@@ -13,8 +13,8 @@ test('getMarkdownVirtualDom - valid markdown', async () => {
     },
   })
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom('# Hello')
-  expect(result).toEqual(mockDom)
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', '# Hello']])
+  expect(result).toStrictEqual(mockDom)
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', '# Hello']])
 })
 
 test('getMarkdownVirtualDom - empty string', async () => {
@@ -24,8 +24,8 @@ test('getMarkdownVirtualDom - empty string', async () => {
     },
   })
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom('')
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', '']])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', '']])
 })
 
 test('getMarkdownVirtualDom - error propagation', async () => {
@@ -35,7 +35,7 @@ test('getMarkdownVirtualDom - error propagation', async () => {
     },
   })
   await expect(GetMarkdownVirtualDom.getMarkdownVirtualDom('bad')).rejects.toThrow('fail')
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', 'bad']])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', 'bad']])
 })
 
 test('getMarkdownVirtualDom - adds safe image error handler', async () => {
@@ -54,7 +54,7 @@ test('getMarkdownVirtualDom - adds safe image error handler', async () => {
   })
   const html = '<img src="/test/image.png" alt="">'
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom(html)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       alt: '',
       childCount: 0,
@@ -64,7 +64,7 @@ test('getMarkdownVirtualDom - adds safe image error handler', async () => {
     },
   ])
   expect(Object.keys(result[0]).indexOf('onError')).toBeLessThan(Object.keys(result[0]).indexOf('src'))
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', html]])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', html]])
 })
 
 test('getMarkdownVirtualDom - keeps non-image nodes unchanged', async () => {
@@ -81,8 +81,8 @@ test('getMarkdownVirtualDom - keeps non-image nodes unchanged', async () => {
   })
   const html = '<p></p>'
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom(html)
-  expect(result).toEqual(dom)
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', html]])
+  expect(result).toStrictEqual(dom)
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', html]])
 })
 
 test('getMarkdownVirtualDom - adds README context menu handler when enabled', async () => {
@@ -110,7 +110,7 @@ test('getMarkdownVirtualDom - adds README context menu handler when enabled', as
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom('<p>text</p>', {
     readmeContextMenuEnabled: true,
   })
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       onContextMenu: DomEventListenerFunctions.HandleReadmeContextMenu,
@@ -131,7 +131,7 @@ test('getMarkdownVirtualDom - adds README context menu handler when enabled', as
       type: VirtualDomElements.A,
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', '<p>text</p>']])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', '<p>text</p>']])
 })
 
 test('getMarkdownVirtualDom - keeps empty README without context menu handler', async () => {
@@ -141,8 +141,8 @@ test('getMarkdownVirtualDom - keeps empty README without context menu handler', 
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom('', {
     readmeContextMenuEnabled: true,
   })
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', '']])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', '']])
 })
 
 test('getMarkdownVirtualDom - does not restore inline onerror attribute', async () => {
@@ -162,5 +162,5 @@ test('getMarkdownVirtualDom - does not restore inline onerror attribute', async 
   const result = await GetMarkdownVirtualDom.getMarkdownVirtualDom(html)
   expect(result[0]).not.toHaveProperty('onerror')
   expect(result[0]).toHaveProperty('onError', DomEventListenerFunctions.HandleMarkdownImageError)
-  expect(mockRpc.invocations).toEqual([['Markdown.getVirtualDom', html]])
+  expect(mockRpc.invocations).toStrictEqual([['Markdown.getVirtualDom', html]])
 })

@@ -21,5 +21,5 @@ test('show2 calls invoke with correct parameters', async () => {
 
   await ContextMenu.show2(uid, menuId, x, y, args)
 
-  expect(mockRpc.invocations).toEqual([['Menu.show2', uid, menuId, x, y, args]])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.show2', uid, menuId, x, y, args]])
 })

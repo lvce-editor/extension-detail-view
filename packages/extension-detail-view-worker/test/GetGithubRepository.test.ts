@@ -2,11 +2,11 @@ import { expect, test } from '@jest/globals'
 import { getGithubRepository } from '../src/parts/GetGithubRepository/GetGithubRepository.ts'
 
 test('parses a GitHub repository string', () => {
-  expect(getGithubRepository({ repository: 'https://github.com/owner/repository' })).toEqual({ owner: 'owner', repository: 'repository' })
+  expect(getGithubRepository({ repository: 'https://github.com/owner/repository' })).toStrictEqual({ owner: 'owner', repository: 'repository' })
 })
 
 test('parses a git+ GitHub repository object and removes .git', () => {
-  expect(getGithubRepository({ repository: { type: 'git', url: 'git+https://github.com/owner/repository.git' } })).toEqual({
+  expect(getGithubRepository({ repository: { type: 'git', url: 'git+https://github.com/owner/repository.git' } })).toStrictEqual({
     owner: 'owner',
     repository: 'repository',
   })

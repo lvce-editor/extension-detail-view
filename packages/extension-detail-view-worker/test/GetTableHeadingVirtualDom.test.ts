@@ -4,7 +4,7 @@ import * as GetTableHeadingVirtualDom from '../src/parts/GetTableHeadingVirtualD
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('creates table heading virtual dom', () => {
-  expect(GetTableHeadingVirtualDom.getTableHeadingVirtualDom('Name')).toEqual([
+  expect(GetTableHeadingVirtualDom.getTableHeadingVirtualDom('Name')).toStrictEqual([
     {
       childCount: 1,
       className: 'TableHeading TableCell',

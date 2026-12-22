@@ -5,7 +5,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import * as GetChangelogVirtualDom from '../src/parts/GetChangelogVirtualDom/GetChangelogVirtualDom.ts'
 
 test('changelog virtual dom', () => {
-  expect(GetChangelogVirtualDom.getChangelogVirtualDom([])).toEqual([
+  expect(GetChangelogVirtualDom.getChangelogVirtualDom([])).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.ExtensionDetailPanel} ${ClassNames.Changelog}`,

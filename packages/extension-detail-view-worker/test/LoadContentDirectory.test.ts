@@ -11,7 +11,7 @@ test('loads and sorts child entries', async () => {
       { name: 'a.md', type: DirentType.File },
     ],
   })
-  await expect(LoadContentDirectory.loadContentDirectory('file:///extension/src', 1)).resolves.toEqual([
+  await expect(LoadContentDirectory.loadContentDirectory('file:///extension/src', 1)).resolves.toStrictEqual([
     { depth: 1, name: 'nested', type: DirentType.Directory, uri: 'file:///extension/src/nested' },
     { depth: 1, name: 'a.md', type: DirentType.File, uri: 'file:///extension/src/a.md' },
     { depth: 1, name: 'b.md', type: DirentType.File, uri: 'file:///extension/src/b.md' },

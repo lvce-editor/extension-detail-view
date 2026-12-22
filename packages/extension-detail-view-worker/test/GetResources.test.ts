@@ -3,7 +3,7 @@ import * as GetResources from '../src/parts/GetResources/GetResources.ts'
 
 test('getResources returns all resources', () => {
   const resources = GetResources.getResources(false, {})
-  expect(resources).toEqual([
+  expect(resources).toStrictEqual([
     {
       enabled: true,
       icon: 'LinkExternal',
@@ -33,7 +33,7 @@ test('getResources returns all resources', () => {
 
 test('getResources returns resources without marketplace link when isBuiltin is true', () => {
   const resources = GetResources.getResources(true, {})
-  expect(resources).toEqual([
+  expect(resources).toStrictEqual([
     {
       enabled: true,
       icon: 'LinkExternal',

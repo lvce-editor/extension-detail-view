@@ -23,7 +23,7 @@ test('feature activation events virtual dom with events', () => {
       stringValue: 'onView:explorer',
     },
   ]
-  expect(GetFeatureActivationEventsVirtualDom.getFeatureActivationEventsVirtualDom(activationEvents)).toEqual([
+  expect(GetFeatureActivationEventsVirtualDom.getFeatureActivationEventsVirtualDom(activationEvents)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,
@@ -71,7 +71,7 @@ test('feature activation events virtual dom with events', () => {
 
 test('feature activation events virtual dom with empty events', () => {
   const activationEvents: readonly ActivationEntry[] = []
-  expect(GetFeatureActivationEventsVirtualDom.getFeatureActivationEventsVirtualDom(activationEvents)).toEqual([
+  expect(GetFeatureActivationEventsVirtualDom.getFeatureActivationEventsVirtualDom(activationEvents)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,

@@ -18,5 +18,5 @@ test('handleClickSettings shows the extension management menu at the click coord
   }
   const result = await handleClickSettings(state, 100, 200)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Menu.show2', 42, MenuEntryId.ManageExtension, 100, 200, { menuId: MenuEntryId.ManageExtension }]])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.show2', 42, MenuEntryId.ManageExtension, 100, 200, { menuId: MenuEntryId.ManageExtension }]])
 })

@@ -5,5 +5,5 @@ import * as GetSecurityVirtualDom from '../src/parts/GetSecurityVirtualDom/GetSe
 test('returns security virtual dom for the extension', () => {
   const state = { extension: { browser: 'main.js', isolated: true } }
 
-  expect(getSecurityVirtualDom(state)).toEqual(GetSecurityVirtualDom.getSecurityVirtualDom(state.extension))
+  expect(getSecurityVirtualDom(state)).toStrictEqual(GetSecurityVirtualDom.getSecurityVirtualDom(state.extension))
 })

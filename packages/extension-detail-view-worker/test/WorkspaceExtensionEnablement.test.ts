@@ -17,7 +17,7 @@ test('enableWorkspaceExtension invokes the workspace command', async () => {
 
   await enableWorkspaceExtension('sample.extension')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.enableWorkspace', 'sample.extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.enableWorkspace', 'sample.extension']])
 })
 
 test('disableWorkspaceExtension invokes the workspace command', async () => {
@@ -27,7 +27,7 @@ test('disableWorkspaceExtension invokes the workspace command', async () => {
 
   await disableWorkspaceExtension('sample.extension')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.disableWorkspace', 'sample.extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.disableWorkspace', 'sample.extension']])
 })
 
 test('enable options opens the enablement menu at the click coordinates', async () => {
@@ -42,7 +42,7 @@ test('enable options opens the enablement menu at the click coordinates', async 
   const result = await handleClickEnableOptions(state, 100, 200)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Menu.show2', 42, 4093, 100, 200, { menuId: 4093 }]])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.show2', 42, 4093, 100, 200, { menuId: 4093 }]])
 })
 
 test('disable options opens the disablement menu at the click coordinates', async () => {
@@ -57,7 +57,7 @@ test('disable options opens the disablement menu at the click coordinates', asyn
   const result = await handleClickDisableOptions(state, 300, 400)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Menu.show2', 42, 4094, 300, 400, { menuId: 4094 }]])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.show2', 42, 4094, 300, 400, { menuId: 4094 }]])
 })
 
 test('handleClickEnableWorkspace updates the detail to workspace-enabled state', async () => {
@@ -85,7 +85,7 @@ test('handleClickEnableWorkspace updates the detail to workspace-enabled state',
     name: 'Disable',
     onClick: 2,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Extensions.enableWorkspace', 'sample.extension'],
     ['Extensions.getExtension', 'sample.extension'],
   ])
@@ -118,7 +118,7 @@ test('handleClickDisableWorkspace updates the detail to workspace-disabled state
     onMouseEnter: 20,
     onMouseLeave: 21,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Extensions.disableWorkspace', 'sample.extension'],
     ['Extensions.getExtension', 'sample.extension'],
   ])
