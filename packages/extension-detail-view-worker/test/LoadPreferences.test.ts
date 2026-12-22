@@ -23,18 +23,18 @@ test('loads all preferences with one call', async () => {
     extensionsShowContents: true,
     'workbench.colorTheme': 'dark-theme',
   })
-  await expect(loadPreferences()).resolves.toEqual({
+  await expect(loadPreferences()).resolves.toStrictEqual({
     contentsEnabled: true,
     currentColorThemeId: 'dark-theme',
     linkBrowser: 'simpleBrowser',
     linkProtectionEnabled: true,
   })
-  expect(mockRpc.invocations).toEqual([['Preferences.getMany', preferenceKeys]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.getMany', preferenceKeys]])
 })
 
 test('uses defaults when preferences are not set', async () => {
   using mockRpc = createPreferencesRpc({})
-  await expect(loadPreferences()).resolves.toEqual({
+  await expect(loadPreferences()).resolves.toStrictEqual({
     contentsEnabled: false,
     currentColorThemeId: '',
     linkBrowser: '',
@@ -82,7 +82,7 @@ test('ignores non-string theme and link browser values', async () => {
 
 test('uses defaults when the result is not an array', async () => {
   using mockRpc = RendererWorker.registerMockRpc({ 'Preferences.getMany': () => null })
-  await expect(loadPreferences()).resolves.toEqual({
+  await expect(loadPreferences()).resolves.toStrictEqual({
     contentsEnabled: false,
     currentColorThemeId: '',
     linkBrowser: '',

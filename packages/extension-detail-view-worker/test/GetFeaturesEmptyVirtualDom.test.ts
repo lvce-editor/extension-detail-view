@@ -15,5 +15,5 @@ test('getFeaturesEmptyVirtualDom returns expected structure', () => {
     },
     text(ExtensionDetailStrings.none()),
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

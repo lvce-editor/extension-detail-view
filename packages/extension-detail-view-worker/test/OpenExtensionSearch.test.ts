@@ -15,7 +15,7 @@ test.skip('openExtensionSearch calls RendererWorker.openExtensionSearch and setE
   const searchValue = 'test-search'
   await OpenExtensionSearch.openExtensionSearch(searchValue)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SideBar.openViewlet', 'Extensions'],
     ['Extensions.handleInput', searchValue],
   ])

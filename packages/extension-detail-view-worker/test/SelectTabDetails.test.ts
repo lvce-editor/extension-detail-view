@@ -54,10 +54,10 @@ test('selectTabDetails sets selectedTab and detailsVirtualDom', async () => {
   expect(result).not.toHaveProperty('languages')
   expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getLanguages', state.platform, state.assetDir])
   expect(result.selectedTab).toBe(InputName.Details)
-  expect(result.detailsVirtualDom).toEqual(expectedDom)
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(result.detailsVirtualDom).toStrictEqual(expectedDom)
+  expect(mockRendererRpc.invocations).toStrictEqual([])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockMarkdownRpc.invocations).toEqual([
+  expect(mockMarkdownRpc.invocations).toStrictEqual([
     [
       'Markdown.render',
       'README CONTENT',

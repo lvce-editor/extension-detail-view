@@ -8,6 +8,6 @@ test('createExtensionHostWorkerRpc creates a lazy RPC', async () => {
   })
   const rpc = await createExtensionHostWorkerRpc()
   expect(rpc).toBeDefined()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   await rpc.dispose()
 })

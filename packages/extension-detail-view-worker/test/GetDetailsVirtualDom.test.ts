@@ -37,7 +37,7 @@ test('getDetailsVirtualDom should return virtual dom with readme content', () =>
     true,
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.ExtensionDetailPanel,
     role: AriaRoles.Panel,
@@ -70,13 +70,13 @@ test('getDetailsVirtualDom should return virtual dom with no readme message', ()
     true,
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.ExtensionDetailPanel,
     role: AriaRoles.Panel,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: 'Markdown',
     type: VirtualDomElements.Div,

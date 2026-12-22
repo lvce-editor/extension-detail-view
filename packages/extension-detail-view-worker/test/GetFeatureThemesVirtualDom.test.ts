@@ -31,7 +31,7 @@ test('getFeatureThemesVirtualDom with empty themesDom', () => {
       type: VirtualDomElements.Div,
     },
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getFeatureThemesVirtualDom with single node themesDom', () => {
@@ -68,7 +68,7 @@ test('getFeatureThemesVirtualDom with single node themesDom', () => {
     },
     text('Theme content'),
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getFeatureThemesVirtualDom with multiple nodes themesDom', () => {
@@ -115,7 +115,7 @@ test('getFeatureThemesVirtualDom with multiple nodes themesDom', () => {
     },
     text('Second theme'),
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getFeatureThemesVirtualDom with nested nodes themesDom', () => {
@@ -160,5 +160,5 @@ test('getFeatureThemesVirtualDom with nested nodes themesDom', () => {
     },
     text('Nested content'),
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

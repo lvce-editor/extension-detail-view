@@ -3,7 +3,7 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import { getExtensionDetailMetadataVirtualDom } from '../src/parts/GetExtensionDetailMetadataVirtualDom/GetExtensionDetailMetadataVirtualDom.ts'
 
 test('renders only the download count when the rating is unavailable', () => {
-  expect(getExtensionDetailMetadataVirtualDom('1,000', 'n/a')).toEqual([
+  expect(getExtensionDetailMetadataVirtualDom('1,000', 'n/a')).toStrictEqual([
     {
       childCount: 1,
       className: 'ExtensionDetailMetadata',
@@ -25,7 +25,7 @@ test('renders only the download count when the rating is unavailable', () => {
 })
 
 test('renders only the rating when the download count is unavailable', () => {
-  expect(getExtensionDetailMetadataVirtualDom('n/a', '4.5')).toEqual([
+  expect(getExtensionDetailMetadataVirtualDom('n/a', '4.5')).toStrictEqual([
     {
       childCount: 1,
       className: 'ExtensionDetailMetadata',

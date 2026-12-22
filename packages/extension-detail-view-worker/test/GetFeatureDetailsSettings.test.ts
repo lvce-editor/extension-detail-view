@@ -4,7 +4,7 @@ import { getFeatureDetailsSettings } from '../src/parts/GetFeatureDetailsSetting
 import * as TableCellType from '../src/parts/TableCellType/TableCellType.ts'
 
 test('returns no setting rows when settings are missing', () => {
-  expect(getFeatureDetailsSettings({})).toEqual({
+  expect(getFeatureDetailsSettings({})).toStrictEqual({
     settings: [],
   })
 })
@@ -14,7 +14,7 @@ test('ignores malformed setting contributions', () => {
     getFeatureDetailsSettings({
       settings: [null, 'not a setting', {}, { id: 4 }, { default: false, description: 'Valid setting', id: 'valid' }],
     } as unknown as Extension),
-  ).toEqual({
+  ).toStrictEqual({
     settings: [
       [
         { type: TableCellType.Text, value: 'valid' },

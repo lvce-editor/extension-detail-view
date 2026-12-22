@@ -22,7 +22,7 @@ test('loadHeaderContent - successful load', async () => {
 
   const result = LoadHeaderContent.loadHeaderContent(state, 1, mockExtension)
 
-  expect(result.extension).toEqual(mockExtension)
+  expect(result.extension).toStrictEqual(mockExtension)
   expect(result.name).toBe('Test Extension')
   expect(result.description).toBe('A test extension')
   expect(result.extensionId).toBe('test-extension')
@@ -50,7 +50,7 @@ test('loadHeaderContent - with builtin extension', async () => {
 
   const result = LoadHeaderContent.loadHeaderContent(state, 1, mockExtension)
 
-  expect(result.extension).toEqual(mockExtension)
+  expect(result.extension).toStrictEqual(mockExtension)
   expect(result.extensionId).toBe('builtin-extension')
   expect(result.name).toBe('Builtin Extension')
   expect(result.downloadCount).toBe('n/a')

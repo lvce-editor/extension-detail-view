@@ -65,7 +65,7 @@ test('should select features tab and first feature when selectedFeature is null'
 
   expect(result.selectedTab).toBe(InputName.Features)
   expect(result.selectedFeature).toBe('MockFeature')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should use existing selectedFeature when provided', async () => {
@@ -124,7 +124,7 @@ test('should use existing selectedFeature when provided', async () => {
 
   expect(result.selectedTab).toBe(InputName.Features)
   expect(result.selectedFeature).toBe('MockFeature')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should merge feature details handler results', async () => {
@@ -178,10 +178,10 @@ test('should merge feature details handler results', async () => {
 
   expect(result.selectedTab).toBe(InputName.Features)
   expect(result.selectedFeature).toBe('MockFeature')
-  expect(result.detailsVirtualDom).toEqual([])
-  expect(result.commands).toEqual([])
+  expect(result.detailsVirtualDom).toStrictEqual([])
+  expect(result.commands).toStrictEqual([])
   expect(result.description).toBe('')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should handle empty features array', async () => {
@@ -226,7 +226,7 @@ test('should handle empty features array', async () => {
 
   expect(result.selectedTab).toBe(InputName.Features)
   expect(result.selectedFeature).toBe('MockFeature')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should return state unchanged when features array is empty', async () => {
@@ -251,10 +251,10 @@ test('should return state unchanged when features array is empty', async () => {
   const result = await selectTabFeatures(initialState)
 
   expect(result).toBe(initialState)
-  expect(result.features).toEqual([])
+  expect(result.features).toStrictEqual([])
   expect(result.selectedFeature).toBe('SomeFeature')
   expect(result.selectedTab).toBe(InputName.Details)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should correctly update tabs selection to Features tab', async () => {
@@ -303,25 +303,25 @@ test('should correctly update tabs selection to Features tab', async () => {
   const result = await selectTabFeatures(initialState)
 
   expect(result.tabs).toHaveLength(3)
-  expect(result.tabs[0]).toEqual({
+  expect(result.tabs[0]).toStrictEqual({
     enabled: true,
     label: 'Details',
     name: InputName.Details,
     selected: false,
   })
-  expect(result.tabs[1]).toEqual({
+  expect(result.tabs[1]).toStrictEqual({
     enabled: true,
     label: 'Features',
     name: InputName.Features,
     selected: true,
   })
-  expect(result.tabs[2]).toEqual({
+  expect(result.tabs[2]).toStrictEqual({
     enabled: true,
     label: 'Changelog',
     name: InputName.Changelog,
     selected: false,
   })
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('uses an empty selected feature when the first feature has no id', async () => {

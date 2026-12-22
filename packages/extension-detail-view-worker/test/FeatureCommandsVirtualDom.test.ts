@@ -14,7 +14,7 @@ test('returns virtual dom for empty commands', () => {
   const result = FeatureCommandsVirtualDom.getCommandsVirtualDom(state)
 
   const expected = GetFeatureCommandsVirtualDom.getFeatureCommandsVirtualDom([])
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('returns virtual dom for commands with entries', () => {
@@ -33,7 +33,7 @@ test('returns virtual dom for commands with entries', () => {
   const result = FeatureCommandsVirtualDom.getCommandsVirtualDom(state)
 
   const expected = GetFeatureCommandsVirtualDom.getFeatureCommandsVirtualDom(commands)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('returns virtual dom for multiple commands', () => {
@@ -57,5 +57,5 @@ test('returns virtual dom for multiple commands', () => {
   const result = FeatureCommandsVirtualDom.getCommandsVirtualDom(state)
 
   const expected = GetFeatureCommandsVirtualDom.getFeatureCommandsVirtualDom(commands)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

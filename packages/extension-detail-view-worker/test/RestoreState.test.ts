@@ -9,7 +9,7 @@ test('restoreState - valid saved state', () => {
     selectedTab: 'Features',
   }
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: 'Commands',
@@ -23,7 +23,7 @@ test('restoreState - invalid saved state', () => {
     selectedTab: 123,
   }
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,
@@ -37,7 +37,7 @@ test('restoreState - migrates security tab to security feature', () => {
     selectedTab: InputName.Security,
   }
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Security,
@@ -47,7 +47,7 @@ test('restoreState - migrates security tab to security feature', () => {
 
 test('restoreState - null saved state', () => {
   const result: RestoredState = RestoreState.restoreState(null)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,
@@ -57,7 +57,7 @@ test('restoreState - null saved state', () => {
 
 test('restoreState - undefined saved state', () => {
   const result: RestoredState = RestoreState.restoreState(undefined)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,
@@ -70,7 +70,7 @@ test('restoreState - partial saved state', () => {
     selectedTab: 'Settings',
   }
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,
@@ -81,7 +81,7 @@ test('restoreState - partial saved state', () => {
 test('restoreState - empty object', () => {
   const savedState: unknown = {}
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,
@@ -92,7 +92,7 @@ test('restoreState - empty object', () => {
 test('restoreState - non-object saved state', () => {
   const savedState: unknown = 'not an object'
   const result: RestoredState = RestoreState.restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: InputName.Details,

@@ -6,7 +6,7 @@ import * as GetMoreInfoVirtualDom from '../src/parts/GetMoreInfoVirtualDom/GetMo
 
 test('more info virtual dom with entries', () => {
   const entries: readonly MoreInfoEntry[] = []
-  expect(GetMoreInfoVirtualDom.getMoreInfoVirtualDom(entries)).toEqual([
+  expect(GetMoreInfoVirtualDom.getMoreInfoVirtualDom(entries)).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.MoreInfo,

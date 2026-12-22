@@ -12,7 +12,7 @@ test('get json validation table entry with fileMatch and schema', () => {
     schemaUrl: 'https://example.com/schema.json',
     stringValue: 'schema.json',
   }
-  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toEqual([
+  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: ['package.json'],
@@ -33,7 +33,7 @@ test('get json validation table entry with multiple fileMatches', () => {
     schemaUrl: 'https://example.com/schema.json',
     stringValue: 'schema.json',
   }
-  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toEqual([
+  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: ['package.json', 'composer.json'],
@@ -54,7 +54,7 @@ test('get json validation table entry with empty values', () => {
     schemaUrl: '',
     stringValue: '',
   }
-  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toEqual([
+  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(jsonValidation)).toStrictEqual([
     {
       type: TableCellType.Text,
       value: [],
@@ -71,7 +71,10 @@ test('get json validation table entry with empty values', () => {
 test('returns invalid cells for array validation', () => {
   const validation: unknown = []
   const row = GetJsonValidationTableEntry.getJsonValidationTableEntry(validation as any)
-  expect(row).toEqual([{ type: TableCellType.Text }, { className: ClassNames.TableCellInvalid, type: TableCellType.Text }])
+  expect(row).toStrictEqual([
+    { type: TableCellType.Text, value: undefined },
+    { className: ClassNames.TableCellInvalid, title: undefined, type: TableCellType.Text, value: undefined },
+  ])
 })
 
 test('returns an invalid link cell when an invalid validation has a schema', () => {
@@ -82,7 +85,7 @@ test('returns an invalid link cell when an invalid validation has a schema', () 
     schemaUrl: 'https://example.com/schema.json',
     stringValue: 'schema.json',
   }
-  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(validation)).toEqual([
+  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(validation)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: ['package.json'],
@@ -105,7 +108,7 @@ test('returns a text cell when a valid validation has no schema', () => {
     schemaUrl: '',
     stringValue: '',
   }
-  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(validation)).toEqual([
+  expect(GetJsonValidationTableEntry.getJsonValidationTableEntry(validation)).toStrictEqual([
     {
       type: TableCellType.Code,
       value: ['package.json'],

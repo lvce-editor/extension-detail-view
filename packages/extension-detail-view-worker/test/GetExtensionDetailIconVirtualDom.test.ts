@@ -7,7 +7,7 @@ test('getExtensionDetailIconVirtualDom returns correct virtual DOM node', () => 
   const iconSrc = 'test-icon.png'
   const result = getExtensionDetailIconVirtualDom(iconSrc)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: '',
     childCount: 0,
     className: ClassNames.ExtensionDetailIcon,

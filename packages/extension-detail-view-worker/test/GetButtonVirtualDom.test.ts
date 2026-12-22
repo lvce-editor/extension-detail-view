@@ -9,7 +9,7 @@ test('getButtonVirtualDom - with string onClick', () => {
   const message = 'Click Me'
   const onClick = 'handleClick'
   const name = 'myButton'
-  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toEqual([
+  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.Button, ClassNames.ButtonPrimary),
@@ -25,7 +25,7 @@ test('getButtonVirtualDom - with number onClick', () => {
   const message = 'Enable'
   const onClick = 5
   const name = 'enableButton'
-  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toEqual([
+  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.Button, ClassNames.ButtonPrimary),
@@ -41,7 +41,7 @@ test('getButtonVirtualDom - with empty message', () => {
   const message = ''
   const onClick = 1
   const name = 'emptyButton'
-  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toEqual([
+  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.Button, ClassNames.ButtonPrimary),
@@ -57,7 +57,7 @@ test('getButtonVirtualDom - with long message', () => {
   const message = 'This is a very long button message that spans multiple words'
   const onClick = 'handleLongClick'
   const name = 'longButton'
-  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toEqual([
+  expect(GetButtonVirtualDom.getButtonVirtualDom(message, onClick, name)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.Button, ClassNames.ButtonPrimary),
@@ -70,7 +70,7 @@ test('getButtonVirtualDom - with long message', () => {
 })
 
 test('getButtonVirtualDom - with hover listeners', () => {
-  expect(GetButtonVirtualDom.getButtonVirtualDom('Enable', 3, 'Enable', 20, 21)).toEqual([
+  expect(GetButtonVirtualDom.getButtonVirtualDom('Enable', 3, 'Enable', 20, 21)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.Button, ClassNames.ButtonPrimary),

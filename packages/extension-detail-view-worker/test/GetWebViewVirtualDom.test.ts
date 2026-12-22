@@ -18,7 +18,7 @@ test('webview virtual dom', () => {
     id: 'test-webview',
     selectorString: JSON.stringify({ viewType: 'test.view' }),
   }
-  expect(GetWebViewVirtualDom.getWebViewVirtualDom(webView)).toEqual([
+  expect(GetWebViewVirtualDom.getWebViewVirtualDom(webView)).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.FeatureWebView,

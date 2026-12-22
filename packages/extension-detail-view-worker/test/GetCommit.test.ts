@@ -8,7 +8,7 @@ test('getCommit returns commit when Layout.getCommit succeeds', async () => {
   })
   const result = await getCommit()
   expect(result).toBe('abc123')
-  expect(mockRpc.invocations).toEqual([['Layout.getCommit']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getCommit']])
 })
 
 test('getCommit returns empty string when Layout.getCommit throws error', async () => {
@@ -19,5 +19,5 @@ test('getCommit returns empty string when Layout.getCommit throws error', async 
   })
   const result = await getCommit()
   expect(result).toBe('')
-  expect(mockRpc.invocations).toEqual([['Layout.getCommit']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getCommit']])
 })

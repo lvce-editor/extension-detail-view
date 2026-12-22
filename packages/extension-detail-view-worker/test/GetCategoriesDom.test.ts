@@ -17,7 +17,7 @@ test('categories dom with categories', () => {
       label: 'Snippets',
     },
   ]
-  expect(GetCategoriesDom.getCategoriesDom(categories)).toEqual([
+  expect(GetCategoriesDom.getCategoriesDom(categories)).toStrictEqual([
     {
       childCount: categories.length,
       className: ClassNames.Categories,
@@ -44,7 +44,7 @@ test('categories dom with categories', () => {
 
 test('categories dom with empty categories', () => {
   const categories: readonly Category[] = []
-  expect(GetCategoriesDom.getCategoriesDom(categories)).toEqual([
+  expect(GetCategoriesDom.getCategoriesDom(categories)).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.Categories,

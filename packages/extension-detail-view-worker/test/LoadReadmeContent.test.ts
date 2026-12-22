@@ -10,7 +10,7 @@ test('loads readme content', async () => {
   })
   const content = await LoadReadmeContent.loadReadmeContent('/test/path/README.md')
   expect(content).toBe('# Test Content')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/path/README.md']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', '/test/path/README.md']])
 })
 
 test('handles missing readme file', async () => {
@@ -23,7 +23,7 @@ test('handles missing readme file', async () => {
   })
   const content = await LoadReadmeContent.loadReadmeContent('/test/path/README.md')
   expect(content).toBe('')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/path/README.md']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', '/test/path/README.md']])
 })
 
 test('returns error message for other errors', async () => {
@@ -52,5 +52,5 @@ test('handles empty readme file', async () => {
   })
   const content = await LoadReadmeContent.loadReadmeContent('/test/path/README.md')
   expect(content).toBe('')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', '/test/path/README.md']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', '/test/path/README.md']])
 })

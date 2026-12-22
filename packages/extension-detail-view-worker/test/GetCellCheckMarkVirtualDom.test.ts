@@ -9,7 +9,7 @@ test('getCellCheckMarkVirtualDom returns yes when checked is true', () => {
   const props: { readonly checked: boolean } = { checked: true }
   const result = getCellCheckMarkVirtualDom(value, props)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -24,7 +24,7 @@ test('getCellCheckMarkVirtualDom returns no when checked is false', () => {
   const props: { readonly checked: boolean } = { checked: false }
   const result = getCellCheckMarkVirtualDom(value, props)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -42,8 +42,8 @@ test('getCellCheckMarkVirtualDom ignores value parameter', () => {
   const result1 = getCellCheckMarkVirtualDom(value1, props)
   const result2 = getCellCheckMarkVirtualDom(value2, props)
 
-  expect(result1).toEqual(result2)
-  expect(result1[1]).toEqual(text('yes'))
+  expect(result1).toStrictEqual(result2)
+  expect(result1[1]).toStrictEqual(text('yes'))
 })
 
 test('getCellCheckMarkVirtualDom structure is correct for checked state', () => {
@@ -52,12 +52,12 @@ test('getCellCheckMarkVirtualDom structure is correct for checked state', () => 
   const result = getCellCheckMarkVirtualDom(value, props)
 
   expect(result.length).toBe(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TableCell,
     type: VirtualDomElements.Td,
   })
-  expect(result[1]).toEqual(text('yes'))
+  expect(result[1]).toStrictEqual(text('yes'))
 })
 
 test('getCellCheckMarkVirtualDom structure is correct for unchecked state', () => {
@@ -66,10 +66,10 @@ test('getCellCheckMarkVirtualDom structure is correct for unchecked state', () =
   const result = getCellCheckMarkVirtualDom(value, props)
 
   expect(result.length).toBe(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TableCell,
     type: VirtualDomElements.Td,
   })
-  expect(result[1]).toEqual(text('no'))
+  expect(result[1]).toStrictEqual(text('no'))
 })

@@ -27,7 +27,7 @@ test('handleReadmeContextMenu calls Menu.show2 and returns state unchanged', asy
 
   const result = await HandleReadmeContextMenu.handleReadmeContextMenu(state, x, y, nodeName, href)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -65,7 +65,7 @@ test('handleReadmeContextMenu passes correct coordinates to Menu.show2', async (
 
   await HandleReadmeContextMenu.handleReadmeContextMenu(state, x, y, nodeName, href)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -102,7 +102,7 @@ test('handleReadmeContextMenu returns state regardless of nodeName and href', as
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,

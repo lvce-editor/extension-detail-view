@@ -5,5 +5,5 @@ import * as GetDataCollectionVirtualDom from '../src/parts/GetDataCollectionVirt
 test('returns data collection virtual dom for the extension', () => {
   const state = { extension: { dataCollection: { collects: true, types: ['browsingActivity'] } } }
 
-  expect(getDataCollectionVirtualDom(state)).toEqual(GetDataCollectionVirtualDom.getDataCollectionVirtualDom(state.extension))
+  expect(getDataCollectionVirtualDom(state)).toStrictEqual(GetDataCollectionVirtualDom.getDataCollectionVirtualDom(state.extension))
 })

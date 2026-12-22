@@ -28,7 +28,7 @@ test('handleMarkdownImageError replaces matching details image with error text',
     ...CreateDefaultState.createDefaultState(),
     detailsVirtualDom: [imageNode],
   }
-  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'https://example.com/image.png')).toEqual({
+  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'https://example.com/image.png')).toStrictEqual({
     ...state,
     detailsVirtualDom: errorDom,
   })
@@ -52,7 +52,7 @@ test('handleMarkdownImageError replaces relative image after browser src normali
       },
     ],
   }
-  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'http://localhost:3000/not-found.png')).toEqual({
+  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'http://localhost:3000/not-found.png')).toStrictEqual({
     ...state,
     detailsVirtualDom: [...errorDom.slice(0, 2), text(ExtensionDetailStrings.imageCannotBeLoaded() + ': ./not-found.png')],
   })
@@ -71,7 +71,7 @@ test('handleMarkdownImageError replaces matching changelog image with error text
     ...CreateDefaultState.createDefaultState(),
     changelogVirtualDom: [imageNode],
   }
-  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'https://example.com/image.png')).toEqual({
+  expect(HandleMarkdownImageError.handleMarkdownImageError(state, 'https://example.com/image.png')).toStrictEqual({
     ...state,
     changelogVirtualDom: errorDom,
   })

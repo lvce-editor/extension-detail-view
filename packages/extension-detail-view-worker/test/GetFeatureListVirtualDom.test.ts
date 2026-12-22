@@ -13,7 +13,7 @@ test('feature list is a tablist', () => {
       selected: true,
     },
   ]
-  expect(GetFeatureListVirtualDom.getFeatureListVirtualDom(features)[0]).toEqual({
+  expect(GetFeatureListVirtualDom.getFeatureListVirtualDom(features)[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.FeaturesList,
     onClick: DomEventListenerFunctions.HandleFeaturesClick,

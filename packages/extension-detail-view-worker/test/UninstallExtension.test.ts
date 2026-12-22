@@ -9,7 +9,7 @@ test('uninstall extension', async () => {
     },
   })
   await UninstallExtension.uninstallExtension('test-id')
-  expect(mockRpc.invocations).toEqual([['Extensions.uninstall', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
 })
 
 test('handles error during uninstall', async () => {
@@ -20,5 +20,5 @@ test('handles error during uninstall', async () => {
     },
   })
   await expect(UninstallExtension.uninstallExtension('test-id')).rejects.toThrow('Failed to uninstall extension')
-  expect(mockRpc.invocations).toEqual([['Extensions.uninstall', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
 })

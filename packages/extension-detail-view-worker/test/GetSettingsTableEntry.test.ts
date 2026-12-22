@@ -9,7 +9,7 @@ test('converts setting to table entry', () => {
     id: 'editor.fontSize',
     label: 'Font Size',
   }
-  expect(GetSettingsTableEntry.getSettingsTableEntry(setting)).toEqual([
+  expect(GetSettingsTableEntry.getSettingsTableEntry(setting)).toStrictEqual([
     {
       type: TableCellType.Text,
       value: 'editor.fontSize',
@@ -26,7 +26,7 @@ test('converts setting to table entry', () => {
 })
 
 test('handles legacy label and missing default', () => {
-  expect(GetSettingsTableEntry.getSettingsTableEntry({ id: 'legacy.setting', label: 'Legacy description' })).toEqual([
+  expect(GetSettingsTableEntry.getSettingsTableEntry({ id: 'legacy.setting', label: 'Legacy description' })).toStrictEqual([
     { type: TableCellType.Text, value: 'legacy.setting' },
     { type: TableCellType.Text, value: 'Legacy description' },
     { type: TableCellType.Text, value: '' },

@@ -21,6 +21,6 @@ test('openImageInNewTab calls openUrl with absolute icon url and returns state',
 
   const result = await OpenImageInNewTab.openImageInNewTab(state)
 
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', 'https://example.com/test/icon.png']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', 'https://example.com/test/icon.png']])
   expect(result).toBe(state)
 })

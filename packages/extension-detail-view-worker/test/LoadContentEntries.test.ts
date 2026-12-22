@@ -12,12 +12,12 @@ test('loads and sorts root content entries', async () => {
       { name: 'a.txt', type: DirentType.File },
     ],
   })
-  await expect(LoadContentEntries.loadContentEntries('file:///extension')).resolves.toEqual([
+  await expect(LoadContentEntries.loadContentEntries('file:///extension')).resolves.toStrictEqual([
     { depth: 0, name: 'src', type: DirentType.Directory, uri: 'file:///extension/src' },
     { depth: 0, name: 'a.txt', type: DirentType.File, uri: 'file:///extension/a.txt' },
     { depth: 0, name: 'z.txt', type: DirentType.File, uri: 'file:///extension/z.txt' },
   ])
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'file:///extension']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'file:///extension']])
 })
 
 test('propagates directory read failures', async () => {

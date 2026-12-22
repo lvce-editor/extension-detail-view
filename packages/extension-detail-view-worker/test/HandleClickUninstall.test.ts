@@ -20,8 +20,8 @@ test('handle click uninstall - calls uninstall extension and removes extension a
   }
   const result = await HandleClickUninstall.handleClickUninstall(state)
 
-  expect(mockRpc.invocations).toEqual([['Extensions.uninstall', 'test-id']])
-  expect(result.buttons).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
+  expect(result.buttons).toStrictEqual([])
 })
 
 test('handle click uninstall - shows an error dialog and returns state unchanged when uninstall fails', async () => {
@@ -44,6 +44,6 @@ test('handle click uninstall - shows an error dialog and returns state unchanged
   const result = await HandleClickUninstall.handleClickUninstall(state)
 
   expect(result).toBe(state)
-  expect(extensionManagementWorker.invocations).toEqual([['Extensions.uninstall', 'test-id']])
-  expect(rendererWorker.invocations).toEqual([['ErrorHandling.showErrorDialog', error]])
+  expect(extensionManagementWorker.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
+  expect(rendererWorker.invocations).toStrictEqual([['ErrorHandling.showErrorDialog', error]])
 })

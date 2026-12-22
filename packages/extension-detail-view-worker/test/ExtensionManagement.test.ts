@@ -11,8 +11,8 @@ test('getExtension - successful getExtension', async () => {
     },
   })
   const result: any = await ExtensionManagement.getExtension('test-id', PlatformType.Electron)
-  expect(result).toEqual(mockExtension)
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'test-id']])
+  expect(result).toStrictEqual(mockExtension)
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'test-id']])
 })
 
 test('getExtension - successful extension management worker lookup', async () => {
@@ -23,8 +23,8 @@ test('getExtension - successful extension management worker lookup', async () =>
     },
   })
 
-  await expect(ExtensionManagement.getExtension(extension.id, PlatformType.Web)).resolves.toEqual(extension)
-  expect(mockRpc.invocations).toEqual([['Extensions.getExtension', extension.id]])
+  await expect(ExtensionManagement.getExtension(extension.id, PlatformType.Web)).resolves.toStrictEqual(extension)
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getExtension', extension.id]])
 })
 
 test('getExtension - fallback to server extension when extension management worker returns undefined', async () => {
@@ -40,9 +40,9 @@ test('getExtension - fallback to server extension when extension management work
     },
   })
 
-  await expect(ExtensionManagement.getExtension(serverExtension.id, PlatformType.Web)).resolves.toEqual(serverExtension)
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getExtension', serverExtension.id]])
-  expect(rendererMockRpc.invocations).toEqual([['ExtensionManagement.getExtension', serverExtension.id]])
+  await expect(ExtensionManagement.getExtension(serverExtension.id, PlatformType.Web)).resolves.toStrictEqual(serverExtension)
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getExtension', serverExtension.id]])
+  expect(rendererMockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', serverExtension.id]])
 })
 
 test('getExtension - fallback to getAllExtensions when getExtension fails', async () => {
@@ -59,8 +59,8 @@ test('getExtension - fallback to getAllExtensions when getExtension fails', asyn
     },
   })
   const result: any = await ExtensionManagement.getExtension('test-id', PlatformType.Electron)
-  expect(result).toEqual({ id: 'test-id', name: 'Test Extension' })
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
+  expect(result).toStrictEqual({ id: 'test-id', name: 'Test Extension' })
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
 })
 
 test('getExtension - web platform returns undefined', async () => {
@@ -71,7 +71,7 @@ test('getExtension - web platform returns undefined', async () => {
   })
   const result: any = await ExtensionManagement.getExtension('test-id', PlatformType.Web)
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'test-id']])
 })
 
 test('getExtension - not found in fallback', async () => {
@@ -85,7 +85,7 @@ test('getExtension - not found in fallback', async () => {
   })
   const result: any = await ExtensionManagement.getExtension('test-id', PlatformType.Electron)
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
 })
 
 test('getExtension - both getExtension and getAllExtensions fail', async () => {
@@ -98,7 +98,7 @@ test('getExtension - both getExtension and getAllExtensions fail', async () => {
     },
   })
   await expect(ExtensionManagement.getExtension('test-id', PlatformType.Electron)).rejects.toThrow('getAllExtensions failed')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'test-id'], ['ExtensionManagement.getAllExtensions']])
 })
 
 test('getExtension - remote platform with fallback', async () => {
@@ -115,6 +115,6 @@ test('getExtension - remote platform with fallback', async () => {
     },
   })
   const result: any = await ExtensionManagement.getExtension('other-id', PlatformType.Remote)
-  expect(result).toEqual({ id: 'other-id', name: 'Other Extension' })
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'other-id'], ['ExtensionManagement.getAllExtensions']])
+  expect(result).toStrictEqual({ id: 'other-id', name: 'Other Extension' })
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'other-id'], ['ExtensionManagement.getAllExtensions']])
 })

@@ -5,11 +5,11 @@ import { getNameBadgeVirtualDom } from '../src/parts/GetNameBadgeVirtualDom/GetN
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('getNameBadgeVirtualDom - empty string', () => {
-  expect(getNameBadgeVirtualDom('')).toEqual([])
+  expect(getNameBadgeVirtualDom('')).toStrictEqual([])
 })
 
 test('getNameBadgeVirtualDom - builtin', () => {
-  expect(getNameBadgeVirtualDom('builtin')).toEqual([
+  expect(getNameBadgeVirtualDom('builtin')).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ExtensionDetailNameBadge,

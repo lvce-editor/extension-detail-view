@@ -15,7 +15,7 @@ test('handleMouseLeaveEnable disables color theme preview', async () => {
   const state = CreateDefaultState.createDefaultState()
   const result = await HandleMouseLeaveEnable.handleMouseLeaveEnable(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ColorTheme.disablePreviewColorTheme']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.disablePreviewColorTheme']])
 })
 
 test('handleMouseLeaveEnable handles restore error gracefully', async () => {
@@ -30,6 +30,6 @@ test('handleMouseLeaveEnable handles restore error gracefully', async () => {
   const state = CreateDefaultState.createDefaultState()
   const result = await HandleMouseLeaveEnable.handleMouseLeaveEnable(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ColorTheme.disablePreviewColorTheme']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.disablePreviewColorTheme']])
   expect(warn).toHaveBeenCalledWith(error)
 })

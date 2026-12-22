@@ -11,5 +11,5 @@ test('renders an empty initial DOM', () => {
     uid: 42,
   }
 
-  expect(renderDom(oldState, newState)).toEqual([ViewletCommand.SetDom2, 42, []])
+  expect(renderDom(oldState, newState)).toStrictEqual([ViewletCommand.SetDom2, 42, []])
 })

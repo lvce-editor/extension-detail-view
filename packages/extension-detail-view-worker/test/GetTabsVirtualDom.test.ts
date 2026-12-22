@@ -25,7 +25,7 @@ test('getTabsVirtualDom - returns correct virtual dom structure', () => {
   const virtualDom = GetTabsVirtualDom.getTabsVirtualDom(tabs, 0)
 
   const detailsAndFeaturesTabs = tabs.filter((tab) => tab.name === InputName.Details || tab.name === InputName.Features)
-  expect(virtualDom[0]).toEqual({
+  expect(virtualDom[0]).toStrictEqual({
     childCount: detailsAndFeaturesTabs.length,
     className: ClassNames.ExtensionDetailTabs,
     onClick: DomEventListenerFunctions.HandleTabsClick,
@@ -44,7 +44,7 @@ test('getTabsVirtualDom - handles empty tabs array', () => {
 
   const virtualDom = GetTabsVirtualDom.getTabsVirtualDom(tabs, 0)
 
-  expect(virtualDom[0]).toEqual({
+  expect(virtualDom[0]).toStrictEqual({
     childCount: 0,
     className: ClassNames.ExtensionDetailTabs,
     onClick: DomEventListenerFunctions.HandleTabsClick,

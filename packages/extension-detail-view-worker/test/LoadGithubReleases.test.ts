@@ -18,7 +18,7 @@ afterEach(() => {
 
 test('loads and normalizes releases', async () => {
   GithubApiRequest.mockGithubApi({ body: [release], type: 'success' })
-  await expect(loadGithubReleases(repository)).resolves.toEqual({
+  await expect(loadGithubReleases(repository)).resolves.toStrictEqual({
     isTruncated: false,
     releases: [
       { assets: [], body: 'Release notes', htmlUrl: release.html_url, name: 'Version 1', publishedAt: '2026-01-01T00:00:00Z', tagName: 'v1' },
@@ -28,7 +28,7 @@ test('loads and normalizes releases', async () => {
 
 test('accepts nullable GitHub fields', async () => {
   GithubApiRequest.mockGithubApi({ body: [{ ...release, body: null, name: null, published_at: null }], type: 'success' })
-  await expect(loadGithubReleases(repository)).resolves.toEqual({
+  await expect(loadGithubReleases(repository)).resolves.toStrictEqual({
     isTruncated: false,
     releases: [{ assets: [], body: '', htmlUrl: release.html_url, name: '', publishedAt: '', tagName: 'v1' }],
   })
@@ -42,7 +42,7 @@ test('loads and normalizes release assets', async () => {
     size: 535_000,
   }
   GithubApiRequest.mockGithubApi({ body: [{ ...release, assets: [asset] }], type: 'success' })
-  await expect(loadGithubReleases(repository)).resolves.toEqual({
+  await expect(loadGithubReleases(repository)).resolves.toStrictEqual({
     isTruncated: false,
     releases: [
       {

@@ -16,7 +16,7 @@ test('diff2 should return empty array when all modules return true', () => {
 
   const result = Diff2.diff2(1)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff2 should return DiffItems when DiffItems.isEqual returns false', () => {

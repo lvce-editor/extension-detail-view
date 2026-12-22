@@ -15,10 +15,11 @@ test('string value', () => {
     title: undefined,
     value: 'MIT',
   }
-  expect(GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(entry)).toEqual([
+  expect(GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(entry)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.MoreInfoEntryValue,
+      onClick: undefined,
       type: VirtualDomElements.Dd,
     },
     text('MIT'),
@@ -35,10 +36,11 @@ test('get more info entry value virtual dom with title', () => {
     value: '2.5MB',
   }
   const result = GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(item)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.MoreInfoEntryValue,
+      onClick: undefined,
       title: '/test/path',
       type: VirtualDomElements.Dd,
     },
@@ -55,7 +57,7 @@ test('clickable value is focusable', () => {
     title: '/test/path',
     value: '2.5MB',
   }
-  expect(GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(entry)).toEqual([
+  expect(GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(entry)).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.MoreInfoEntryValue, ClassNames.Link),

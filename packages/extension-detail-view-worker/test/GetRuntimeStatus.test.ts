@@ -21,12 +21,12 @@ test('getRuntimeStatus should return runtime status from ExtensionManagementWork
 
   const result = await getRuntimeStatus('test-extension')
 
-  expect(result).toEqual(mockRuntimeStatus)
+  expect(result).toStrictEqual(mockRuntimeStatus)
   expect(result.id).toBe('test-extension')
   expect(result.activationEvent).toBe('onStartupFinished')
   expect(result.status).toBe(RuntimeStatusType.Activated)
   expect(result.activationTime).toBe(1_234_567_890)
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'test-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'test-extension']])
 })
 
 test('getRuntimeStatus should handle different extension IDs', async () => {
@@ -46,12 +46,12 @@ test('getRuntimeStatus should handle different extension IDs', async () => {
 
   const result = await getRuntimeStatus('another-extension')
 
-  expect(result).toEqual(mockRuntimeStatus)
+  expect(result).toStrictEqual(mockRuntimeStatus)
   expect(result.id).toBe('another-extension')
   expect(result.activationEvent).toBe('onCommand')
   expect(result.status).toBe(RuntimeStatusType.Error)
   expect(result.activationTime).toBe(9_876_543_210)
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'another-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'another-extension']])
 })
 
 test('getRuntimeStatus should propagate errors from ExtensionManagementWorker', async () => {
@@ -62,5 +62,5 @@ test('getRuntimeStatus should propagate errors from ExtensionManagementWorker', 
   })
 
   await expect(getRuntimeStatus('test-extension')).rejects.toThrow('Extension management error')
-  expect(mockRpc.invocations).toEqual([['Extensions.getRuntimeStatus', 'test-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'test-extension']])
 })

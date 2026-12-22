@@ -5,7 +5,7 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 
 test('returns all tabs with details selected', () => {
   const tabs = GetTabs.getTabs(InputName.Details, true, true, true)
-  expect(tabs).toEqual([
+  expect(tabs).toStrictEqual([
     {
       enabled: true,
       label: ExtensionDetailStrings.details(),
@@ -29,7 +29,7 @@ test('returns all tabs with details selected', () => {
 
 test('returns contents tab when enabled', () => {
   const tabs = GetTabs.getTabs(InputName.Contents, true, false, false, true)
-  expect(tabs.at(-1)).toEqual({
+  expect(tabs.at(-1)).toStrictEqual({
     enabled: true,
     label: ExtensionDetailStrings.contents(),
     name: InputName.Contents,

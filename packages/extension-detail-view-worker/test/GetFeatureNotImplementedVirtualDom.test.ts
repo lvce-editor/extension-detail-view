@@ -4,7 +4,7 @@ import * as GetFeatureNotImplementedVirtualDom from '../src/parts/GetFeatureNotI
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('feature not implemented virtual dom', () => {
-  expect(GetFeatureNotImplementedVirtualDom.getFeatureNotImplementedVirtualDom()).toEqual([
+  expect(GetFeatureNotImplementedVirtualDom.getFeatureNotImplementedVirtualDom()).toStrictEqual([
     {
       childCount: 1,
       className: 'FeatureContent',

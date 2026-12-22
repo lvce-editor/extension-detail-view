@@ -17,7 +17,7 @@ test('returns empty array when validations is empty', async () => {
 
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('handles validation with non-string schema', async () => {
@@ -32,7 +32,7 @@ test('handles validation with non-string schema', async () => {
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     fileMatch: '*.json',
     isValid: false,
@@ -53,7 +53,7 @@ test('handles validation with invalid link', async () => {
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.invalidLink(),
     fileMatch: '*.json',
     isValid: false,
@@ -75,7 +75,7 @@ test('handles validation with valid https schema without checking whether it exi
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: '',
     fileMatch: '*.json',
     isValid: true,
@@ -102,7 +102,7 @@ test('handles validation with valid http schema that does not exist', async () =
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.schemaNotFound(),
     fileMatch: '*.json',
     isValid: false,
@@ -126,7 +126,7 @@ test('handles validation with valid http schema when fetch throws', async () => 
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.schemaNotFound(),
     fileMatch: '*.json',
     isValid: false,
@@ -173,7 +173,7 @@ test('handles validation with relative path schema for local extension', async (
 
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       errorMessage: '',
       fileMatch: 'tsconfig.json',
@@ -182,7 +182,7 @@ test('handles validation with relative path schema for local extension', async (
       stringValue: './schemas/tsconfig.schema.json',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['FileSystem.exists', schemaUrl]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.exists', schemaUrl]])
   expect(mockFetch).not.toHaveBeenCalled()
 })
 
@@ -219,7 +219,7 @@ test('handles validation with empty string schema', async () => {
   const result: readonly JsonValidationInfo[] = await getJsonValidationInfos(extensionUri, validations)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: '',
     fileMatch: '*.json',
     isValid: true,

@@ -5,7 +5,7 @@ test('parseJsonTokens - simple object', () => {
   const jsonString = '{"name":"test","value":123}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"name"' },
     { type: 'punctuation', value: ':' },
@@ -22,7 +22,7 @@ test('parseJsonTokens - array with mixed types', () => {
   const jsonString = '[1,"string",true,null]'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '[' },
     { type: 'number', value: '1' },
     { type: 'punctuation', value: ',' },
@@ -39,7 +39,7 @@ test('parseJsonTokens - nested object', () => {
   const jsonString = '{"nested":{"key":"value","number":42}}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"nested"' },
     { type: 'punctuation', value: ':' },
@@ -60,7 +60,7 @@ test('parseJsonTokens - boolean values', () => {
   const jsonString = '{"enabled":true,"disabled":false}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"enabled"' },
     { type: 'punctuation', value: ':' },
@@ -77,7 +77,7 @@ test('parseJsonTokens - null values', () => {
   const jsonString = '{"value":null}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"value"' },
     { type: 'punctuation', value: ':' },
@@ -90,7 +90,7 @@ test('parseJsonTokens - decimal numbers', () => {
   const jsonString = '{"price":19.99,"quantity":5}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"price"' },
     { type: 'punctuation', value: ':' },
@@ -107,7 +107,7 @@ test('parseJsonTokens - empty object', () => {
   const jsonString = '{}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'punctuation', value: '}' },
   ])
@@ -117,7 +117,7 @@ test('parseJsonTokens - empty array', () => {
   const jsonString = '[]'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '[' },
     { type: 'punctuation', value: ']' },
   ])
@@ -127,7 +127,7 @@ test('parseJsonTokens - whitespace handling', () => {
   const jsonString = '{"name": "test", "value": 123}'
   const result = ParseJsonTokens.parseJsonTokens(jsonString)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: 'punctuation', value: '{' },
     { type: 'string', value: '"name"' },
     { type: 'punctuation', value: ':' },
@@ -141,5 +141,5 @@ test('parseJsonTokens - whitespace handling', () => {
 })
 
 test('parseJsonTokens - preserves unknown characters as strings', () => {
-  expect(ParseJsonTokens.parseJsonTokens('@')).toEqual([{ type: 'string', value: '@' }])
+  expect(ParseJsonTokens.parseJsonTokens('@')).toStrictEqual([{ type: 'string', value: '@' }])
 })

@@ -29,7 +29,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for activa
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should return correct virtual DOM structure for none status', () => {
@@ -58,7 +58,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for none s
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should return correct virtual DOM structure for activating status', () => {
@@ -87,7 +87,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for activa
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should return correct virtual DOM structure for error status', () => {
@@ -116,7 +116,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for error 
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should return correct virtual DOM structure for importing status', () => {
@@ -145,7 +145,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for import
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should return correct virtual DOM structure for unknown status', () => {
@@ -174,7 +174,7 @@ test('getStatusVirtualDom should return correct virtual DOM structure for unknow
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getStatusVirtualDom should always return consistent structure regardless of status', () => {
@@ -191,17 +191,17 @@ test('getStatusVirtualDom should always return consistent structure regardless o
     const result = getStatusVirtualDom(status)
 
     expect(result).toHaveLength(4)
-    expect(result[0]).toEqual({
+    expect(result[0]).toStrictEqual({
       childCount: 1,
       className: 'RuntimeStatusDefinitionListKey',
       type: VirtualDomElements.Dt,
     })
-    expect(result[1]).toEqual({
+    expect(result[1]).toStrictEqual({
       childCount: 0,
       text: 'Status: ',
       type: VirtualDomElements.Text,
     })
-    expect(result[2]).toEqual({
+    expect(result[2]).toStrictEqual({
       childCount: 1,
       className: 'RuntimeStatusDefinitionListValue',
       type: VirtualDomElements.Dd,

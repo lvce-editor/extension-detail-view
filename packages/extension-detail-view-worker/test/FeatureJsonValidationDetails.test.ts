@@ -21,7 +21,7 @@ test('getJsonValidationDetails should handle empty validations', async () => {
 
   const result = await FeatureJsonValidationDetails.getJsonValidationDetails(extension)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     jsonValidation: [],
   })
 })

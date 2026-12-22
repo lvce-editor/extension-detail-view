@@ -4,7 +4,7 @@ import * as GetMenuEntries from '../src/parts/GetMenuEntries/GetMenuEntries.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
 test('handles isLink', () => {
-  expect(GetMenuEntries.getMenuEntries({ isLink: true })).toEqual([
+  expect(GetMenuEntries.getMenuEntries({ isLink: true })).toStrictEqual([
     {
       args: [''],
       command: 'Open.openUrl',
@@ -22,7 +22,7 @@ test('handles isLink', () => {
 })
 
 test('handles isImage', () => {
-  expect(GetMenuEntries.getMenuEntries({ isImage: true })).toEqual([
+  expect(GetMenuEntries.getMenuEntries({ isImage: true })).toStrictEqual([
     {
       args: [''],
       command: 'Open.openUrl',
@@ -47,7 +47,7 @@ test('handles isImage', () => {
 })
 
 test('handles neither isLink nor isImage', () => {
-  expect(GetMenuEntries.getMenuEntries({})).toEqual([
+  expect(GetMenuEntries.getMenuEntries({})).toStrictEqual([
     {
       command: 'ClipBoard.execCopy',
       flags: MenuItemFlags.None,

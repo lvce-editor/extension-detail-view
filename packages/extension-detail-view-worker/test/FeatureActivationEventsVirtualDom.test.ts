@@ -28,7 +28,7 @@ test('getActivationEventsVirtualDom with events', () => {
     ...createDefaultState(),
     activationEntries,
   }
-  expect(getActivationEventsVirtualDom(state)).toEqual([
+  expect(getActivationEventsVirtualDom(state)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,
@@ -80,7 +80,7 @@ test('getActivationEventsVirtualDom with empty events', () => {
     ...createDefaultState(),
     activationEntries,
   }
-  expect(getActivationEventsVirtualDom(state)).toEqual([
+  expect(getActivationEventsVirtualDom(state)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FeatureContent,

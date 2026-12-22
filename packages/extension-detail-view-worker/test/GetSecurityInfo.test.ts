@@ -13,7 +13,7 @@ const getEntry = (extension: any, id: string): SecurityEntry => {
 test('reports a declarative extension without executable capabilities', () => {
   const entries = getSecurityInfo({})
 
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     { id: 'NetworkRequests', label: 'Network Requests', value: 'No' },
     { id: 'CodeExecution', label: 'Code Execution', value: 'No' },
     { id: 'TerminalExecution', label: 'Terminal Command Execution', value: 'No' },

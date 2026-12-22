@@ -50,11 +50,11 @@ test('handles tabs click - details tab', async () => {
   const result = await HandleTabsClick.handleTabsClick(state, InputName.Details)
 
   expect(result.selectedTab).toBe(InputName.Details)
-  expect(result.detailsVirtualDom).toEqual(expectedDom)
+  expect(result.detailsVirtualDom).toStrictEqual(expectedDom)
   expect(result).not.toBe(state)
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockMarkdownRpc.invocations).toEqual([
+  expect(mockMarkdownRpc.invocations).toStrictEqual([
     ['Markdown.render', expect.any(String), expect.any(Object)],
     ['Markdown.getVirtualDom', expect.any(String)],
   ])
@@ -90,7 +90,7 @@ test('handles tabs click - features tab', async () => {
 
   expect(result.selectedTab).toBe(InputName.Features)
   expect(result).not.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 
   clearRegistry()
 })

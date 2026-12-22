@@ -9,7 +9,7 @@ test('createMarkdownWorkerRpc creates RPC successfully', async () => {
   const rpc = await createMarkdownWorkerRpc()
   expect(rpc).toBeDefined()
   await rpc.dispose()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToMarkdownWorker', expect.anything(), 'Markdown.handleMessagePort', 0],
   ])
 })
@@ -21,7 +21,7 @@ test.skip('createMarkdownWorkerRpc throws VError when sendMessagePortToMarkdownW
     },
   })
   await expect(createMarkdownWorkerRpc()).rejects.toThrow('Failed to create markdown worker rpc')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToMarkdownWorker', expect.anything(), 'Markdown.handleMessagePort', 0],
   ])
 })

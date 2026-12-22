@@ -7,7 +7,7 @@ test('saves state with selected tab and feature', () => {
   Create.create(1, 'test-uri', 0, 0, 800, 600, 0, '')
   const { newState } = get(1)
   const savedState = SaveState.saveState(newState)
-  expect(savedState).toEqual({
+  expect(savedState).toStrictEqual({
     changelogScrollTop: 0,
     readmeScrollTop: 0,
     selectedFeature: '',

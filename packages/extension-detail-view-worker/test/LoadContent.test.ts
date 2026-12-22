@@ -35,7 +35,7 @@ const isReadmeRender = (invocation: readonly unknown[]): boolean => {
 // Assert the same calls were made, each exactly once.
 const expectInvocationsInAnyOrder = (actual: readonly unknown[], expected: unknown[]): void => {
   expect(actual).toHaveLength(expected.length)
-  expect(actual).toEqual(expect.arrayContaining(expected))
+  expect(actual).toStrictEqual(expect.arrayContaining(expected))
 }
 
 test('loadContent - successful load', async () => {
@@ -112,7 +112,7 @@ test('loadContent - successful load', async () => {
   ])
   expect(result).not.toHaveProperty('languages')
   expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getLanguages', 1, '/test/assets'])
-  expect(result.extension).toEqual(mockExtension)
+  expect(result.extension).toStrictEqual(mockExtension)
   expect(result.selectedTab).toBe('Details')
   expect(result.name).toBe('Test Extension')
   expect(result.description).toBe('A test extension')
@@ -140,7 +140,7 @@ test('loadContent - successful load', async () => {
     ['Layout.getApplicationName'],
     ['Layout.getCommit'],
   ])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/README.md'],
     ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/CHANGELOG.md'],
     ['FileSystem.readFile', 'https://lvce-editor.github.io/test/uri/README.md'],
@@ -218,7 +218,7 @@ test('loadContent - uses configured readme and changelog file names', async () =
   expect(result.readmeUri).toBe('https://lvce-editor.github.io/test/uri/MANUAL.md')
   expect(result.changelogFileName).toBe('HISTORY.md')
   expect(result.readmeFileName).toBe('MANUAL.md')
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/MANUAL.md'],
     ['FileSystem.exists', 'https://lvce-editor.github.io/test/uri/HISTORY.md'],
     ['FileSystem.readFile', 'https://lvce-editor.github.io/test/uri/MANUAL.md'],
@@ -249,7 +249,7 @@ test('loadContent - extension not found', async () => {
     extensionId: 'non-existent-extension',
     initial: false,
   })
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.getExtension', 'non-existent-extension']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.getExtension', 'non-existent-extension']])
 })
 
 test('loadContent - unexpected load error', async () => {
@@ -279,7 +279,7 @@ test('loadContent - unexpected load error', async () => {
     extensionId: 'test-extension',
     initial: false,
   })
-  expect(mockRpc.invocations).toEqual(
+  expect(mockRpc.invocations).toStrictEqual(
     expect.arrayContaining([
       ['ExtensionManagement.getExtension', 'test-extension'],
       ['Preferences.getMany', preferenceKeys],
@@ -408,9 +408,9 @@ test('loadContent - with builtin extension', async () => {
 
   const result: ExtensionDetailState = await LoadContent.loadContent(state, 1, {})
 
-  expect(result.extension).toEqual(mockExtension)
+  expect(result.extension).toStrictEqual(mockExtension)
   expect(result.badge).toBe('builtin')
-  expect(result.marketplaceEntries).toEqual([])
+  expect(result.marketplaceEntries).toStrictEqual([])
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'builtin.language-basics-java'],
     ['Preferences.getMany', preferenceKeys],
@@ -498,7 +498,7 @@ test('loadContent - selects first available feature when saved feature is unavai
   const result: ExtensionDetailState = await LoadContent.loadContent(state, 1, savedState)
 
   expect(result.selectedFeature).toBe('feature-1')
-  expect(result.features).toEqual([
+  expect(result.features).toStrictEqual([
     {
       id: 'feature-1',
       label: 'Feature 1',
@@ -738,7 +738,7 @@ test('loadContent - with different platform', async () => {
 
   const result: ExtensionDetailState = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Contents })
 
-  expect(result.extension).toEqual(mockExtension)
+  expect(result.extension).toStrictEqual(mockExtension)
   expectInvocationsInAnyOrder(mockRendererRpc.invocations, [
     ['ExtensionManagement.getExtension', 'test-extension'],
     ['Preferences.getMany', preferenceKeys],
@@ -813,7 +813,7 @@ test('loadContent - does not render the readme when restoring the changelog tab'
   const result = await LoadContent.loadContent(state, 1, { selectedTab: InputName.Changelog })
 
   expect(result.selectedTab).toBe(InputName.Changelog)
-  expect(result.detailsVirtualDom).toEqual([])
+  expect(result.detailsVirtualDom).toStrictEqual([])
   expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
   expect(mockFileSystemRpc.invocations).toContainEqual(['FileSystem.readFile', 'https://example.com/test/uri/README.md'])
   expect(mockRendererRpc.invocations.length).toBeGreaterThan(0)
@@ -830,7 +830,7 @@ test('loadContent - loads the raw readme without rendering it when restoring the
 
   expect(result.selectedTab).toBe(InputName.Contents)
   expect(result.contentFileContent).toBe('# Test README Content')
-  expect(result.detailsVirtualDom).toEqual([])
+  expect(result.detailsVirtualDom).toStrictEqual([])
   expect(mockMarkdownRpc.invocations.filter(isReadmeRender)).toHaveLength(0)
 })
 
@@ -884,7 +884,7 @@ test('loadContent - loads all preferences with one call', async () => {
   expect(result.linkProtectionEnabled).toBe(true)
   expect(result.linkBrowser).toBe('simpleBrowser')
   const preferenceInvocations = mockRendererRpc.invocations.filter((invocation) => invocation[0].startsWith('Preferences.'))
-  expect(preferenceInvocations).toEqual([['Preferences.getMany', preferenceKeys]])
+  expect(preferenceInvocations).toStrictEqual([['Preferences.getMany', preferenceKeys]])
   expect(mockExtensionManagementRpc.invocations.length).toBeGreaterThan(0)
   expect(mockFileSystemRpc.invocations.length).toBeGreaterThan(0)
 })

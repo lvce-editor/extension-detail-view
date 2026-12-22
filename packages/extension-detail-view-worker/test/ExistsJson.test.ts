@@ -16,7 +16,7 @@ test('uses the file system for file urls', async () => {
   const schemaUrl = 'file:///extensions/builtin.language-features-typescript/schemas/tsconfig.schema.json'
 
   await expect(existsJson(schemaUrl)).resolves.toBe(true)
-  expect(mockRpc.invocations).toEqual([['FileSystem.exists', schemaUrl]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.exists', schemaUrl]])
   expect(mockFetch).not.toHaveBeenCalled()
 })
 

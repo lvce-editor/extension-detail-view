@@ -13,7 +13,7 @@ test('openUrl calls RendererWorker.openUrl with the correct uri', async () => {
   const testUri = 'https://example.com'
   await OpenExternal.openExternal(testUri, 0)
 
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', testUri]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', testUri]])
 })
 
 test('openExternal calls RendererWorker.openExternal on Electron', async () => {
@@ -26,5 +26,5 @@ test('openExternal calls RendererWorker.openExternal on Electron', async () => {
   const testUri = 'https://example.com'
   await OpenExternal.openExternal(testUri, PlatformType.Electron)
 
-  expect(mockRpc.invocations).toEqual([['Open.openExternal', testUri]])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openExternal', testUri]])
 })

@@ -10,7 +10,7 @@ test('existsFile returns true when file exists', async () => {
   })
   const result = await existsFile('file:///test/path')
   expect(result).toBe(true)
-  expect(mockRpc.invocations).toEqual([['FileSystem.exists', 'file:///test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.exists', 'file:///test/path']])
 })
 
 test('existsFile returns false when file does not exist', async () => {
@@ -21,7 +21,7 @@ test('existsFile returns false when file does not exist', async () => {
   })
   const result = await existsFile('file:///test/path')
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['FileSystem.exists', 'file:///test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.exists', 'file:///test/path']])
 })
 
 test('existsFile returns false when FileSystem.exists throws an error', async () => {
@@ -33,5 +33,5 @@ test('existsFile returns false when FileSystem.exists throws an error', async ()
   })
   const result = await existsFile('file:///test/path')
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['FileSystem.exists', 'file:///test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.exists', 'file:///test/path']])
 })

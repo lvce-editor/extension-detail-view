@@ -13,5 +13,5 @@ test('copies the extension id', async () => {
   }
   const result = await copyExtensionId(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test.extension']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test.extension']])
 })

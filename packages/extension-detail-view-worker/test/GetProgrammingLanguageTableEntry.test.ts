@@ -11,7 +11,7 @@ test('getProgrammingLanguageTableEntry returns correct structure with all proper
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       type: TableCellType.Text,
       value: 'javascript',
@@ -47,7 +47,7 @@ test('getProgrammingLanguageTableEntry with configuration false', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     checked: false,
     type: TableCellType.CheckMark,
     value: '',
@@ -63,7 +63,7 @@ test('getProgrammingLanguageTableEntry with snippets false', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     checked: false,
     type: TableCellType.CheckMark,
     value: '',
@@ -92,7 +92,7 @@ test('getProgrammingLanguageTableEntry with empty extensions array', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     listItems: [],
     type: TableCellType.CodeList,
     value: '',
@@ -106,7 +106,7 @@ test('getProgrammingLanguageTableEntry without extensions', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     listItems: [],
     type: TableCellType.CodeList,
     value: '',
@@ -122,7 +122,7 @@ test('getProgrammingLanguageTableEntry with single extension', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[2].listItems).toEqual(['.json'])
+  expect(result[2].listItems).toStrictEqual(['.json'])
 })
 
 test('getProgrammingLanguageTableEntry with multiple extensions', () => {
@@ -134,7 +134,7 @@ test('getProgrammingLanguageTableEntry with multiple extensions', () => {
   }
   const result = getProgrammingLanguageTableEntry(programmingLanguage)
 
-  expect(result[2].listItems).toEqual(['.md', '.markdown', '.mdown'])
+  expect(result[2].listItems).toStrictEqual(['.md', '.markdown', '.mdown'])
 })
 
 test('getProgrammingLanguageTableEntry name is always empty string', () => {

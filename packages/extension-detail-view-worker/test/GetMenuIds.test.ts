@@ -5,7 +5,7 @@ import * as LocalMenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 
 test('getMenuIds returns correct menu IDs', () => {
   const result = getMenuIds()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     MenuEntryId.ExtensionDetailReadme,
     MenuEntryId.ExtensionDetailIconContextMenu,
     MenuEntryId.ManageExtension,

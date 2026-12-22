@@ -10,5 +10,5 @@ test('gets the application name from renderer worker layout', async () => {
   })
 
   await expect(getApplicationName()).resolves.toBe('test-app')
-  expect(mockRpc.invocations).toEqual([['Layout.getApplicationName']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getApplicationName']])
 })

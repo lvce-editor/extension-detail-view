@@ -16,7 +16,7 @@ test('should return readme scroll top when selected tab is Details', () => {
 
   const result = renderScrollTop(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setProperty', 123, '.ExtensionDetailPanel .Markdown', 'scrollTop', 100])
+  expect(result).toStrictEqual(['Viewlet.setProperty', 123, '.ExtensionDetailPanel .Markdown', 'scrollTop', 100])
 })
 
 test('should return changelog scroll top when selected tab is Changelog', () => {
@@ -31,7 +31,7 @@ test('should return changelog scroll top when selected tab is Changelog', () => 
 
   const result = renderScrollTop(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setProperty', 456, '.ExtensionDetailPanel .Markdown', 'scrollTop', 200])
+  expect(result).toStrictEqual(['Viewlet.setProperty', 456, '.ExtensionDetailPanel .Markdown', 'scrollTop', 200])
 })
 
 test('should return empty array when selected tab is not Details or Changelog', () => {
@@ -46,7 +46,7 @@ test('should return empty array when selected tab is not Details or Changelog', 
 
   const result = renderScrollTop(oldState, newState)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('should return empty array when selected tab is empty string', () => {
@@ -61,7 +61,7 @@ test('should return empty array when selected tab is empty string', () => {
 
   const result = renderScrollTop(oldState, newState)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('should handle zero scroll top values', () => {
@@ -76,5 +76,5 @@ test('should handle zero scroll top values', () => {
 
   const result = renderScrollTop(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setProperty', 111, '.ExtensionDetailPanel .Markdown', 'scrollTop', 0])
+  expect(result).toStrictEqual(['Viewlet.setProperty', 111, '.ExtensionDetailPanel .Markdown', 'scrollTop', 0])
 })

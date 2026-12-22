@@ -8,7 +8,7 @@ test('returns empty array when activation is empty', () => {
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns valid entries for string activation events', () => {
@@ -17,17 +17,17 @@ test('returns valid entries for string activation events', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onLanguage:typescript',
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onView:explorer',
@@ -40,17 +40,17 @@ test('handles non-string activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     isValid: false,
     stringValue: JSON.stringify({ invalid: 'object' }),
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onLanguage:typescript',
@@ -63,17 +63,17 @@ test('handles empty string activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.stringMustNotBeEmpty(),
     isValid: false,
     stringValue: '',
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onLanguage:typescript',
@@ -86,12 +86,12 @@ test('handles number activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     isValid: false,
     stringValue: '123',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
@@ -104,12 +104,12 @@ test('handles boolean activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     isValid: false,
     stringValue: 'true',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
@@ -122,12 +122,12 @@ test('handles null activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     isValid: false,
     stringValue: 'null',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
@@ -140,12 +140,12 @@ test('handles array activation event', () => {
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     errorMessage: ExtensionDetailStrings.propertyMustBeOfTypeString(),
     isValid: false,
     stringValue: '["invalid","array"]',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     errorMessage: '',
     isValid: true,
     stringValue: 'onCommand:workbench.action.openFile',
@@ -157,7 +157,7 @@ test('handles misspelled activation event name', () => {
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       errorMessage: 'Invalid activation event onLangague:typescript. Did you mean onLanguage:typescript?',
       isValid: false,
@@ -171,7 +171,7 @@ test('handles misspelled activation event name without an argument', () => {
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       errorMessage: 'Invalid activation event onLangague. Did you mean onLanguage?',
       isValid: false,
@@ -185,7 +185,7 @@ test('handles activation event name with incorrect casing', () => {
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       errorMessage: 'Invalid activation event onWebview:builtin.chat-view. Did you mean onWebView:builtin.chat-view?',
       isValid: false,
@@ -207,7 +207,7 @@ test.each([
 
   const result: readonly ActivationEntry[] = getActivationEntries(activation)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       errorMessage: '',
       isValid: true,

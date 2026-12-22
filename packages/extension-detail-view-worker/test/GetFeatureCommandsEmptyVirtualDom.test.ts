@@ -25,5 +25,5 @@ test('getFeatureCommandsEmptyVirtualDom returns expected structure', () => {
     },
     text(ExtensionDetailStrings.emptyCommandsArray()),
   ]
-  expect(com).toEqual(expected)
+  expect(com).toStrictEqual(expected)
 })

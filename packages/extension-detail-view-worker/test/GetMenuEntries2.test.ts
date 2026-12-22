@@ -11,7 +11,7 @@ test('returns read-only editing actions for the changelog menu', () => {
       href: '',
       menuId: LocalMenuEntryId.ExtensionDetailChangelogContextMenu,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: '',
@@ -43,7 +43,7 @@ test('adds copy link for a changelog link', () => {
       href: 'https://example.com',
       menuId: LocalMenuEntryId.ExtensionDetailChangelogContextMenu,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: '',
@@ -81,7 +81,7 @@ test('returns copy actions for the extension management menu', () => {
     getMenuEntries2(state, {
       menuId: MenuEntryId.ManageExtension,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: 'ExtensionDetail.copyExtensionInfo',
@@ -105,7 +105,7 @@ test('returns image actions for the extension icon menu', () => {
     getMenuEntries2(state, {
       menuId: MenuEntryId.ExtensionDetailIconContextMenu,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: 'ExtensionDetail.copyImage',
@@ -131,7 +131,7 @@ test('returns read-only editing actions for README text', () => {
       menuId: MenuEntryId.ExtensionDetailReadme,
       nodeName: 'P',
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: '',
@@ -164,7 +164,7 @@ test('adds copy link to README editing actions for a link', () => {
       menuId: MenuEntryId.ExtensionDetailReadme,
       nodeName: 'A',
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: '',
@@ -201,7 +201,7 @@ test('returns the fallback copy action for an unhandled menu', () => {
     getMenuEntries2(createDefaultState(), {
       menuId: MenuEntryId.Explorer,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       args: [],
       command: 'ExtensionDetail.executeCopy',
@@ -217,7 +217,7 @@ test('returns global and workspace enable actions', () => {
     getMenuEntries2(createDefaultState(), {
       menuId: LocalMenuEntryId.ExtensionDetailEnableContextMenu,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     { args: [], command: 'ExtensionDetail.handleClickEnable', flags: MenuItemFlags.None, id: 'enable', label: 'Enable' },
     {
       args: [],
@@ -234,7 +234,7 @@ test('returns global and workspace disable actions', () => {
     getMenuEntries2(createDefaultState(), {
       menuId: LocalMenuEntryId.ExtensionDetailDisableContextMenu,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     { args: [], command: 'ExtensionDetail.handleClickDisable', flags: MenuItemFlags.None, id: 'disable', label: 'Disable' },
     {
       args: [],

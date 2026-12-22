@@ -27,7 +27,7 @@ test('handleAdditionalDetailContextMenu calls Menu.show2 and returns state uncha
 
   const result = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -65,7 +65,7 @@ test('handleAdditionalDetailContextMenu passes correct coordinates to Menu.show2
 
   await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,
@@ -102,7 +102,7 @@ test('handleAdditionalDetailContextMenu returns state regardless of nodeName and
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       state.uid,

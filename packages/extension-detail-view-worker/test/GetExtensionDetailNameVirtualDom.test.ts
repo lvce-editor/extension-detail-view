@@ -5,7 +5,7 @@ import { getExtensionDetailNameVirtualDom } from '../src/parts/GetExtensionDetai
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('getExtensionDetailNameVirtualDom - without badge', () => {
-  expect(getExtensionDetailNameVirtualDom('Test Extension', '')).toEqual([
+  expect(getExtensionDetailNameVirtualDom('Test Extension', '')).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ExtensionDetailName,
@@ -16,7 +16,7 @@ test('getExtensionDetailNameVirtualDom - without badge', () => {
 })
 
 test('getExtensionDetailNameVirtualDom - with badge', () => {
-  expect(getExtensionDetailNameVirtualDom('Builtin Extension', 'builtin')).toEqual([
+  expect(getExtensionDetailNameVirtualDom('Builtin Extension', 'builtin')).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionDetailName,

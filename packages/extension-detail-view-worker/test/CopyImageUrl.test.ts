@@ -21,7 +21,7 @@ test('copyImageUrl calls writeText with absolute URL and returns state unchanged
 
   const result = await CopyImageUrl.copyImageUrl(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'https://example.com/test/icon.png']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'https://example.com/test/icon.png']])
   expect(result).toBe(state)
 })
 
@@ -31,6 +31,6 @@ test('copyImageUrl does not write when the icon source is empty', async () => {
 
   const result = await CopyImageUrl.copyImageUrl(state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

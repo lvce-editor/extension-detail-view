@@ -19,7 +19,7 @@ test('handleClickCategory should call openExtensionSearch with category search',
   const result = await HandleClickCategory.handleClickCategory(state, categoryId)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SideBar.openViewlet', 'Extensions'],
     ['Extensions.handleInput', `@category:"${categoryId}"`, 2],
   ])

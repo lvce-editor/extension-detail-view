@@ -42,8 +42,8 @@ test('getExtensionDetailContentVirtualDom - Changelog tab', () => {
   )
 
   const expected = GetChangelogVirtualDom.getChangelogVirtualDom(changelogDom)
-  expect(result).toEqual(expected)
-  expect(result[0]).toEqual({
+  expect(result).toStrictEqual(expected)
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.ExtensionDetailPanel} ${ClassNames.Changelog}`,
     onContextMenu: DomEventListenerFunctions.HandleChangelogContextMenu,
@@ -92,7 +92,7 @@ test('getExtensionDetailContentVirtualDom - Details tab', () => {
     state.hasReadme,
     state.showSideBar,
   )
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getExtensionDetailContentVirtualDom - Features tab', () => {
@@ -119,7 +119,7 @@ test('getExtensionDetailContentVirtualDom - Features tab', () => {
   )
 
   const expected = GetFeaturesVirtualDom.getFeaturesVirtualDom(state.features, state.selectedFeature, state)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getExtensionDetailContentVirtualDom - default case (unknown tab)', () => {
@@ -145,7 +145,7 @@ test('getExtensionDetailContentVirtualDom - default case (unknown tab)', () => {
     state,
   )
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getExtensionDetailContentVirtualDom - Details tab with different state values', () => {
@@ -194,7 +194,7 @@ test('getExtensionDetailContentVirtualDom - Details tab with different state val
     state.hasReadme,
     state.showSideBar,
   )
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('getExtensionDetailContentVirtualDom - Features tab with features', () => {
@@ -231,5 +231,5 @@ test('getExtensionDetailContentVirtualDom - Features tab with features', () => {
   )
 
   const expected = GetFeaturesVirtualDom.getFeaturesVirtualDom(state.features, state.selectedFeature, state)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

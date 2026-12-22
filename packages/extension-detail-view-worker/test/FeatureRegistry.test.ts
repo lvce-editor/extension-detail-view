@@ -104,7 +104,7 @@ test('getFeatures selects the first enabled feature when selected feature is una
 
   const features = getFeatures('unavailable-feature', {})
 
-  expect(features).toEqual([
+  expect(features).toStrictEqual([
     {
       id: 'feature-1',
       label: 'Feature 1',
