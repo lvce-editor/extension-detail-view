@@ -51,7 +51,7 @@
     "@lvce-editor/constants": "^5.33.0",
     "@lvce-editor/i18n": "^2.11.0",
     "@lvce-editor/rpc": "^6.26.1",
-    "@lvce-editor/rpc-registry": "^9.71.0",
+    "@lvce-editor/rpc-registry": "^9.72.0",
     "@lvce-editor/verror": "^1.7.0",
     "@lvce-editor/viewlet-registry": "^5.15.0",
     "@lvce-editor/virtual-dom-worker": "^11.25.4",
