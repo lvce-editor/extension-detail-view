@@ -245,3 +245,61 @@ test('returns global and workspace disable actions', () => {
     },
   ])
 })
+
+test('returns read-only editing actions and copy url for the size menu', () => {
+  const state = {
+    ...createDefaultState(),
+    extension: {
+      ...createDefaultState().extension,
+      uri: 'file:///home/user/.vscode/extensions/test.extension-basics',
+    },
+  }
+  expect(
+    getMenuEntries2(state, {
+      menuId: LocalMenuEntryId.ExtensionDetailSizeContextMenu,
+    }),
+  ).toStrictEqual([
+    {
+      args: [],
+      command: '',
+      flags: MenuItemFlags.Disabled,
+      id: 'cut',
+      label: 'Cut',
+    },
+    {
+      args: [],
+      command: 'ClipBoard.execCopy',
+      flags: MenuItemFlags.None,
+      id: 'copy',
+      label: 'Copy',
+    },
+    {
+      args: [],
+      command: '',
+      flags: MenuItemFlags.Disabled,
+      id: 'paste',
+      label: 'Paste',
+    },
+    {
+      args: ['file:///home/user/.vscode/extensions/test.extension-basics'],
+      command: 'ExtensionDetail.copyReadmeLink',
+      flags: MenuItemFlags.None,
+      id: 'copyUrl',
+      label: 'Copy URL',
+    },
+  ])
+})
+
+test('omits copy url for the size menu when the extension has no uri', () => {
+  const state = {
+    ...createDefaultState(),
+    extension: {
+      ...createDefaultState().extension,
+      uri: '',
+    },
+  }
+  const entries = getMenuEntries2(state, {
+    menuId: LocalMenuEntryId.ExtensionDetailSizeContextMenu,
+  })
+  expect(entries.map((entry) => entry.id)).toStrictEqual(['cut', 'copy', 'paste'])
+})

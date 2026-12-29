@@ -4,7 +4,9 @@ import { createMockRpc } from '@lvce-editor/rpc'
 import type { ExtensionDetailState } from '../src/parts/ExtensionDetailState/ExtensionDetailState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as HandleAdditionalDetailContextMenu from '../src/parts/HandleAdditionalDetailContextMenu/HandleAdditionalDetailContextMenu.ts'
+import * as LocalMenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuWorker from '../src/parts/MenuWorker/MenuWorker.ts'
+import * as SizeLinkId from '../src/parts/SizeLinkId/SizeLinkId.ts'
 
 test('handleAdditionalDetailContextMenu calls Menu.show2 and returns state unchanged', async () => {
   const mockRpc = createMockRpc({
@@ -25,7 +27,7 @@ test('handleAdditionalDetailContextMenu calls Menu.show2 and returns state uncha
   const nodeName = 'A'
   const href = 'https://example.com'
 
-  const result = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href)
+  const result = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href, '')
 
   expect(mockRpc.invocations).toStrictEqual([
     [
@@ -63,7 +65,7 @@ test('handleAdditionalDetailContextMenu passes correct coordinates to Menu.show2
   const nodeName = 'IMG'
   const href = '/image.png'
 
-  await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href)
+  await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, x, y, nodeName, href, '')
 
   expect(mockRpc.invocations).toStrictEqual([
     [
@@ -97,8 +99,8 @@ test('handleAdditionalDetailContextMenu returns state regardless of nodeName and
     uid: 789,
   }
 
-  const result1 = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, 100, 200, 'A', 'https://example.com')
-  const result2 = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, 100, 200, 'IMG', '/image.png')
+  const result1 = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, 100, 200, 'A', 'https://example.com', '')
+  const result2 = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, 100, 200, 'IMG', '/image.png', '')
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
@@ -128,4 +130,36 @@ test('handleAdditionalDetailContextMenu returns state regardless of nodeName and
       },
     ],
   ])
+})
+
+test('handleAdditionalDetailContextMenu opens the size menu for the size link', async () => {
+  const mockRpc = createMockRpc({
+    commandMap: {
+      'Menu.show2': () => {
+        /**/
+      },
+    },
+  })
+  MenuWorker.set(mockRpc)
+
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    uid: 321,
+  }
+
+  const result = await HandleAdditionalDetailContextMenu.handleAdditionalDetailContextMenu(state, 10, 20, 'A', '', SizeLinkId.SizeLinkId)
+
+  expect(mockRpc.invocations).toStrictEqual([
+    [
+      'Menu.show2',
+      state.uid,
+      LocalMenuEntryId.ExtensionDetailSizeContextMenu,
+      10,
+      20,
+      {
+        menuId: LocalMenuEntryId.ExtensionDetailSizeContextMenu,
+      },
+    ],
+  ])
+  expect(result).toBe(state)
 })

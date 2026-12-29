@@ -43,6 +43,24 @@ const getReadOnlyTextMenuEntries = (href: string): readonly MenuEntry[] => {
   return entries
 }
 
+// The size value opens the extension's folder (see HandleClickSize), so the copy item copies the same uri.
+const getSizeMenuEntries = (uri: string | undefined): readonly MenuEntry[] => {
+  const entries = getReadOnlyTextMenuEntries('')
+  if (!uri) {
+    return entries
+  }
+  return [
+    ...entries,
+    {
+      args: [uri],
+      command: 'ExtensionDetail.copyReadmeLink',
+      flags: MenuItemFlags.None,
+      id: 'copyUrl',
+      label: ExtensionDetailStrings.copyUrl(),
+    },
+  ]
+}
+
 export const getMenuEntries2 = (state: ExtensionDetailState, props: ContextMenuProps): readonly MenuEntry[] => {
   if (props.menuId === MenuEntryId.ExtensionDetailIconContextMenu) {
     return getMenuEntriesImage(state, props)
@@ -67,6 +85,10 @@ export const getMenuEntries2 = (state: ExtensionDetailState, props: ContextMenuP
   }
   if (props.menuId === LocalMenuEntryId.ExtensionDetailChangelogContextMenu) {
     return getReadOnlyTextMenuEntries(props.href)
+  }
+  if (props.menuId === LocalMenuEntryId.ExtensionDetailSizeContextMenu) {
+    const { extension } = state
+    return getSizeMenuEntries(extension.uri)
   }
   if (props.menuId === LocalMenuEntryId.ExtensionDetailEnableContextMenu) {
     return getEnableMenuEntries()

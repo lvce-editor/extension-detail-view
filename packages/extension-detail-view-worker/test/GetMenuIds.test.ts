@@ -12,5 +12,6 @@ test('getMenuIds returns correct menu IDs', () => {
     LocalMenuEntryId.ExtensionDetailChangelogContextMenu,
     LocalMenuEntryId.ExtensionDetailEnableContextMenu,
     LocalMenuEntryId.ExtensionDetailDisableContextMenu,
+    LocalMenuEntryId.ExtensionDetailSizeContextMenu,
   ])
 })
