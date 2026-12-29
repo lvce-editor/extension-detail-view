@@ -5,17 +5,22 @@ import * as GetMoreInfoEntryValueTag from '../GetMoreInfoEntryValueTag/GetMoreIn
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 interface MutableExtraProps {
+  id?: string
   tabIndex?: number
   title?: string
 }
 
 interface ExtraProps {
+  readonly id?: string
   readonly tabIndex?: number
   readonly title?: string
 }
 
-const getExtraProps = (title: string | undefined, onClick: string | number | undefined): ExtraProps => {
+const getExtraProps = (id: string | undefined, title: string | undefined, onClick: string | number | undefined): ExtraProps => {
   const props: MutableExtraProps = Object.create(null)
+  if (id) {
+    props.id = id
+  }
   if (title) {
     props.title = title
   }
@@ -26,10 +31,10 @@ const getExtraProps = (title: string | undefined, onClick: string | number | und
 }
 
 export const getMoreInfoEntryValueVirtualDom = (item: MoreInfoEntry): readonly VirtualDomNode[] => {
-  const { code, onClick, title, value } = item
+  const { code, id, onClick, title, value } = item
   const type = GetMoreInfoEntryValueTag.getMoreInfoEntryValueTag(onClick, code)
   const className = GetMoreInfoEntryValueClassName.getMoreInfoEntryValueClassName(onClick, code)
-  const extraProps = getExtraProps(title, onClick)
+  const extraProps = getExtraProps(id, title, onClick)
   return [
     {
       childCount: 1,

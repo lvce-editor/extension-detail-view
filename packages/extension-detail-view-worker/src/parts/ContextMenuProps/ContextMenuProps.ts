@@ -36,6 +36,10 @@ interface ContextMenuPropsDisableExtension extends ContextMenuPropsBase {
   readonly menuId: typeof MenuEntryId.ExtensionDetailDisableContextMenu
 }
 
+interface ContextMenuPropsSize extends ContextMenuPropsBase {
+  readonly menuId: typeof MenuEntryId.ExtensionDetailSizeContextMenu
+}
+
 export type ContextMenuProps =
   | ContextMenuPropsExplorer
   | ContextMenuPropsReadme
@@ -44,3 +48,4 @@ export type ContextMenuProps =
   | ContextMenuPropsChangelog
   | ContextMenuPropsEnableExtension
   | ContextMenuPropsDisableExtension
+  | ContextMenuPropsSize

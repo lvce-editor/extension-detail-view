@@ -34,6 +34,7 @@ test('get installation entries with all fields', () => {
     },
     {
       code: undefined,
+      id: 'ExtensionDetailSizeLink',
       key: 'Size',
       odd: undefined,
       onClick: DomEventListenerFunctions.HandleClickSize,
@@ -75,6 +76,7 @@ test('get installation entries with builtin true', () => {
     },
     {
       code: undefined,
+      id: 'ExtensionDetailSizeLink',
       key: 'Size',
       odd: undefined,
       onClick: DomEventListenerFunctions.HandleClickSize,
@@ -115,6 +117,7 @@ test('get installation entries with disabled true', () => {
     },
     {
       code: undefined,
+      id: 'ExtensionDetailSizeLink',
       key: 'Size',
       odd: undefined,
       onClick: DomEventListenerFunctions.HandleClickSize,
@@ -154,6 +157,7 @@ test('get installation entries with missing fields', () => {
     },
     {
       code: undefined,
+      id: 'ExtensionDetailSizeLink',
       key: 'Size',
       odd: undefined,
       onClick: DomEventListenerFunctions.HandleClickSize,

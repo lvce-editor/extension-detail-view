@@ -19,6 +19,10 @@ export const copyLink = (): string => {
   return I18nString.i18nString(UiStrings.CopyLink)
 }
 
+export const copyUrl = (): string => {
+  return I18nString.i18nString(UiStrings.CopyUrl)
+}
+
 export const resources = (): string => {
   return I18nString.i18nString(UiStrings.Resources)
 }

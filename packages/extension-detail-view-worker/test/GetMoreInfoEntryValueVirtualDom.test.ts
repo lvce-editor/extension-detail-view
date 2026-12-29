@@ -69,3 +69,27 @@ test('clickable value is focusable', () => {
     text('2.5MB'),
   ])
 })
+
+test('entry id is set on the value element', () => {
+  const item: MoreInfoEntry = {
+    code: undefined,
+    id: 'ExtensionDetailSizeLink',
+    key: 'Size',
+    odd: undefined,
+    onClick: 7,
+    title: '/test/path',
+    value: '2.5MB',
+  }
+  expect(GetMoreInfoEntryValueVirtualDom.getMoreInfoEntryValueVirtualDom(item)).toStrictEqual([
+    {
+      childCount: 1,
+      className: MergeClassNames.mergeClassNames(ClassNames.MoreInfoEntryValue, ClassNames.Link),
+      id: 'ExtensionDetailSizeLink',
+      onClick: 7,
+      tabIndex: 0,
+      title: '/test/path',
+      type: VirtualDomElements.A,
+    },
+    text('2.5MB'),
+  ])
+})

@@ -9,5 +9,6 @@ export const getMenuIds = (): readonly number[] => {
     LocalMenuEntryId.ExtensionDetailChangelogContextMenu,
     LocalMenuEntryId.ExtensionDetailEnableContextMenu,
     LocalMenuEntryId.ExtensionDetailDisableContextMenu,
+    LocalMenuEntryId.ExtensionDetailSizeContextMenu,
   ]
 }

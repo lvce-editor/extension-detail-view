@@ -13,6 +13,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
         EventExpression.ClientY,
         'event.target.nodeName',
         EventExpression.TargetHref,
+        'event.target.id',
       ],
       preventDefault: true,
     },
