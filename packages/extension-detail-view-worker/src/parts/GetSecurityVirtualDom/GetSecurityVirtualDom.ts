@@ -5,6 +5,7 @@ import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as ExtensionDetailStrings from '../ExtensionDetailStrings/ExtensionDetailStrings.ts'
 import { getSecurityInfo } from '../GetSecurityInfo/GetSecurityInfo.ts'
+import { getSecurityValueVirtualDom } from '../GetSecurityValueVirtualDom/GetSecurityValueVirtualDom.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 const securityPanelNode: VirtualDomNode = {
@@ -20,12 +21,6 @@ const securityHeadingNode: VirtualDomNode = {
   type: VirtualDomElements.H1,
 }
 
-const securityValueNode: VirtualDomNode = {
-  childCount: 1,
-  className: ClassNames.SecurityDefinitionListValue,
-  type: VirtualDomElements.Dd,
-}
-
 const getEntry = (entry: SecurityEntry): readonly VirtualDomNode[] => {
   return [
     {
@@ -34,8 +29,7 @@ const getEntry = (entry: SecurityEntry): readonly VirtualDomNode[] => {
       type: VirtualDomElements.Dt,
     },
     text(entry.label),
-    securityValueNode,
-    text(entry.value),
+    ...getSecurityValueVirtualDom(entry.values),
   ]
 }
 

@@ -86,14 +86,19 @@ const getExternalSources = (policies: readonly unknown[]): readonly string[] => 
   return [...externalSources]
 }
 
-const getNetworkRequests = (hasNodeCode: boolean, hasBrowserCode: boolean, isIsolated: boolean, externalSources: readonly string[]): string => {
+const getNetworkRequests = (
+  hasNodeCode: boolean,
+  hasBrowserCode: boolean,
+  isIsolated: boolean,
+  externalSources: readonly string[],
+): readonly string[] => {
   if (hasNodeCode || (hasBrowserCode && !isIsolated) || externalSources.includes('*')) {
-    return 'Yes'
+    return ['Yes']
   }
   if (externalSources.length > 0) {
-    return externalSources.join(', ')
+    return externalSources
   }
-  return 'No'
+  return ['No']
 }
 
 export const getSecurityInfo = (extension: Extension): readonly SecurityEntry[] => {
@@ -107,27 +112,28 @@ export const getSecurityInfo = (extension: Extension): readonly SecurityEntry[] 
     {
       id: 'NetworkRequests',
       label: ExtensionDetailStrings.securityNetworkRequests(),
-      value: getNetworkRequests(hasNodeCode, hasBrowserCode, isIsolated, externalSources),
+      values: getNetworkRequests(hasNodeCode, hasBrowserCode, isIsolated, externalSources),
     },
     {
       id: 'CodeExecution',
       label: ExtensionDetailStrings.securityCodeExecution(),
-      value: hasBrowserCode ? 'Yes' : 'No',
+      values: [hasBrowserCode ? 'Yes' : 'No'],
     },
     {
       id: 'TerminalExecution',
       label: ExtensionDetailStrings.securityTerminalExecution(),
-      value:
+      values: [
         Array.isArray(extension.permissions) &&
         extension.permissions.every((permission: unknown) => typeof permission === 'string') &&
         extension.permissions.includes('terminal.execute')
           ? 'Yes'
           : 'No',
+      ],
     },
     {
       id: 'NodeJsCodeExecution',
       label: ExtensionDetailStrings.securityNodeJsCodeExecution(),
-      value: hasNodeCode ? 'Yes' : 'No',
+      values: [hasNodeCode ? 'Yes' : 'No'],
     },
   ]
 }

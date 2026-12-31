@@ -14,27 +14,27 @@ test('reports a declarative extension without executable capabilities', () => {
   const entries = getSecurityInfo({})
 
   expect(entries).toStrictEqual([
-    { id: 'NetworkRequests', label: 'Network Requests', value: 'No' },
-    { id: 'CodeExecution', label: 'Code Execution', value: 'No' },
-    { id: 'TerminalExecution', label: 'Terminal Command Execution', value: 'No' },
-    { id: 'NodeJsCodeExecution', label: 'NodeJS Code Execution', value: 'No' },
+    { id: 'NetworkRequests', label: 'Network Requests', values: ['No'] },
+    { id: 'CodeExecution', label: 'Code Execution', values: ['No'] },
+    { id: 'TerminalExecution', label: 'Terminal Command Execution', values: ['No'] },
+    { id: 'NodeJsCodeExecution', label: 'NodeJS Code Execution', values: ['No'] },
   ])
 })
 
 test('reports unrestricted network and NodeJS code execution', () => {
   const extension = { main: 'index.js' }
 
-  expect(getEntry(extension, 'NetworkRequests').value).toBe('Yes')
-  expect(getEntry(extension, 'CodeExecution').value).toBe('No')
-  expect(getEntry(extension, 'NodeJsCodeExecution').value).toBe('Yes')
+  expect(getEntry(extension, 'NetworkRequests').values).toStrictEqual(['Yes'])
+  expect(getEntry(extension, 'CodeExecution').values).toStrictEqual(['No'])
+  expect(getEntry(extension, 'NodeJsCodeExecution').values).toStrictEqual(['Yes'])
 })
 
 test('reports unrestricted network and code execution for a shared browser extension', () => {
   const extension = { browser: 'worker.js', isolated: false }
 
-  expect(getEntry(extension, 'NetworkRequests').value).toBe('Yes')
-  expect(getEntry(extension, 'CodeExecution').value).toBe('Yes')
-  expect(getEntry(extension, 'NodeJsCodeExecution').value).toBe('No')
+  expect(getEntry(extension, 'NetworkRequests').values).toStrictEqual(['Yes'])
+  expect(getEntry(extension, 'CodeExecution').values).toStrictEqual(['Yes'])
+  expect(getEntry(extension, 'NodeJsCodeExecution').values).toStrictEqual(['No'])
 })
 
 test('reports restricted external services from all isolated content policies', () => {
@@ -47,17 +47,20 @@ test('reports restricted external services from all isolated content policies', 
     webViews: [{ contentSecurityPolicy: ['connect-src https://webview.example.com'] }, {}],
   }
 
-  expect(getEntry(extension, 'NetworkRequests').value).toBe(
-    'https://api.example.com, wss://socket.example.com, https://webview.example.com, https://iframe.example.com',
-  )
-  expect(getEntry(extension, 'CodeExecution').value).toBe('Yes')
-  expect(getEntry(extension, 'NodeJsCodeExecution').value).toBe('No')
+  expect(getEntry(extension, 'NetworkRequests').values).toStrictEqual([
+    'https://api.example.com',
+    'wss://socket.example.com',
+    'https://webview.example.com',
+    'https://iframe.example.com',
+  ])
+  expect(getEntry(extension, 'CodeExecution').values).toStrictEqual(['Yes'])
+  expect(getEntry(extension, 'NodeJsCodeExecution').values).toStrictEqual(['No'])
 })
 
 test('reports wildcard network access from a manifest policy', () => {
   const extension = { browser: 'worker.js', contentSecurityPolicy: ['connect-src *'], isolated: true }
 
-  expect(getEntry(extension, 'NetworkRequests').value).toBe('Yes')
+  expect(getEntry(extension, 'NetworkRequests').values).toStrictEqual(['Yes'])
 })
 
 test('ignores invalid manifest collection shapes and entry points', () => {
@@ -70,18 +73,18 @@ test('ignores invalid manifest collection shapes and entry points', () => {
     webViews: {},
   }
 
-  expect(getEntry(extension, 'NetworkRequests').value).toBe('No')
-  expect(getEntry(extension, 'CodeExecution').value).toBe('No')
-  expect(getEntry(extension, 'NodeJsCodeExecution').value).toBe('No')
+  expect(getEntry(extension, 'NetworkRequests').values).toStrictEqual(['No'])
+  expect(getEntry(extension, 'CodeExecution').values).toStrictEqual(['No'])
+  expect(getEntry(extension, 'NodeJsCodeExecution').values).toStrictEqual(['No'])
 })
 
 test('shows terminal execution capability from a manifest before activation', () => {
-  expect(getEntry({ permissions: ['terminal.execute'] }, 'TerminalExecution').value).toBe('Yes')
+  expect(getEntry({ permissions: ['terminal.execute'] }, 'TerminalExecution').values).toStrictEqual(['Yes'])
 })
 
 test.each([undefined, [], 'terminal.execute', [true], ['terminal.execute', null], ['terminal.write']])(
   'does not grant terminal capability for %j',
   (permissions) => {
-    expect(getEntry({ permissions }, 'TerminalExecution').value).toBe('No')
+    expect(getEntry({ permissions }, 'TerminalExecution').values).toStrictEqual(['No'])
   },
 )
