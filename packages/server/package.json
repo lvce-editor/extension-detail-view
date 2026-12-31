@@ -10,7 +10,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@lvce-editor/server": "^0.129.19"
+    "@lvce-editor/server": "^0.131.16"
   },
   "devDependencies": {
     "@types/node": "^22.14.0"

@@ -2,10 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'extension-detail.feature-activated-runtime-uptime'
 
-// Skipped until lvce-editor integrates an extension-management-worker release that reports uptime.
-// The e2e harness runs the released app, so the Uptime row is absent before that integration.
-export const skip = 1
-
 export const test: Test = async ({ BaseUrl, expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const assetDir = BaseUrl.getBaseUrl()
