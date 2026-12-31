@@ -297,10 +297,6 @@ export const emptyCommandsArray = (): string => {
   return I18nString.i18nString(UiStrings.EmptyCommandsArray)
 }
 
-export const importTime = (): string => {
-  return I18nString.i18nString(UiStrings.ImportTime)
-}
-
 export const activationTime = (): string => {
   return I18nString.i18nString(UiStrings.ActivationTime)
 }

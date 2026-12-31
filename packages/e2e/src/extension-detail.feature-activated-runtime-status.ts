@@ -22,4 +22,7 @@ export const test: Test = async ({ BaseUrl, expect, Extension, ExtensionDetail, 
   await expect(definitionList).toContainText('Status: Activated')
   await expect(definitionList).toContainText('Activation Event: onCommand:runtimeStatus.activate')
   await expect(definitionList).toContainText('Activation Time: ')
+  // Activation Time directly follows Activation Event, so no Import Time row sits between them
+  const activationTimeTerm = definitionList.locator('dt').nth(2)
+  await expect(activationTimeTerm).toContainText('Activation Time:')
 }

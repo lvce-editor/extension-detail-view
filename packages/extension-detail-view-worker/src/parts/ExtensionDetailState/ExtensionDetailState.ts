@@ -54,7 +54,6 @@ export interface ExtensionDetailState {
   readonly hasColorTheme: boolean
   readonly hasReadme: boolean
   readonly iconSrc: string
-  readonly importTime: number
   readonly initial: boolean
   readonly installationEntries: readonly MoreInfoEntry[]
   readonly jsonValidation: readonly Row[]

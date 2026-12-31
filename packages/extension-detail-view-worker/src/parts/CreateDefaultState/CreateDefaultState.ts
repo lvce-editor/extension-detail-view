@@ -44,7 +44,6 @@ export const createDefaultState = (): ExtensionDetailState => {
     hasColorTheme: false,
     hasReadme: false,
     iconSrc: '',
-    importTime: 0,
     initial: false,
     installationEntries: [],
     jsonValidation: [],
