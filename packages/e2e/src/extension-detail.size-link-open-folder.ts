@@ -22,7 +22,13 @@ export const test: Test = async ({ Command, ContextMenu, expect, Extension, Exte
   // assert
   // The workspace is the extension folder, so the explorer lists its four files.
   const treeItems = Locator('.TreeItem')
-  await expect(treeItems).toHaveCount(4)
+  try {
+    await expect(treeItems).toHaveCount(4)
+  } catch (error) {
+    // diagnostic: record which workspace the action actually produced
+    const actualWorkspaceUri = await Command.execute('Workspace.getUri')
+    throw new Error(`Open Folder did not list the extension files. Workspace is ${actualWorkspaceUri}, expected ${extensionUri}. ${String(error)}`)
+  }
 
   // cleanup: reused pages keep the workspace, so restore the one from before the test
   await Command.execute('Workspace.setUri', previousWorkspaceUri)
