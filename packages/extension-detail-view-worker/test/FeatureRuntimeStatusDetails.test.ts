@@ -11,6 +11,7 @@ test('getRuntimeStatusDetails should return runtime status details for extension
     id: 'test-extension',
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
+    uptime: 60_000,
   }
 
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
@@ -30,6 +31,7 @@ test('getRuntimeStatusDetails should return runtime status details for extension
     activationTime: 150.75,
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
+    uptime: 60_000,
     wasActivatedByEvent: 'onStartupFinished',
   })
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'test-extension']])
@@ -60,6 +62,7 @@ test('getRuntimeStatusDetails should handle different activation events', async 
     activationTime: 200,
     memoryUsage: 0,
     status: RuntimeStatusType.Activating,
+    uptime: 0,
     wasActivatedByEvent: 'onCommand:test.command',
   })
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'another-extension']])
@@ -90,6 +93,7 @@ test('getRuntimeStatusDetails should handle error status', async () => {
     activationTime: 0,
     memoryUsage: 0,
     status: RuntimeStatusType.Error,
+    uptime: 0,
     wasActivatedByEvent: '',
   })
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'error-extension']])

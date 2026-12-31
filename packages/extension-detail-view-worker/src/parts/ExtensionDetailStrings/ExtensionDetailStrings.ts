@@ -398,3 +398,5 @@ export const key = (): string => I18nString.i18nString(UiStrings.Key)
 export const command = (): string => I18nString.i18nString(UiStrings.Command)
 
 export const nextMode = (): string => I18nString.i18nString(UiStrings.NextMode)
+
+export const uptime = (): string => I18nString.i18nString(UiStrings.Uptime)

@@ -4,4 +4,5 @@ export interface RuntimeStatus {
   readonly id: string
   readonly memoryUsage?: number
   readonly status: number
+  readonly uptime?: number
 }

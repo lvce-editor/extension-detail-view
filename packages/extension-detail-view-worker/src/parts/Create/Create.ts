@@ -66,6 +66,7 @@ export const create = (
     marketplaceEntries: [],
     memoryUsage: 0,
     name: '',
+    uptime: 0,
     ...getResponsiveLayout(width),
     platform,
     programmingLanguages: [],
