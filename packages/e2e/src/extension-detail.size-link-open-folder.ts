@@ -14,6 +14,9 @@ export const test: Test = async ({ Command, ContextMenu, expect, Extension, Exte
   // act
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Dispatch an actual DOM contextmenu event for browser coverage.
   await sizeLink.dispatchEvent('contextmenu', { bubbles: true, cancelable: true } as unknown as string)
+  // wait for the menu to render before selecting, as the context menu is created asynchronously
+  const openFolderItem = Locator('.MenuItem').nth(4)
+  await expect(openFolderItem).toHaveText('Open Folder in LVCE Editor')
   await ContextMenu.selectItem('Open Folder in LVCE Editor')
 
   // assert
