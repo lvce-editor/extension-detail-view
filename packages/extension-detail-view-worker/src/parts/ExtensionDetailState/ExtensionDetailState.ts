@@ -90,6 +90,7 @@ export interface ExtensionDetailState {
   readonly tabs: readonly Tab[]
   readonly themesMarkdownDom: readonly VirtualDomNode[]
   readonly uid: number
+  readonly uptime: number
   readonly uri: string
   readonly wasActivatedByEvent: string
   readonly webViews: readonly WebView[]

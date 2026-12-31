@@ -274,3 +274,45 @@ test('getRuntimeStatusVirtualDom should handle zero activation time', () => {
   expect(result).toHaveLength(8) // No activation time entries
   expect(result[0].childCount).toBe(2) // Only heading and dl
 })
+
+test('getRuntimeStatusVirtualDom should render uptime of an activated extension', () => {
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    activationTime: 20,
+    memoryUsage: 2 * 1024 ** 2,
+    status: RuntimeStatusType.Activated,
+    uptime: 192_000,
+    wasActivatedByEvent: 'onCommand:runtimeStatus.activate',
+  }
+
+  const result = getRuntimeStatusVirtualDom(state)
+
+  expect(result[3]).toStrictEqual({
+    childCount: 10,
+    className: 'RuntimeStatusDefinitionList',
+    type: VirtualDomElements.Dl,
+  })
+  expect(result.slice(-4)).toStrictEqual([
+    { childCount: 1, type: VirtualDomElements.Dt },
+    { childCount: 0, text: 'Uptime: ', type: VirtualDomElements.Text },
+    { childCount: 1, type: VirtualDomElements.Dd },
+    { childCount: 0, text: '3m 12s', type: VirtualDomElements.Text },
+  ])
+})
+
+test('getRuntimeStatusVirtualDom should not render uptime when it is unavailable', () => {
+  const state: ExtensionDetailState = {
+    ...createDefaultState(),
+    status: RuntimeStatusType.Activating,
+    uptime: 0,
+  }
+
+  const result = getRuntimeStatusVirtualDom(state)
+
+  expect(result).not.toContainEqual({ childCount: 0, text: 'Uptime: ', type: VirtualDomElements.Text })
+  expect(result[3]).toStrictEqual({
+    childCount: 2,
+    className: 'RuntimeStatusDefinitionList',
+    type: VirtualDomElements.Dl,
+  })
+})

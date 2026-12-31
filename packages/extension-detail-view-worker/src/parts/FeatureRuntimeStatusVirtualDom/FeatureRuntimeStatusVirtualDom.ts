@@ -8,6 +8,7 @@ import * as GetFeatureContentHeadingVirtualDom from '../GetFeatureContentHeading
 import * as GetMemoryUsageVirtualDom from '../GetMemoryUsageVirtualDom/GetMemoryUsageVirtualDom.ts'
 import * as GetRuntimeActivationEventVirtualDom from '../GetRuntimeActivationEventVirtualDom/GetRuntimeActivationEventVirtualDom.ts'
 import * as GetStatusVirtualDom from '../GetStatusVirtualDom/GetStatusVirtualDom.ts'
+import * as GetUptimeVirtualDom from '../GetUptimeVirtualDom/GetUptimeVirtualDom.ts'
 import * as RuntimeStatusType from '../RuntimeStatusType/RuntimeStatusType.ts'
 
 interface FeatureRuntimeStatusViewState extends FeatureRuntimeStatusState {
@@ -20,7 +21,7 @@ const featureContentNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const getChildCount = (status: number, activationEvent: string, activationTime: number, memoryUsage: number): number => {
+const getChildCount = (status: number, activationEvent: string, activationTime: number, memoryUsage: number, uptime: number): number => {
   let childCount = 0
   childCount += 2 // status
   if (activationEvent) {
@@ -32,14 +33,17 @@ const getChildCount = (status: number, activationEvent: string, activationTime: 
   if (memoryUsage > 0) {
     childCount += 2
   }
+  if (uptime > 0) {
+    childCount += 2
+  }
   return childCount
 }
 
 export const getRuntimeStatusVirtualDom = (state: FeatureRuntimeStatusViewState): readonly VirtualDomNode[] => {
-  const { activationTime, disabled, memoryUsage, status, wasActivatedByEvent } = state
+  const { activationTime, disabled, memoryUsage, status, uptime, wasActivatedByEvent } = state
   const displayedStatus = disabled ? RuntimeStatusType.Disabled : status
   const heading = ExtensionDetailStrings.runtimeStatus()
-  const childCount = getChildCount(status, wasActivatedByEvent, activationTime, memoryUsage)
+  const childCount = getChildCount(status, wasActivatedByEvent, activationTime, memoryUsage, uptime)
   return [
     featureContentNode,
     ...GetFeatureContentHeadingVirtualDom.getFeatureContentHeadingVirtualDom(heading),
@@ -52,5 +56,6 @@ export const getRuntimeStatusVirtualDom = (state: FeatureRuntimeStatusViewState)
     ...GetRuntimeActivationEventVirtualDom.getRuntimeActivationEventVirtualDom(wasActivatedByEvent),
     ...GetActivationTimeVirtualDom.getActivationTimeVirtualDom(activationTime),
     ...GetMemoryUsageVirtualDom.getMemoryUsageVirtualDom(memoryUsage),
+    ...GetUptimeVirtualDom.getUptimeVirtualDom(uptime),
   ]
 }

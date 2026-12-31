@@ -205,6 +205,7 @@ test('runtimeStatus', () => {
 
 test('memoryUsage', () => {
   expect(ExtensionDetailStrings.memoryUsage()).toBe('Memory Usage: ')
+  expect(ExtensionDetailStrings.uptime()).toBe('Uptime: ')
 })
 
 test('noReadmeFound', () => {

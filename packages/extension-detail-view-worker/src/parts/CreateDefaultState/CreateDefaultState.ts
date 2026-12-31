@@ -80,6 +80,7 @@ export const createDefaultState = (): ExtensionDetailState => {
     tabs: [],
     themesMarkdownDom: [],
     uid: 0,
+    uptime: 0,
     uri: 'extension-detail:///test-extension',
     wasActivatedByEvent: '',
     webViews: [],
