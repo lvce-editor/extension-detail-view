@@ -55,6 +55,7 @@ import { handleTabFocus } from '../HandleTabFocus/HandleTabFocus.ts'
 import * as HandleTabsClick from '../HandleTabsClick/HandleTabsClick.ts'
 import { hideSizeLink } from '../HideSizeLink/HideSizeLink.ts'
 import * as LoadContent2 from '../LoadContent2/LoadContent2.ts'
+import * as OpenFolderInEditor from '../OpenFolderInEditor/OpenFolderInEditor.ts'
 import * as OpenImageInNewTab from '../OpenImageInNewTab/OpenImageInNewTab.ts'
 import * as Render2 from '../Render2/Render2.ts'
 import * as RenderEventListeners from '../RenderEventListeners/RenderEventListeners.ts'
@@ -124,6 +125,7 @@ export const commandMap = {
   'ExtensionDetail.hideSizeLink': WrapCommand.wrapCommand(hideSizeLink),
   'ExtensionDetail.loadContent2': WrapCommand.wrapCommand(LoadContent2.loadContent2),
   'ExtensionDetail.mockGithubApi': WrapCommand.wrapCommand(GithubApiRequest.handleMockGithubApi),
+  'ExtensionDetail.openFolderInEditor': WrapCommand.wrapCommand(OpenFolderInEditor.openFolderInEditor),
   'ExtensionDetail.openImageInNewTab': WrapCommand.wrapCommand(OpenImageInNewTab.openImageInNewTab),
   'ExtensionDetail.render2': Render2.render2,
   'ExtensionDetail.renderEventListeners': RenderEventListeners.renderEventListeners,

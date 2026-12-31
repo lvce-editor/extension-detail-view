@@ -46,8 +46,15 @@ const getReadOnlyTextMenuEntries = (href: string): readonly MenuEntry[] => {
 // The size value opens the extension's folder (see HandleClickSize), so the copy item copies the same uri.
 const getSizeMenuEntries = (uri: string | undefined): readonly MenuEntry[] => {
   const entries = getReadOnlyTextMenuEntries('')
+  const openFolderEntry: MenuEntry = {
+    args: [],
+    command: 'ExtensionDetail.openFolderInEditor',
+    flags: MenuItemFlags.None,
+    id: 'openFolderInEditor',
+    label: ExtensionDetailStrings.openFolderInEditor(),
+  }
   if (!uri) {
-    return entries
+    return [...entries, openFolderEntry]
   }
   return [
     ...entries,
@@ -58,6 +65,7 @@ const getSizeMenuEntries = (uri: string | undefined): readonly MenuEntry[] => {
       id: 'copyUrl',
       label: ExtensionDetailStrings.copyUrl(),
     },
+    openFolderEntry,
   ]
 }
 

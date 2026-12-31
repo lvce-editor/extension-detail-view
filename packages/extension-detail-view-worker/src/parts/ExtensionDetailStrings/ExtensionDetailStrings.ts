@@ -101,6 +101,10 @@ export const none = (): string => {
   return I18nString.i18nString(UiStrings.None)
 }
 
+export const openFolderInEditor = (): string => {
+  return I18nString.i18nString(UiStrings.OpenFolderInEditor)
+}
+
 export const openInNewTab = (): string => {
   return I18nString.i18nString(UiStrings.OpenInNewTab)
 }
