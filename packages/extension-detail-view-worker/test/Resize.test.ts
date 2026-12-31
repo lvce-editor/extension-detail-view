@@ -3,6 +3,7 @@ import type { Dimensions } from '../src/parts/Dimensions/Dimensions.ts'
 import type { ExtensionDetailState } from '../src/parts/ExtensionDetailState/ExtensionDetailState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { resize } from '../src/parts/Resize/Resize.ts'
+import * as ViewletSize from '../src/parts/ViewletSize/ViewletSize.ts'
 
 test('resize merges dimensions into state', () => {
   const state: ExtensionDetailState = createDefaultState()
@@ -121,4 +122,18 @@ test('resize sets paddingLeft and paddingRight to the same value', () => {
   const result: ExtensionDetailState = resize(state, dimensions)
 
   expect(result.paddingLeft).toBe(result.paddingRight)
+})
+
+test('resize updates the size value when the view becomes narrower', () => {
+  const state: ExtensionDetailState = { ...createDefaultState(), sizeValue: ViewletSize.Large, width: 1000 }
+  const result: ExtensionDetailState = resize(state, { height: 400, width: 507, x: 0, y: 0 })
+
+  expect(result.sizeValue).toBe(ViewletSize.Normal)
+})
+
+test('resize updates the size value when the view becomes wider', () => {
+  const state: ExtensionDetailState = { ...createDefaultState(), sizeValue: ViewletSize.Normal, width: 507 }
+  const result: ExtensionDetailState = resize(state, { height: 400, width: 1000, x: 0, y: 0 })
+
+  expect(result.sizeValue).toBe(ViewletSize.Large)
 })
