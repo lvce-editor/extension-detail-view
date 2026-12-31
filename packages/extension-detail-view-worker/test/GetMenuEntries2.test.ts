@@ -287,6 +287,13 @@ test('returns read-only editing actions and copy url for the size menu', () => {
       id: 'copyUrl',
       label: 'Copy URL',
     },
+    {
+      args: [],
+      command: 'ExtensionDetail.openFolderInEditor',
+      flags: MenuItemFlags.None,
+      id: 'openFolderInEditor',
+      label: 'Open Folder in LVCE Editor',
+    },
   ])
 })
 
@@ -301,5 +308,5 @@ test('omits copy url for the size menu when the extension has no uri', () => {
   const entries = getMenuEntries2(state, {
     menuId: LocalMenuEntryId.ExtensionDetailSizeContextMenu,
   })
-  expect(entries.map((entry) => entry.id)).toStrictEqual(['cut', 'copy', 'paste'])
+  expect(entries.map((entry) => entry.id)).toStrictEqual(['cut', 'copy', 'paste', 'openFolderInEditor'])
 })

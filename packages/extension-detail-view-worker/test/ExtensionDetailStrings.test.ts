@@ -36,6 +36,10 @@ test('paste', () => {
   expect(ExtensionDetailStrings.paste()).toBe(I18nString.i18nString(UiStrings.Paste))
 })
 
+test('openFolderInEditor', () => {
+  expect(ExtensionDetailStrings.openFolderInEditor()).toBe(I18nString.i18nString(UiStrings.OpenFolderInEditor))
+})
+
 test('copyExtensionId', () => {
   expect(ExtensionDetailStrings.copyExtensionId()).toBe('Copy Extension ID')
 })

@@ -17,15 +17,17 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, Extension, Ex
 
   // assert
   const menuItems = Locator('.MenuItem')
-  await expect(menuItems).toHaveCount(4)
+  await expect(menuItems).toHaveCount(5)
   const cut = menuItems.nth(0)
   const copy = menuItems.nth(1)
   const paste = menuItems.nth(2)
   const copyUrl = menuItems.nth(3)
+  const openFolder = menuItems.nth(4)
   await expect(cut).toHaveText('Cut')
   await expect(copy).toHaveText('Copy')
   await expect(paste).toHaveText('Paste')
   await expect(copyUrl).toHaveText('Copy URL')
+  await expect(openFolder).toHaveText('Open Folder in LVCE Editor')
 
   // act
   await ContextMenu.selectItem('Copy URL')
