@@ -217,10 +217,6 @@ test('emptyCommandsArray', () => {
   expect(result).toBe(I18nString.i18nString(UiStrings.EmptyCommandsArray))
 })
 
-test('importTime returns correct i18n string', () => {
-  expect(ExtensionDetailStrings.importTime()).toBe('Import Time: ')
-})
-
 test('activationTime returns correct i18n string', () => {
   expect(ExtensionDetailStrings.activationTime()).toBe('Activation Time: ')
 })

@@ -55,7 +55,6 @@ export const create = (
     hasColorTheme: false,
     hasReadme: false,
     iconSrc: '',
-    importTime: 0,
     initial: true,
     installationEntries: [],
     jsonValidation: [],

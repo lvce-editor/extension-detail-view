@@ -20,14 +20,14 @@ const featureContentNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const getChildCount = (status: number, activationEvent: string, activationTime: number, importTime: number, memoryUsage: number): number => {
+const getChildCount = (status: number, activationEvent: string, activationTime: number, memoryUsage: number): number => {
   let childCount = 0
   childCount += 2 // status
   if (activationEvent) {
     childCount += 2
   }
-  if (importTime || activationTime) {
-    childCount += 4
+  if (activationTime) {
+    childCount += 2
   }
   if (memoryUsage > 0) {
     childCount += 2
@@ -36,10 +36,10 @@ const getChildCount = (status: number, activationEvent: string, activationTime: 
 }
 
 export const getRuntimeStatusVirtualDom = (state: FeatureRuntimeStatusViewState): readonly VirtualDomNode[] => {
-  const { activationTime, disabled, importTime, memoryUsage, status, wasActivatedByEvent } = state
+  const { activationTime, disabled, memoryUsage, status, wasActivatedByEvent } = state
   const displayedStatus = disabled ? RuntimeStatusType.Disabled : status
   const heading = ExtensionDetailStrings.runtimeStatus()
-  const childCount = getChildCount(status, wasActivatedByEvent, activationTime, importTime, memoryUsage)
+  const childCount = getChildCount(status, wasActivatedByEvent, activationTime, memoryUsage)
   return [
     featureContentNode,
     ...GetFeatureContentHeadingVirtualDom.getFeatureContentHeadingVirtualDom(heading),
@@ -50,7 +50,7 @@ export const getRuntimeStatusVirtualDom = (state: FeatureRuntimeStatusViewState)
     },
     ...GetStatusVirtualDom.getStatusVirtualDom(displayedStatus),
     ...GetRuntimeActivationEventVirtualDom.getRuntimeActivationEventVirtualDom(wasActivatedByEvent),
-    ...GetActivationTimeVirtualDom.getActivationTimeVirtualDom(importTime, activationTime),
+    ...GetActivationTimeVirtualDom.getActivationTimeVirtualDom(activationTime),
     ...GetMemoryUsageVirtualDom.getMemoryUsageVirtualDom(memoryUsage),
   ]
 }

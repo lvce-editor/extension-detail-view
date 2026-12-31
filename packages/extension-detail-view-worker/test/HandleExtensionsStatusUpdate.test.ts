@@ -11,7 +11,6 @@ test('handleExtensionsStatusUpdate should update state with runtime status detai
     activationEvent: 'onStartupFinished',
     activationTime: 150.75,
     id: 'test-extension',
-    importTime: 10.5,
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
   }
@@ -33,7 +32,6 @@ test('handleExtensionsStatusUpdate should update state with runtime status detai
   const result = await handleExtensionsStatusUpdate(state)
 
   expect(result.activationTime).toBe(150.75)
-  expect(result.importTime).toBe(10.5)
   expect(result.memoryUsage).toBe(4096)
   expect(result.status).toBe(RuntimeStatusType.Activated)
   expect(result.wasActivatedByEvent).toBe('onStartupFinished')
@@ -46,7 +44,6 @@ test('handleExtensionsStatusUpdate should handle different activation events', a
     activationEvent: 'onCommand:test.command',
     activationTime: 200,
     id: 'another-extension',
-    importTime: 5,
     status: RuntimeStatusType.Activating,
   }
 
@@ -67,7 +64,6 @@ test('handleExtensionsStatusUpdate should handle different activation events', a
   const result = await handleExtensionsStatusUpdate(state)
 
   expect(result.activationTime).toBe(200)
-  expect(result.importTime).toBe(5)
   expect(result.status).toBe(RuntimeStatusType.Activating)
   expect(result.wasActivatedByEvent).toBe('onCommand:test.command')
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'another-extension']])
@@ -78,7 +74,6 @@ test('handleExtensionsStatusUpdate should handle error status', async () => {
     activationEvent: '',
     activationTime: 0,
     id: 'error-extension',
-    importTime: 0,
     status: RuntimeStatusType.Error,
   }
 
@@ -99,7 +94,6 @@ test('handleExtensionsStatusUpdate should handle error status', async () => {
   const result = await handleExtensionsStatusUpdate(state)
 
   expect(result.activationTime).toBe(0)
-  expect(result.importTime).toBe(0)
   expect(result.status).toBe(RuntimeStatusType.Error)
   expect(result.wasActivatedByEvent).toBe('')
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'error-extension']])
@@ -110,7 +104,6 @@ test('handleExtensionsStatusUpdate should preserve other state properties', asyn
     activationEvent: 'onStartupFinished',
     activationTime: 100,
     id: 'test-extension',
-    importTime: 20,
     status: RuntimeStatusType.Activated,
   }
 
@@ -137,7 +130,6 @@ test('handleExtensionsStatusUpdate should preserve other state properties', asyn
   expect(result.description).toBe('Custom Description')
   expect(result.extensionId).toBe('test-extension')
   expect(result.activationTime).toBe(100)
-  expect(result.importTime).toBe(20)
   expect(result.status).toBe(RuntimeStatusType.Activated)
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getRuntimeStatus', 'test-extension']])
 })

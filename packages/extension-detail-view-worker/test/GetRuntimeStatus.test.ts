@@ -9,7 +9,6 @@ test('getRuntimeStatus should return runtime status from ExtensionManagementWork
     activationEvent: 'onStartupFinished',
     activationTime: 1_234_567_890,
     id: 'test-extension',
-    importTime: 0,
     status: RuntimeStatusType.Activated,
   }
 
@@ -34,7 +33,6 @@ test('getRuntimeStatus should handle different extension IDs', async () => {
     activationEvent: 'onCommand',
     activationTime: 9_876_543_210,
     id: 'another-extension',
-    importTime: 0,
     status: RuntimeStatusType.Error,
   }
 

@@ -13,20 +13,10 @@ const definitionDescriptionNode: VirtualDomNode = {
   type: VirtualDomElements.Dd,
 }
 
-export const getActivationTimeVirtualDom = (importTime: number, activationTime: number): readonly VirtualDomNode[] => {
-  if (!activationTime && !importTime) {
+export const getActivationTimeVirtualDom = (activationTime: number): readonly VirtualDomNode[] => {
+  if (!activationTime) {
     return []
   }
-  const formattedImportTime = formatTime(importTime)
   const formattedTime = formatTime(activationTime)
-  return [
-    definitionTermNode,
-    text(ExtensionDetailStrings.importTime()),
-    definitionDescriptionNode,
-    text(formattedImportTime),
-    definitionTermNode,
-    text(ExtensionDetailStrings.activationTime()),
-    definitionDescriptionNode,
-    text(formattedTime),
-  ]
+  return [definitionTermNode, text(ExtensionDetailStrings.activationTime()), definitionDescriptionNode, text(formattedTime)]
 }

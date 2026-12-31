@@ -9,7 +9,6 @@ test('getRuntimeStatusDetails should return runtime status details for extension
     activationEvent: 'onStartupFinished',
     activationTime: 150.75,
     id: 'test-extension',
-    importTime: 0,
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
   }
@@ -29,7 +28,6 @@ test('getRuntimeStatusDetails should return runtime status details for extension
 
   expect(result).toStrictEqual({
     activationTime: 150.75,
-    importTime: 0,
     memoryUsage: 4096,
     status: RuntimeStatusType.Activated,
     wasActivatedByEvent: 'onStartupFinished',
@@ -42,7 +40,6 @@ test('getRuntimeStatusDetails should handle different activation events', async 
     activationEvent: 'onCommand:test.command',
     activationTime: 200,
     id: 'another-extension',
-    importTime: 0,
     status: RuntimeStatusType.Activating,
   }
 
@@ -61,7 +58,6 @@ test('getRuntimeStatusDetails should handle different activation events', async 
 
   expect(result).toStrictEqual({
     activationTime: 200,
-    importTime: 0,
     memoryUsage: 0,
     status: RuntimeStatusType.Activating,
     wasActivatedByEvent: 'onCommand:test.command',
@@ -74,7 +70,6 @@ test('getRuntimeStatusDetails should handle error status', async () => {
     activationEvent: '',
     activationTime: 0,
     id: 'error-extension',
-    importTime: 0,
     status: RuntimeStatusType.Error,
   }
 
@@ -93,7 +88,6 @@ test('getRuntimeStatusDetails should handle error status', async () => {
 
   expect(result).toStrictEqual({
     activationTime: 0,
-    importTime: 0,
     memoryUsage: 0,
     status: RuntimeStatusType.Error,
     wasActivatedByEvent: '',

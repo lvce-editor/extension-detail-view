@@ -16,7 +16,7 @@ test('getRuntimeStatusVirtualDom should return correct virtual DOM structure wit
 
   const result = getRuntimeStatusVirtualDom(state)
 
-  expect(result).toHaveLength(16) // div + h1 + h1 text + dl + dt + dt text + dd + dd text + dt + dt text + dd + dd text + dt + dt text + dd + dd text
+  expect(result).toHaveLength(12) // div + h1 + h1 text + dl + dt + dt text + dd + dd text + dt + dt text + dd + dd text
   expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.FeatureContent,
@@ -33,7 +33,7 @@ test('getRuntimeStatusVirtualDom should return correct virtual DOM structure wit
     type: VirtualDomElements.Text,
   })
   expect(result[3]).toStrictEqual({
-    childCount: 6,
+    childCount: 4,
     className: 'RuntimeStatusDefinitionList',
     type: VirtualDomElements.Dl,
   })
@@ -63,7 +63,7 @@ test('getRuntimeStatusVirtualDom should return correct virtual DOM structure wit
   })
   expect(result[9]).toStrictEqual({
     childCount: 0,
-    text: 'Import Time: ',
+    text: 'Activation Time: ',
     type: VirtualDomElements.Text,
   })
   expect(result[10]).toStrictEqual({
@@ -71,24 +71,6 @@ test('getRuntimeStatusVirtualDom should return correct virtual DOM structure wit
     type: VirtualDomElements.Dd,
   })
   expect(result[11]).toStrictEqual({
-    childCount: 0,
-    text: '0.00ms',
-    type: VirtualDomElements.Text,
-  })
-  expect(result[12]).toStrictEqual({
-    childCount: 1,
-    type: VirtualDomElements.Dt,
-  })
-  expect(result[13]).toStrictEqual({
-    childCount: 0,
-    text: 'Activation Time: ',
-    type: VirtualDomElements.Text,
-  })
-  expect(result[14]).toStrictEqual({
-    childCount: 1,
-    type: VirtualDomElements.Dd,
-  })
-  expect(result[15]).toStrictEqual({
     childCount: 0,
     text: '150.75ms',
     type: VirtualDomElements.Text,
@@ -99,7 +81,6 @@ test('getRuntimeStatusVirtualDom should render the activation event', () => {
   const state: ExtensionDetailState = {
     ...createDefaultState(),
     activationTime: 20,
-    importTime: 5,
     status: RuntimeStatusType.Activated,
     wasActivatedByEvent: 'onCommand:runtimeStatus.activate',
   }
@@ -107,7 +88,7 @@ test('getRuntimeStatusVirtualDom should render the activation event', () => {
   const result = getRuntimeStatusVirtualDom(state)
 
   expect(result[3]).toStrictEqual({
-    childCount: 8,
+    childCount: 6,
     className: 'RuntimeStatusDefinitionList',
     type: VirtualDomElements.Dl,
   })
@@ -273,8 +254,8 @@ test('getRuntimeStatusVirtualDom should format activation time correctly', () =>
 
   const result = getRuntimeStatusVirtualDom(state)
 
-  expect(result).toHaveLength(16)
-  expect(result[15]).toStrictEqual({
+  expect(result).toHaveLength(12)
+  expect(result[11]).toStrictEqual({
     childCount: 0,
     text: '123.46ms',
     type: VirtualDomElements.Text,
