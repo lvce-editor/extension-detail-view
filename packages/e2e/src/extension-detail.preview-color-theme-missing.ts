@@ -9,8 +9,8 @@ export const test: Test = async ({ ColorTheme, expect, Extension, ExtensionDetai
   // arrange
   const slimeExtensionUri = import.meta.resolve('../fixtures/extension-detail-slime-theme')
   const extensionUri = import.meta.resolve('../fixtures/extension-detail-theme-missing')
-  await Extension.addWebExtension(slimeExtensionUri)
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(slimeExtensionUri)
+  await using _extension2 = await Extension.addWebExtension(extensionUri)
   await ColorTheme.setColorTheme('slime-theme')
   await ExtensionDetail.open('test.theme-missing-test')
   await ExtensionDetail.handleClickDisable()

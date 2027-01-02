@@ -4,8 +4,11 @@ import { openSecurity } from './_SecurityTest.js'
 export const name = 'extension-detail.security-declarative'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
+  // arrange
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-security-declarative'))
+
   // act
-  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-declarative'), 'test.security-declarative')
+  await openSecurity({ ExtensionDetail }, 'test.security-declarative')
 
   // assert
   const list = Locator('.SecurityDefinitionList')

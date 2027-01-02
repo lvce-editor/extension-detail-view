@@ -4,7 +4,7 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, Extension, Ex
   // arrange
   await ClipBoard.enableMemoryClipBoard()
   const extensionUri = import.meta.resolve('../fixtures/extension-settings-menu')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-settings-menu')
   await ExtensionDetail.handleClickSettings(100, 200)
   const menu = Locator('.Menu')

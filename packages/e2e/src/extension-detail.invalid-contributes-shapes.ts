@@ -14,7 +14,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   // assert
   for (const [fixture, extensionId] of fixtures) {
     const extensionUri = import.meta.resolve(fixture)
-    await Extension.addWebExtension(extensionUri)
+    await using _extension = await Extension.addWebExtension(extensionUri)
     await ExtensionDetail.open(extensionId)
 
     // assert

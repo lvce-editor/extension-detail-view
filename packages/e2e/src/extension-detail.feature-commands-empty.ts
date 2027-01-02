@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-commands-empty'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-commands-empty')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.commands-test')
   await ExtensionDetail.selectFeatures()
 

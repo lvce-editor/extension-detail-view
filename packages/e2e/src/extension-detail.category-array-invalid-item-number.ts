@@ -5,7 +5,7 @@ export const name = 'extension-detail.category-array-invalid-item-number'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-category-array-invalid-item-number')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-category-array-invalid-item-number')

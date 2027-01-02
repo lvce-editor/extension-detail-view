@@ -8,7 +8,7 @@ export const skip = 1
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-programming-languages-empty-array')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.programming-languages')
   await ExtensionDetail.selectFeatures()
 

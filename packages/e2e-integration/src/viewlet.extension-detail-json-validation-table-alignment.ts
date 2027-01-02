@@ -4,7 +4,7 @@ export const name = 'viewlet.extension-detail-json-validation-table-alignment'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   const extensionUri = new URL('../fixtures/viewlet.extension-detail-json-validation-table-alignment', import.meta.url).href
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.json-validation-table-alignment')
   await ExtensionDetail.selectFeatures()
   await ExtensionDetail.openJsonValidation()

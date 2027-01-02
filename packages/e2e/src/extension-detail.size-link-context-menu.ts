@@ -6,7 +6,7 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, Extension, Ex
   // arrange
   await ClipBoard.enableMemoryClipBoard()
   const extensionUri = import.meta.resolve('../fixtures/extension-basics')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-basics')
   const sizeLink = Locator('#ExtensionDetailSizeLink')
   await expect(sizeLink).toBeVisible()

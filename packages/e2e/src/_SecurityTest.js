@@ -5,15 +5,11 @@
  */
 
 /**
- * @param {Pick<TestApi, 'Extension' | 'ExtensionDetail'>} api
- * @param {string} extensionUri
+ * @param {Pick<TestApi, 'ExtensionDetail'>} api
  * @param {string} extensionId
  * @returns {Promise<void>}
  */
-export const openSecurity = async (api, extensionUri, extensionId) => {
-  // arrange
-  await api.Extension.addWebExtension(extensionUri)
-
+export const openSecurity = async (api, extensionId) => {
   // act
   await api.ExtensionDetail.open(extensionId)
   await api.ExtensionDetail.selectFeatures()

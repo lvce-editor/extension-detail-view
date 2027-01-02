@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const test: Test = async ({ Extension, ExtensionDetail, FileSystem }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-changelog-error')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-changelog-error')
 
   // act

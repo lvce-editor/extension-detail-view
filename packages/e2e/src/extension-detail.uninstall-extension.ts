@@ -8,7 +8,7 @@ export const skip = 1
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator, Main }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-disable')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-enable-error')
 
   // act

@@ -4,7 +4,7 @@ export const name = 'viewlet.extension-detail-readme-inline-code'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   const extensionUri = new URL('../fixtures/sample.extension-readme-inline-code', import.meta.url).href
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-readme-inline-code')
 
   const paragraph = Locator('.ExtensionDetail .Markdown p').first()

@@ -6,7 +6,8 @@ export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Exte
   await ClipBoard.enableMemoryClipBoard()
   await ClipBoard.writeText('old clipboard value')
   const extensionUri = import.meta.resolve('../fixtures/extension-changelog')
-  await openChangelog({ expect, Extension, ExtensionDetail, Locator }, extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
+  await openChangelog({ expect, ExtensionDetail, Locator })
 
   // act
   await Command.execute('ExtensionDetail.handleChangelogContextMenu', 0, 0, 'https://example.com')

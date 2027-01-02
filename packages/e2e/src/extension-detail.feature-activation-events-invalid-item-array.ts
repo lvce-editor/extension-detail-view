@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-activation-events-invalid-item-arr
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-activation-events-invalid-item-array')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.activation-events-invalid-item-array')
   await ExtensionDetail.selectFeatures()
 

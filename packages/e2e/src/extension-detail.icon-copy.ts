@@ -4,7 +4,7 @@ export const test: Test = async ({ BaseUrl, ClipBoard, ContextMenu, Extension, E
   // arrange
   await ClipBoard.enableMemoryClipBoard()
   const extensionUri = import.meta.resolve('../fixtures/extension-repository-link')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-repository-link')
   await ExtensionDetail.handleImageContextMenu(0, 0)
 

@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-json-validation-schema-link-invali
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-json-validation-schema-link-invalid')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.json-validation-schema-link-invalid')
   await ExtensionDetail.selectFeatures()
 

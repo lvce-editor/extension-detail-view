@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-webviews-invalid-content-security-
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-webviews-invalid-content-security-policy')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.webviews-invalid-content-security-policy')
   await ExtensionDetail.selectFeatures()
 

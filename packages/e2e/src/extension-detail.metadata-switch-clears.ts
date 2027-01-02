@@ -6,8 +6,8 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   // arrange
   const basicsUri = import.meta.resolve('../fixtures/extension-basics')
   const resourceUri = import.meta.resolve('../fixtures/extension-resource-github')
-  await Extension.addWebExtension(basicsUri)
-  await Extension.addWebExtension(resourceUri)
+  await using _extension = await Extension.addWebExtension(basicsUri)
+  await using _extension2 = await Extension.addWebExtension(resourceUri)
   await ExtensionDetail.open('test.extension-basics')
   const metadata = Locator('.ExtensionDetailMetadata')
   await expect(metadata).toBeVisible()

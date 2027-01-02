@@ -8,7 +8,7 @@ export const skip = 1
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-detail-theme')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.theme-test')
   await ExtensionDetail.selectFeatures()
   const setColorThemeButton = Locator('.Button[name="SetColorTheme"]')

@@ -12,7 +12,7 @@ const extensionUri = import.meta.resolve('../fixtures/extension-activation-event
 export const createActivationEventValidationTest = ({ index, title = '', value }: ActivationEventValidationTestOptions): Test => {
   return async ({ expect, Extension, ExtensionDetail, Locator }) => {
     // arrange
-    await Extension.addWebExtension(extensionUri)
+    await using _extension = await Extension.addWebExtension(extensionUri)
 
     // act
     await ExtensionDetail.open(extensionId)

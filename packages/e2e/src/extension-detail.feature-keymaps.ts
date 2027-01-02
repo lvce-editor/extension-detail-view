@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'extension-detail.feature-keymaps'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-keymap'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-keymap'))
   await ExtensionDetail.open('test.keymap')
   await ExtensionDetail.selectFeatures()
   await ExtensionDetail.openFeature('Keymaps')

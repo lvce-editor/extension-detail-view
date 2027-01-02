@@ -8,7 +8,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator, 
   const extensionUri = import.meta.resolve('../fixtures/extension-contents')
   await Settings.update({ extensionsShowContents: true })
   try {
-    await Extension.addWebExtension(extensionUri)
+    await using _extension = await Extension.addWebExtension(extensionUri)
     await ExtensionDetail.open('test.extension-contents')
 
     const contentsTab = Locator('button.ExtensionDetailTab[name="Contents"]')

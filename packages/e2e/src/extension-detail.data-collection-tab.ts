@@ -4,7 +4,7 @@ export const name = 'extension-detail.data-collection-tab'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-data-collection'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-data-collection'))
 
   // act
   await ExtensionDetail.open('test.data-collection')
