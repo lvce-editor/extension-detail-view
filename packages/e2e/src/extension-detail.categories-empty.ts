@@ -5,7 +5,7 @@ export const name = 'extension-detail.categories-empty'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-no-readme')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-no-readme')

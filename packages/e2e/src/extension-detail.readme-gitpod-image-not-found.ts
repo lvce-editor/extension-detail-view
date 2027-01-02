@@ -5,7 +5,7 @@ export const name = 'extension-detail.readme-gitpod-image-not-found'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-readme-gitpod-image-not-found')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-readme-gitpod-image-not-found')

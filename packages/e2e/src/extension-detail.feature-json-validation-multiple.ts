@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-json-validation-multiple'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-json-validation-multiple')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.json-validation-multiple')
   await ExtensionDetail.selectFeatures()
 

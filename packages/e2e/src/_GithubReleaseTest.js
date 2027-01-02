@@ -22,15 +22,12 @@ export const createRelease = (overrides = {}) => {
 }
 
 /**
- * @param {Pick<TestApi, 'Extension' | 'ExtensionDetail'>} api
+ * @param {Pick<TestApi, 'ExtensionDetail'>} api
  * @param {MockGithubApiOptions} options
- * @param {string} [fixture]
  * @param {string} [extensionId]
  */
-export const openGithubChangelog = async (api, options, fixture = 'extension-github-releases', extensionId = 'test.extension-github-releases') => {
+export const openGithubChangelog = async (api, options, extensionId = 'test.extension-github-releases') => {
   // arrange
-  const extensionUri = import.meta.resolve(`../fixtures/${fixture}`)
-  await api.Extension.addWebExtension(extensionUri)
   await api.ExtensionDetail.open(extensionId)
   await api.ExtensionDetail.mockGithubApi(options)
 

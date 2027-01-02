@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-runtime-status-structure'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-runtime-status-not-running')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.runtime-status-not-running')

@@ -5,7 +5,7 @@ export const name = 'extension-detail.last-updated-valid-seconds'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-last-updated-seconds')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-last-updated-seconds')

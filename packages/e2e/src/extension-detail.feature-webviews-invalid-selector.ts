@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-webviews-invalid-selector'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-webviews-invalid-selector')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.webviews-invalid-selector')
   await ExtensionDetail.selectFeatures()
 

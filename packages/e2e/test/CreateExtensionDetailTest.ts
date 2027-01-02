@@ -55,7 +55,7 @@ export const createExtensionDetailTest = ({
 }: ExtensionDetailTestOptions): Test => {
   return async (api) => {
     // arrange
-    await api.Extension.addWebExtension(extensionUri)
+    await using _extension = await api.Extension.addWebExtension(extensionUri)
 
     // act
     await api.ExtensionDetail.open(extensionId)

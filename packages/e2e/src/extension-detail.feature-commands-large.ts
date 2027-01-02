@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-commands-large'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-large-commands')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-large-commands')
   await ExtensionDetail.selectFeatures()
 

@@ -4,8 +4,11 @@ import { openSecurity } from './_SecurityTest.js'
 export const name = 'extension-detail.security-tab'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
+  // arrange
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-basics'))
+
   // act
-  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-basics'), 'test.extension-basics')
+  await openSecurity({ ExtensionDetail }, 'test.extension-basics')
 
   // assert
   const topLevelTab = Locator('.ExtensionDetailTab[name="Security"]')

@@ -4,7 +4,7 @@ export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Exte
   // arrange
   await ClipBoard.enableMemoryClipBoard()
   const extensionUri = import.meta.resolve('../fixtures/extension-changelog')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-changelog')

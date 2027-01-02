@@ -5,7 +5,7 @@ export const name = 'extension-detail.extensions-changed-keeps-changelog-tab'
 export const test: Test = async ({ Command, expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-basics')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-basics')
   await ExtensionDetail.selectChangelog()
   const changelog = Locator('.ExtensionDetailTab[name="Changelog"]')

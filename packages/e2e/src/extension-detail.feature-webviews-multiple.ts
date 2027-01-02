@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-webviews-multiple'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-webviews-multiple')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.webviews-test')
   await ExtensionDetail.selectFeatures()
 

@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-product-icon-theme'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-detail-product-icon-theme')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.product-icon-theme-test')
   await ExtensionDetail.selectFeatures()
 

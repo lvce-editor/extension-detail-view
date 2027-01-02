@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   // arrange
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-invalid-feature-shapes')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   // act
   await ExtensionDetail.open('test.extension-invalid-feature-shapes')

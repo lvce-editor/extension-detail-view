@@ -5,7 +5,7 @@ export const name = 'extension-detail.large-readme-tab-switch'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-large-readme')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.extension-large-readme')
   const tabDetails = Locator('.ExtensionDetailTab[name="Details"]')
   const tabFeatures = Locator('.ExtensionDetailTab[name="Features"]')

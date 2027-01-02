@@ -6,7 +6,7 @@ export const test: Test = async ({ BaseUrl, expect, Extension, ExtensionDetail, 
   // arrange
   const assetDir = BaseUrl.getBaseUrl()
   const extensionUri = import.meta.resolve('../fixtures/extension-runtime-status')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Extension.activateByEvent('onCommand:runtimeStatus.activate', assetDir, 2)
   await ExtensionDetail.open('test.runtime-status')
   await ExtensionDetail.selectFeatures()

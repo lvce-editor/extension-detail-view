@@ -3,6 +3,7 @@ import { createRelease, openGithubChangelog } from './_GithubReleaseTest.js'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-github-releases'))
   const downloadUrl = 'https://github.com/test-owner/test-repository/releases/download/v1.0.0/extension-v1.0.0.tar.br'
   const asset = {
     browser_download_url: downloadUrl,
@@ -12,7 +13,7 @@ export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }
   }
 
   // act
-  await openGithubChangelog({ Extension, ExtensionDetail }, { body: [createRelease({ assets: [asset] })], type: 'success' })
+  await openGithubChangelog({ ExtensionDetail }, { body: [createRelease({ assets: [asset] })], type: 'success' })
 
   // assert
   const changelog = Locator('.Changelog')

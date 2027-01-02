@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-activation-events'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-activation-events')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.activation-events')
   await ExtensionDetail.selectFeatures()
 

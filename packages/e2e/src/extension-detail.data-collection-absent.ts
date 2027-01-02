@@ -4,7 +4,7 @@ export const name = 'extension-detail.data-collection-absent'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-basics'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-basics'))
 
   // act
   await ExtensionDetail.open('test.extension-basics')

@@ -5,7 +5,7 @@ export const name = 'extension-detail.feature-programming-languages-multiple'
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/extension-programming-languages-multiple')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionDetail.open('test.programming-languages-multiple')
   await ExtensionDetail.selectFeatures()
 

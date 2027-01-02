@@ -4,8 +4,11 @@ import { openSecurity } from './_SecurityTest.js'
 export const name = 'extension-detail.security-shared-browser'
 
 export const test: Test = async ({ expect, Extension, ExtensionDetail, Locator }) => {
+  // arrange
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/extension-security-shared'))
+
   // act
-  await openSecurity({ Extension, ExtensionDetail }, import.meta.resolve('../fixtures/extension-security-shared'), 'test.security-shared')
+  await openSecurity({ ExtensionDetail }, 'test.security-shared')
 
   // assert
   const list = Locator('.SecurityDefinitionList')
